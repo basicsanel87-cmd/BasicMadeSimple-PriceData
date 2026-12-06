@@ -206,6 +206,59 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    prices of the markets in the newest month was taken (price per kg). Not an
    official WFP, Bank Indonesia or BPS product; no endorsement is implied.
 
+19. Austria (ref_AT.json, national median prices)
+   Source: STATISTIK AUSTRIA, Preisradar (monthly food prices),
+   https://www.statistik.at/preisradar/ . Datenquelle: STATISTIK AUSTRIA.
+   Reuse is permitted for commercial and non-commercial purposes with the
+   source "STATISTIK AUSTRIA" (terms of use of STATISTIK AUSTRIA,
+   https://www.statistik.at/ueber-uns/aufgaben-und-grundsaetze/rechtsgrundlagen/allgemeine-geschaeftsbedingungen ;
+   open.data: CC BY 4.0, https://data.statistik.gv.at/web/?page=terms).
+   Adapted by Basic Made Simple: the monthly median price of a product was
+   converted to a price per kg, per litre or per piece. The content was edited.
+   This is not an official product of STATISTIK AUSTRIA and no endorsement is
+   implied.
+
+20. Switzerland (ref_CH.json, national average prices)
+   Sources: (a) Federal Office for Agriculture (BLW), Marktzahlen, monthly
+   consumer prices (milk and dairy products, bread/cereals/flour, oilseeds,
+   fruit/vegetables/potatoes), via LINDAS (https://lindas.admin.ch); (b) Federal
+   Statistical Office (BFS), "LIK, ausgewaehlte Durchschnittspreise aktueller
+   Monat", https://statistik.admin.ch/de/konsumentenpreise . Both under
+   "Freie Nutzung. Quellenangabe ist Pflicht" (commercial use allowed with
+   source), https://opendata.swiss/terms-of-use#terms_by and
+   https://www.bfs.admin.ch/de/nutzungsbedingungen
+   Adapted by Basic Made Simple: values were converted to a price per kg, per
+   litre or per piece and, where both sources list a product, combined with the
+   median. Not an official product of the BLW or the BFS; no endorsement implied.
+   The BFS notes that these average prices are a by-product of the price index
+   survey and do not describe price development.
+
+21. Luxembourg (ref_LU.json, national average prices)
+   Source: STATEC Luxembourg, LUSTAT, "Average prices of certain products in
+   June", https://lustat.statec.lu , published on data.public.lu under CC0 1.0
+   (https://data.public.lu/fr/datasets/economie-totale-et-prix-prix/).
+   Adapted by Basic Made Simple: the June average was converted to a price per
+   kg, per litre or per piece. Not an official STATEC product; no endorsement
+   implied.
+
+22. Slovakia (ref_SK.json, national average prices)
+   Source: Statistical Office of the Slovak Republic, STATdata, "Average
+   consumer prices of selected products - monthly (since 2023)" (sp1828ms),
+   https://statdata.statistics.sk/public/api/dc/opendata/cube/dataset/sp1828ms ,
+   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+   Adapted by Basic Made Simple: the monthly average of an item was converted
+   to a price per kg, per litre or per piece. Not an official product of the
+   Statistical Office of the Slovak Republic; no endorsement implied.
+
+23. Hungary (ref_HU.json, national annual average prices)
+   Source: Hungarian Central Statistical Office (KSH), STADAT table 1.1.1.4
+   (annual average consumer prices of selected products), Source: HCSO /
+   ksh.hu, https://www.ksh.hu , CC BY 4.0 (https://www.ksh.hu/copyright_eng).
+   Adapted by Basic Made Simple: the annual average price of an item was
+   converted to a price per kg, per litre or per piece. The values are yearly
+   averages and not current shop prices. Not an official KSH product; no
+   endorsement implied.
+
 National average prices are statistics over many shops. They are never the price
 of a particular shop and the app shows them separately from retailer prices.
 
