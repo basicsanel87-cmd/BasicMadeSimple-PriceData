@@ -40,7 +40,7 @@ URL = 'https://online-price-watch.consumer.org.hk/opw/opendata/pricewatch_en.csv
 PAGE = 'https://data.gov.hk/en-data/dataset/cc-pricewatch-pricewatch'
 COLUMNS = ['Category 1', 'Category 2', 'Category 3', 'Product Code', 'Brand', 'Product Name', 'Supermarket Code', 'Price', 'Offers']
 CHAINS = {  # shop code -> (chain id, display name)
-    'PARKNSHOP': ('parknshop', 'PARKnSHOP'), 'WELLCOME': ('wellcome', 'Wellcome'), 'JASONS': ('jasons', 'Jasons'),
+    'PARKNSHOP': ('parknshop', 'PARKnSHOP'), 'WELLCOME': ('wellcome', 'Wellcome'), 'JASONS': ('marketplace', 'Market Place'),
     'AEON': ('aeon', 'AEON'), 'WATSONS': ('watsons', 'Watsons'), 'MANNINGS': ('mannings', 'Mannings'),
     'LUNGFUNG': ('lungfung', 'Lung Fung'), 'DCHFOOD': ('dchfood', 'DCH Food Mart'), 'SASA': ('sasa', 'Sa Sa'),
 }
@@ -296,7 +296,7 @@ if len({r[0] for r in prices}) < args.min_total:
     die(f'only {len({r[0] for r in prices})} catalogue products priced (expected at least {args.min_total}); the source layout may have changed')
 
 doc = {'country': 'HK', 'currency': 'HKD', 'generated': DATE,
-       'sources': [{'id': 'hk_cc_opw', 'name': 'Consumer Council, Online Price Watch (DATA.GOV.HK)', 'url': PAGE,
+       'sources': [{'id': 'hk_cc_opw', 'name': 'Consumer Council, Online Price Watch (DATA.GOV.HK, online-shop prices)', 'url': PAGE,
                     'licence': 'DATA.GOV.HK Terms and Conditions of Use (commercial use allowed with attribution)',
                     'publisher': 'Consumer Council, Hong Kong'}],
        'chains': chains_out, 'prices': prices}
