@@ -18,6 +18,10 @@ for cc, e in c.items():
         errors.append(f'{cc}: empty or wrong country')
     if e['bytes'] > 3_000_000:
         errors.append(f'{cc}: file unexpectedly large ({e["bytes"]})')
+    for ch in doc['chains']:
+        sc = ch.get('scope')
+        if sc is not None and not (isinstance(sc, list) and len(sc) <= 200 and all(isinstance(a, str) and len(a) <= 8 for a in sc)):
+            errors.append(f'{cc}: malformed scope of {ch.get("name")}')
     for row in doc['prices']:
         if len(row) < 6 or row[5] not in (0, 1, 2, 3, 4, 5, 6) or not 0 <= row[1] < len(doc['chains']):
             errors.append(f'{cc}: malformed row {row}'); break

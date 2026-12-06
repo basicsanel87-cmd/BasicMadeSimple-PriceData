@@ -21,6 +21,7 @@ ap.add_argument('--min-chain-obs', type=int, default=12)
 ap.add_argument('--max-chains', type=int, default=14)
 ap.add_argument('--catalog', default='catalog')
 ap.add_argument('--today', default=None, help='yyyy-mm-dd, default: today (UTC)')
+ap.add_argument('--report-unmatched', default=None, help='write the most frequent category tags of observations that match no catalogue product')
 ap.add_argument('--min-rows', type=int, default=12, help='smallest country file worth publishing')
 args = ap.parse_args()
 
@@ -94,6 +95,23 @@ for p in products:
         node = resolve(ov.split(':', 1)[-1].replace('-', ' '))
     if node: pmap[pid] = node
 print('products mapped to an observed OFF category:', len(pmap), 'of', len(products))
+if args.report_unmatched:
+    cand = {}
+    for p in products:
+        if p['id'] in pmap: continue
+        want = set()
+        for part in en.get(p['id'], '').split(';'): want |= toks(part)
+        best = []
+        for t, tk in tagtoks.items():
+            if tagcount[t] < 8 or not tk: continue
+            inter = len(want & tk)
+            if inter == 0: continue
+            score = inter / len(want | tk)
+            if score >= 0.5: best.append((round(score, 2), t, tagcount[t]))
+        best.sort(reverse=True)
+        if best: cand[p['id']] = best[:3]
+    json.dump({'unmapped': [p['id'] for p in products if p['id'] not in pmap], 'mapped': pmap, 'candidates': cand},
+              open(args.report_unmatched + '.products', 'w'), ensure_ascii=False)
 
 parents = {t: set(tax.get(t, {}).get('parents', [])) for t in tax}
 def ancestors(t, memo={}):
@@ -168,10 +186,47 @@ def lower_quartile(values):
     if len(v) <= 3: return v[0]
     return v[(len(v) - 1) // 4]
 
+# ---- where a chain really is -------------------------------------------------
+# A chain's price must not be recommended in a region the chain does not serve.
+# Postcode areas (the leading characters of the postcode) are used; no GPS.
+#  * catalog/chain_scope.json: chains of a limited region, curated by hand.
+#  * a "chain" seen at no more than LOCAL_MAX different shops is a local shop
+#    (e.g. one supermarket a contributor photographed); its scope is the
+#    postcode area of those shops. Without a known postcode it is never offered.
+# Everything else is treated as present all over the country (no scope key).
+LOCAL_MAX = 2
+AREA_LEN = {'US': 3, 'CA': 1}
+try:
+    CURATED = json.load(open(os.path.join(args.catalog, 'chain_scope.json')))
+except OSError:
+    CURATED = {}
+
+def postcode_area(cc, postcode):
+    pc = re.sub(r'[^0-9A-Z]', '', str(postcode or '').upper())
+    if not pc: return None
+    if cc == 'GB':
+        m = re.match(r'[A-Z]{1,2}', pc)
+        return m.group(0) if m else None
+    n = AREA_LEN.get(cc, 2)
+    return pc[:n] if len(pc) >= n else None
+
+# city states and tiny countries: one postcode area is the whole country
+NO_SCOPE = {'SG', 'LI', 'MC', 'LU', 'MT', 'CY', 'AD', 'SM', 'VA', 'HK', 'MO'}
+
+def chain_scope(cc, ck, nlocs, areas):
+    ck = ck.replace(' ', '_')
+    if cc in NO_SCOPE: return None
+    cur = CURATED.get(cc, {}).get(ck)
+    if isinstance(cur, list): return sorted(cur)
+    if ck in CURATED.get('national', []): return None
+    if nlocs <= LOCAL_MAX: return sorted(areas)
+    return None
+
 OUT = args.out
 os.makedirs(OUT, exist_ok=True)
 summary = {}
 MED = {}        # pass 1: country -> product -> pooled median (local currency)
+UNMATCHED = collections.Counter()   # (country, leaf category tag) -> observations without a catalogue product
 EXPECT = {}     # pass 2: country -> product -> (low, high) plausibility band
 
 def plausibility_bands():
@@ -209,6 +264,8 @@ for PASS in (1, 2):
       rows = collections.defaultdict(list)   # (chainkey, pid) -> [(date, unitprice, discounted)]
       chain_names = collections.defaultdict(collections.Counter)
       chain_obs = collections.Counter()
+      chain_locs = collections.defaultdict(set)    # chain -> distinct observed shops
+      chain_post = collections.defaultdict(collections.Counter)  # chain -> postcode area -> sightings
       for i in data:
           if i.get('currency') != currency or not i.get('date') or not i.get('price'): continue
           try:
@@ -220,9 +277,16 @@ for PASS in (1, 2):
           ck, raw = chain_key(loc)
           if not ck: continue
           chain_obs[ck] += 1; chain_names[ck][raw] += 1
+          chain_locs[ck].add(loc.get('osm_id') or loc.get('osm_name'))
+          area = postcode_area(cc, loc.get('osm_address_postcode'))
+          if area: chain_post[ck][area] += 1
           tags = (i.get('product') or {}).get('categories_tags') or ([i['category_tag']] if i.get('category_tag') else [])
           matched = [t for t in tags if t in node_products]
-          if not matched: continue
+          if not matched:
+              if args.report_unmatched and PASS == 2:
+                  leaf = [t for t in tags if not any(t in ancestors(o) for o in tags if o != t)]
+                  for t in leaf[:2]: UNMATCHED[(cc, t)] += 1
+              continue
           # most specific matched nodes only
           spec = [t for t in matched if not any(t in ancestors(o) for o in matched if o != t)]
           # A generic commodity (pasta, rice, flour) is not priced from ready
@@ -290,7 +354,10 @@ for PASS in (1, 2):
               if ck not in idx:
                   idx[ck] = len(chains)
                   name = chain_names[ck].most_common(1)[0][0]
-                  chains.append({'id': ck.replace(' ', '_'), 'name': name, 'obs': chain_obs[ck]})
+                  entry = {'id': ck.replace(' ', '_'), 'name': name, 'obs': chain_obs[ck]}
+                  scope = chain_scope(cc, ck, len(chain_locs[ck]), chain_post[ck])
+                  if scope is not None: entry['scope'] = scope
+                  chains.append(entry)
               observed[(idx[ck], pid)] = up
               prices.append([pid, idx[ck], round(up, 4), len(use), use[0][0], 1 if not regular else 0])
       if len(prices) < args.min_rows: continue
@@ -323,3 +390,5 @@ for PASS in (1, 2):
       print(f'{cc}: obs={len(data)} chains={len(chains)} products={len(prods)} rows={len(prices)}')
 
 json.dump(summary, open(os.path.join(OUT, '_summary.json'), 'w'))
+if args.report_unmatched:
+    json.dump([[cc, t, n] for (cc, t), n in UNMATCHED.most_common(4000)], open(args.report_unmatched, 'w'), ensure_ascii=False)

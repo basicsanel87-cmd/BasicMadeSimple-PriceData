@@ -6,6 +6,9 @@ Canada : Statistics Canada, table 18-10-0245-01 "Monthly average retail prices
          with attribution).
 USA    : U.S. Bureau of Labor Statistics, Average Price Data (series APU0000...,
          U.S. city average; public domain), read through the public API.
+Ireland: Central Statistics Office, table CPM12 "National Average Price" (CC BY 4.0).
+New Zealand: Stats NZ, Food Price Index selected monthly weighted average prices
+         (CC BY 4.0).
 Output : <out>/CA.part.json and <out>/US.part.json with one chain of type
          "national_average" and kind 5 rows (price per kg, per litre or per piece).
 
@@ -20,7 +23,7 @@ ap.add_argument('--catalog', default='catalog')
 ap.add_argument('--out', default='work/parts')
 ap.add_argument('--cache', default='work/avg_cache')
 ap.add_argument('--today', default=None)
-ap.add_argument('--only', default='CA,US')
+ap.add_argument('--only', default='CA,US,IE,NZ')
 args = ap.parse_args()
 TODAY = datetime.date.fromisoformat(args.today) if args.today else datetime.datetime.now(datetime.timezone.utc).date()
 UA = 'BasicMadeSimple-PriceData/1.0 (+https://github.com/basicsanel87-cmd/BasicMadeSimple-PriceData)'
@@ -138,8 +141,78 @@ def usa():
     write('US', 'USD', src, {'id': 'avg_us', 'name': 'United States, national average', 'type': 'national_average', 'source': 0}, out)
 
 
+# ---------------------------------------------------------------- Ireland
+def ireland():
+    mapping = json.load(open(os.path.join(args.catalog, 'avg_ie.json'), encoding='utf-8'))
+    raw = get('https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/CPM12/CSV/1.0/en').decode('utf-8-sig')
+    newest = {}
+    for r in csv.DictReader(io.StringIO(raw)):
+        if not r['VALUE']:
+            continue
+        try:
+            t = datetime.datetime.strptime(r['Month'], '%Y %B')
+        except ValueError:
+            continue
+        key = r['Consumer Item'].strip()
+        if key not in newest or t > newest[key][0]:
+            newest[key] = (t, float(r['VALUE']))
+    out = []
+    for pid, (label, amount, unit) in mapping.items():
+        pr = products.get(pid)
+        if not pr or pr['unit'] != unit or label not in newest:
+            if pr and label in newest:
+                print('skip', pid, unit, file=sys.stderr)
+            continue
+        t, value = newest[label]
+        if (TODAY.year - t.year) * 12 + TODAY.month - t.month > 6:
+            continue
+        out.append([pid, 0, round(value / amount, 4), 1, f'{t.year}-{t.month:02d}-01', 5])
+    src = [{'id': 'ie_cso_cpm12', 'name': 'Central Statistics Office Ireland, CPM12 National Average Price',
+            'url': 'https://data.cso.ie/table/CPM12', 'licence': 'Creative Commons Attribution 4.0 (CC BY 4.0)',
+            'publisher': 'Central Statistics Office, Ireland'}]
+    write('IE', 'EUR', src, {'id': 'avg_ie', 'name': 'Ireland, national average', 'type': 'national_average', 'source': 0}, out)
+
+
+# ---------------------------------------------------------------- New Zealand
+def new_zealand():
+    mapping = json.load(open(os.path.join(args.catalog, 'avg_nz.json'), encoding='utf-8'))
+    page = get('https://www.stats.govt.nz/large-datasets/csv-files-for-download/').decode('utf-8', 'replace').replace('\\/', '/')
+    found = {}
+    for m in re.finditer(r'(Selected-price-indexes/Selected-price-indexes-([A-Za-z]+)-(\d{4})/Download-data/selected-price-indexes-[a-z]+-\d{4}\.csv)', page):
+        try:
+            found[datetime.datetime.strptime(f'{m.group(2)} {m.group(3)}', '%B %Y')] = m.group(1)
+        except ValueError:
+            pass
+    if not found:
+        raise RuntimeError('no Stats NZ selected price indexes file found')
+    path = found[max(found)]
+    raw = get('https://www.stats.govt.nz/assets/Uploads/' + path).decode('utf-8-sig')
+    newest = {}
+    for r in csv.DictReader(io.StringIO(raw)):
+        if 'Weighted Average Prices' not in r['Group'] or r['Data_value'] in ('', 'NA'):
+            continue
+        key = r['Series_title_1'].strip()
+        if key not in newest or r['Period'] > newest[key][0]:
+            newest[key] = (r['Period'], float(r['Data_value']))
+    out = []
+    for pid, (label, amount, unit) in mapping.items():
+        pr = products.get(pid)
+        if not pr or pr['unit'] != unit or label not in newest:
+            continue
+        period, value = newest[label]
+        y, m = int(period[:4]), int(period[5:7])
+        if (TODAY.year - y) * 12 + TODAY.month - m > 6:
+            continue
+        out.append([pid, 0, round(value / amount, 4), 1, f'{y}-{m:02d}-01', 5])
+    src = [{'id': 'nz_statsnz_fpi', 'name': 'Stats NZ, Food Price Index selected monthly weighted average prices',
+            'url': 'https://www.stats.govt.nz/large-datasets/csv-files-for-download/',
+            'licence': 'Creative Commons Attribution 4.0 International (CC BY 4.0)',
+            'publisher': 'Stats NZ'}]
+    write('NZ', 'NZD', src, {'id': 'avg_nz', 'name': 'New Zealand, national average', 'type': 'national_average', 'source': 0}, out)
+
+
 for cc in args.only.split(','):
     try:
-        {'CA': canada, 'US': usa}[cc.strip()]()
+        {'CA': canada, 'US': usa, 'IE': ireland, 'NZ': new_zealand}[cc.strip()]()
     except Exception as e:
         print(f'{cc}: failed: {e}', file=sys.stderr)

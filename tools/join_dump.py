@@ -23,7 +23,8 @@ def lines(name):
                 yield json.loads(line)
 
 
-LOC_KEYS = ('osm_name', 'osm_brand', 'osm_tag_value', 'osm_address_country_code')
+LOC_KEYS = ('osm_name', 'osm_brand', 'osm_tag_value', 'osm_address_country_code',
+            'osm_id', 'osm_address_postcode')
 locations = {}
 for l in lines('locations.jsonl.gz'):
     if l.get('type') != 'OSM' or not l.get('osm_address_country_code'):
