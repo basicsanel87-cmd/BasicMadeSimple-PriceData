@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Turns the per-country files into the published feed folder.
+
+feed/manifest.json   small index the app downloads first
+feed/ref_<CC>.json   one price file per country (the app fetches only its own)
+feed/ATTRIBUTION.txt, feed/LICENSE-ODbL.txt
+"""
+import argparse, datetime, hashlib, json, os, shutil
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--src', required=True, help='folder with ref_<CC>.json from build_reference.py')
+ap.add_argument('--out', required=True)
+ap.add_argument('--extra', default=None, help='folder with <CC>.part.json files (retailer lists, averages) merged into the countries')
+ap.add_argument('--today', default=None)
+args = ap.parse_args()
+
+today = args.today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+os.makedirs(args.out, exist_ok=True)
+countries = {}
+docs = {}
+for name in sorted(os.listdir(args.src)):
+    if name.startswith('ref_') and name.endswith('.json'):
+        docs[name[4:-5]] = json.load(open(os.path.join(args.src, name), encoding='utf-8'))
+        assert docs[name[4:-5]]['country'] == name[4:-5], name
+
+
+def merge(base, part):
+    """Adds the chains, sources and rows of an official list to a country file.
+    A chain present in both is taken from the official list only."""
+    ids = {c['id'] for c in part['chains']}
+    keep = [i for i, c in enumerate(base['chains']) if c['id'] not in ids]
+    remap = {old: new for new, old in enumerate(keep)}
+    chains = [base['chains'][i] for i in keep]
+    rows = [[r[0], remap[r[1]]] + r[2:] for r in base['prices'] if r[1] in remap]
+    sources = list(base.get('sources', []))
+    off_c, off_s = len(chains), len(sources)
+    for c in part['chains']:
+        c = dict(c)
+        if 'source' in c:
+            c['source'] += off_s
+        chains.append(c)
+    sources += part.get('sources', [])
+    rows += [[r[0], r[1] + off_c] + r[2:] for r in part['prices']]
+    base.update(chains=chains, prices=rows, sources=sources)
+    base['generated'] = max(base['generated'], part['generated'])
+    return base
+
+
+if args.extra and os.path.isdir(args.extra):
+    for name in sorted(os.listdir(args.extra)):
+        if not name.endswith('.part.json'):
+            continue
+        part = json.load(open(os.path.join(args.extra, name), encoding='utf-8'))
+        cc = part['country']
+        if cc in docs:
+            assert docs[cc]['currency'] == part['currency'], cc
+            docs[cc] = merge(docs[cc], part)
+        else:
+            part.setdefault('source', 'official retailer price lists')
+            docs[cc] = part
+
+for cc, doc in sorted(docs.items()):
+    name = f'ref_{cc}.json'
+    raw = json.dumps(doc, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    with open(os.path.join(args.out, name), 'wb') as f:
+        f.write(raw)
+    countries[cc] = {
+        'file': name,
+        'sha256': hashlib.sha256(raw).hexdigest(),
+        'bytes': len(raw),
+        'generated': doc['generated'],
+        'currency': doc['currency'],
+        'chains': len(doc['chains']),
+        'rows': len(doc['prices']),
+    }
+manifest = {'schema': 1, 'generated': today, 'source': 'Open Prices (Open Food Facts), ODbL 1.0; official retailer price lists where stated per source', 'countries': countries}
+with open(os.path.join(args.out, 'manifest.json'), 'w') as f:
+    json.dump(manifest, f, separators=(',', ':'), sort_keys=True)
+for extra in ('ATTRIBUTION.txt', 'LICENSE-ODbL.txt'):
+    if os.path.exists(extra):
+        shutil.copyfile(extra, os.path.join(args.out, extra))
+print(f'{len(countries)} countries, {sum(c["bytes"] for c in countries.values())/1e6:.2f} MB, generated {today}')
