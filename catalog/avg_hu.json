@@ -1,0 +1,353 @@
+{
+ "_comment": "KSH (Hungarian Central Statistical Office) STADAT table 1.1.1.4 'Egyes termekek es szolgaltatasok eves fogyasztoi atlagara (nyers adatok) [Ft]' = annual average consumer prices of selected products, HUF per the unit in the item name (kg, liter, piece, pack). Each entry: catalogue product -> list of [KSH item code (Kodszam), exact item name as in the CSV (the builder refuses a changed name), quantity of the priced pack in the catalogue unit]; several items of one product are combined with the median. Items with a pack-size range (for example '125-150 g') or a unit that does not convert (white cabbage per kg versus catalogue piece, cucumber per kg versus piece) are left out on purpose.",
+ "items": {
+  "g_porkloin": [
+   [
+    "10001",
+    "Rövidkaraj, kg",
+    1
+   ]
+  ],
+  "g_roastbeef": [
+   [
+    "10103",
+    "Marhahús, rostélyos, csontos vagy csont nélküli, kg",
+    1
+   ]
+  ],
+  "g_wholechicken": [
+   [
+    "10401",
+    "Bontott csirke, kg",
+    1
+   ]
+  ],
+  "g_chickenleg": [
+   [
+    "10405",
+    "Csirkecomb, kg",
+    1
+   ]
+  ],
+  "g_chickenwing": [
+   [
+    "10407",
+    "Csirkeszárny, kg",
+    1
+   ]
+  ],
+  "g_turkey": [
+   [
+    "10408",
+    "Pulykamellfilé, kg",
+    1
+   ]
+  ],
+  "g_chicken": [
+   [
+    "10409",
+    "Csirkemellfilé (csont és bőr nélkül), kg",
+    1
+   ]
+  ],
+  "g_sausage": [
+   [
+    "10502",
+    "Téliszalámi, kg",
+    1
+   ]
+  ],
+  "g_smokedturkey": [
+   [
+    "10506",
+    "Pulykamell sonka, szeletelt, kg",
+    1
+   ]
+  ],
+  "g_lyoner": [
+   [
+    "10601",
+    "Párizsi felvágott, kg",
+    1
+   ]
+  ],
+  "g_wiener": [
+   [
+    "10602",
+    "Virsli, sertés vagy baromfi, kg",
+    1
+   ]
+  ],
+  "g_bacon": [
+   [
+    "12201",
+    "Csemegeszalonna, füstölt (előre csomagolt is), kg",
+    1
+   ]
+  ],
+  "g_eggs": [
+   [
+    "11001",
+    "Tojás, 10 darab",
+    10
+   ]
+  ],
+  "g_milk": [
+   [
+    "11101",
+    "Pasztőrözött ESL tej, 2,8 %, liter",
+    1
+   ],
+   [
+    "11104",
+    "UHT tartós tej dobozban, 2,8% zsírtartalom, liter",
+    1
+   ]
+  ],
+  "g_lowfatmilk": [
+   [
+    "11103",
+    "Pasztőrözött ESL tej, 1,5 %, liter",
+    1
+   ]
+  ],
+  "g_sourcream": [
+   [
+    "11301",
+    "Tejföl, 20% zsírtartalom, kg",
+    1
+   ]
+  ],
+  "g_butter": [
+   [
+    "12001",
+    "Vaj, legalább 80% zsírtartalom, 100 g-os csomagolásban, db",
+    0.1
+   ]
+  ],
+  "g_sunfloweroil": [
+   [
+    "12301",
+    "Napraforgó-étolaj, liter",
+    1
+   ]
+  ],
+  "g_flour": [
+   [
+    "13002",
+    "Liszt, finomliszt, kg",
+    1
+   ]
+  ],
+  "g_rice": [
+   [
+    "13101",
+    "Rizs, hántolt, fényezetlen, kg",
+    1
+   ]
+  ],
+  "g_whitebread": [
+   [
+    "13201",
+    "Kenyér, fehér, kg",
+    1
+   ]
+  ],
+  "g_mixedbread": [
+   [
+    "13206",
+    "Félbarna kenyér, kg",
+    1
+   ]
+  ],
+  "g_rolls": [
+   [
+    "13301",
+    "Zsemle, 1 db",
+    1
+   ]
+  ],
+  "g_sugar": [
+   [
+    "13501",
+    "Kristálycukor, kg",
+    1
+   ]
+  ],
+  "g_honey": [
+   [
+    "13910",
+    "Akácméz, kg",
+    1
+   ]
+  ],
+  "g_potato": [
+   [
+    "14002",
+    "Burgonya, kg",
+    1
+   ]
+  ],
+  "g_carrot": [
+   [
+    "14101",
+    "Sárgarépa, kg",
+    1
+   ]
+  ],
+  "g_onion": [
+   [
+    "14103",
+    "Vöröshagyma, kg",
+    1
+   ]
+  ],
+  "g_tomato": [
+   [
+    "14107",
+    "Paradicsom, kg",
+    1
+   ]
+  ],
+  "g_pepper": [
+   [
+    "14108",
+    "Zöldpaprika (szántóföldi és primőr együtt), kg",
+    1
+   ]
+  ],
+  "g_mushroom": [
+   [
+    "14111",
+    "Gomba, kg",
+    1
+   ]
+  ],
+  "g_apple": [
+   [
+    "14201",
+    "Alma, kg",
+    1
+   ]
+  ],
+  "g_pear": [
+   [
+    "14209",
+    "Körte, kg",
+    1
+   ]
+  ],
+  "g_lemon": [
+   [
+    "14221",
+    "Citrom, kg",
+    1
+   ]
+  ],
+  "g_banana": [
+   [
+    "14222",
+    "Banán, kg",
+    1
+   ]
+  ],
+  "g_orange": [
+   [
+    "14224",
+    "Narancs, kg",
+    1
+   ]
+  ],
+  "g_orangejuice": [
+   [
+    "14310",
+    "Dobozos narancslé, 1 l, doboz",
+    1
+   ]
+  ],
+  "g_jam": [
+   [
+    "14508",
+    "Gyümölcslekvár, 250650 g, min. 50%, kg",
+    1
+   ]
+  ],
+  "g_beans": [
+   [
+    "14601",
+    "Szárazbab, csomagolt is, kg",
+    1
+   ]
+  ],
+  "g_walnut": [
+   [
+    "14701",
+    "Tisztított dió, csomagolt is (nem darált, nem cukrozott),kg",
+    1
+   ]
+  ],
+  "g_salt": [
+   [
+    "15204",
+    "Só, étkezési, finomított, 1 kg (kivéve tengeri só), kg",
+    1
+   ]
+  ],
+  "g_paprika_spice": [
+   [
+    "15202",
+    "Fűszerpaprika, csemege, 75100 g-os tasakból 1 kg-ra számítva",
+    1
+   ]
+  ],
+  "g_water": [
+   [
+    "17305",
+    "Ásványvíz, 1,5 l, szénsavas, palack",
+    1.5
+   ]
+  ],
+  "g_cola": [
+   [
+    "17309",
+    "Coca Cola vagy Pepsi 12,5 l-es palackban, liter",
+    1
+   ]
+  ],
+  "g_whitewine": [
+   [
+    "18001",
+    "Földrajzi jelzés nélküli (FN) fehér bor, 12 l, liter",
+    1
+   ]
+  ],
+  "g_redwine": [
+   [
+    "18002",
+    "Földrajzi jelzés nélküli (FN) vörös bor, 12 l, liter",
+    1
+   ]
+  ],
+  "g_sparkling": [
+   [
+    "18007",
+    "Tankpezsgő, 0,75 literes, palack",
+    0.75
+   ]
+  ],
+  "g_helles": [
+   [
+    "18101",
+    "Sör, világos, lager típusú, 0,330,5 l, liter",
+    1
+   ]
+  ],
+  "g_wheatbeer": [
+   [
+    "18102",
+    "Sör, felsőerjesztésű (IPA, APA vagy ale) vagy búza, 0,330,5 l, liter",
+    1
+   ]
+  ]
+ }
+}

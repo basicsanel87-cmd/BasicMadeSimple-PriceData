@@ -1,0 +1,580 @@
+{
+ "_comment": "Statistical Office of the Slovak Republic, STATdata, dataset sp1828ms 'Average consumer prices of selected products' (monthly, EUR, since 2023). Each entry: catalogue product -> list of [exact English item name incl. COICOP code, exact unit text, quantity of that pack in the catalogue unit]; several items of one product are combined with the median (unit prices are per kg, per litre or per piece). The builder refuses an item whose name or unit text changed. Left out on purpose: kiwi and honey (the published levels, 0.6 and 4.7 EUR per kg, are implausible for the stated units), items sold in a pack the catalogue has no equivalent for, tomato 'Eur / 250g' is converted, ketchup (grams versus litres), non-food items. Removed on review (approximate matches, not safe): g_mixedbread, g_quark.",
+ "items": {
+  "g_rice": [
+   [
+    "0111110001 Rice shelled",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_flour": [
+   [
+    "0111210001 Plain wheat flour",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_bread": [
+   [
+    "0111320001 Whole wheat bread",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_rolls": [
+   [
+    "0111330001 Roll",
+    "Eur / 40g",
+    1
+   ]
+  ],
+  "g_pasta": [
+   [
+    "0111620001 Eggless pasta",
+    "Eur / 500g",
+    0.5
+   ]
+  ],
+  "g_eggpasta": [
+   [
+    "0111610001 Egg pastas",
+    "Eur / 500g",
+    0.5
+   ]
+  ],
+  "g_oats": [
+   [
+    "0111710001 Oat flakes",
+    "Eur / 400g",
+    0.4
+   ]
+  ],
+  "g_porkneck": [
+   [
+    "0112210001 Boneless pork neck",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_porkshoulder": [
+   [
+    "0112230001 Boneless pork shoulder",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_porkchop": [
+   [
+    "0112220001 Pork cutlet with the bone",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_porkbelly": [
+   [
+    "0112270001 Pork flank",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_beefroast": [
+   [
+    "0112130001 Boneless round roast",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_chicken": [
+   [
+    "0112410002 Chicken breast",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_wholechicken": [
+   [
+    "0112410001 Chicken frier",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_chickenliver": [
+   [
+    "0112610001 Chicken liver",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_cookedham": [
+   [
+    "0112710001 Ham braised pork",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_wiener": [
+   [
+    "0112720002 Frankfurters (all types)",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_sausage": [
+   [
+    "0112770002 Fine salami",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_pate": [
+   [
+    "0112830001 Liver pate",
+    "Eur / 100g",
+    0.1
+   ]
+  ],
+  "g_luncheonmeat": [
+   [
+    "0112830002 Luncheonmeat pork",
+    "Eur / 400g",
+    0.4
+   ]
+  ],
+  "g_fish": [
+   [
+    "0113240001 Fish fillets",
+    "Eur / kg",
+    1
+   ],
+   [
+    "0113210001 Frozen fish - fillets",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_sardines": [
+   [
+    "0113650001 Sardines",
+    "Eur / 125g",
+    0.125
+   ]
+  ],
+  "g_milk": [
+   [
+    "0114110001 Fresh whole milk",
+    "Eur / l",
+    1
+   ],
+   [
+    "0114120001 Durable whole milk",
+    "Eur / l",
+    1
+   ]
+  ],
+  "g_lowfatmilk": [
+   [
+    "0114210001 Fresh semi skim milk",
+    "Eur / l",
+    1
+   ],
+   [
+    "0114220001 Durable semi-skimmed milk",
+    "Eur / l",
+    1
+   ]
+  ],
+  "g_fruityogurt": [
+   [
+    "0114420001 Flavoured yoghurt",
+    "Eur / 150g",
+    0.15
+   ]
+  ],
+  "g_edam": [
+   [
+    "0114550001 Edam cheese",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_processedcheese": [
+   [
+    "0114570001 Processed cheese",
+    "Eur / 100g",
+    0.1
+   ]
+  ],
+  "g_sourcream": [
+   [
+    "0114610001 Sour cream",
+    "Eur / 200g",
+    0.2
+   ]
+  ],
+  "g_cream": [
+   [
+    "0114620001 Whipping cream",
+    "Eur / 250ml",
+    0.25
+   ]
+  ],
+  "g_eggs": [
+   [
+    "0114720002 Chicken eggs M (10 pcs)",
+    "Eur / 10 pieces",
+    10
+   ]
+  ],
+  "g_butter": [
+   [
+    "0115110001 Fresh butter",
+    "Eur / 250g",
+    0.25
+   ]
+  ],
+  "g_margarine": [
+   [
+    "0115210001 Margarine",
+    "Eur / 400g",
+    0.4
+   ]
+  ],
+  "g_oliveoil": [
+   [
+    "0115320001 Virgin olive oil",
+    "Eur / 500ml",
+    0.5
+   ]
+  ],
+  "g_sunfloweroil": [
+   [
+    "0115410001 Sunflower oil",
+    "Eur / l",
+    1
+   ]
+  ],
+  "g_oil": [
+   [
+    "0115420001 Rapeseed oil",
+    "Eur / l",
+    1
+   ]
+  ],
+  "g_lard": [
+   [
+    "0115510001 Lard",
+    "Eur / 250g",
+    0.25
+   ]
+  ],
+  "g_apple": [
+   [
+    "0116110001 Apples",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_grape": [
+   [
+    "0116120001 Grape",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_banana": [
+   [
+    "0116130001 Bananas",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_lemon": [
+   [
+    "0116160001 Lemons",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_orange": [
+   [
+    "0116160002 Oranges",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_mandarin": [
+   [
+    "0116160003 Mandarins",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_peach": [
+   [
+    "0116180001 Peaches",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_nectarine": [
+   [
+    "0116180002 Nectarines",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_plum": [
+   [
+    "0116180003 Plums",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_apricot": [
+   [
+    "0116180004 Apricots",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_pear": [
+   [
+    "0116180005 Pears",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_carrot": [
+   [
+    "0117110002 Carrots",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_onion": [
+   [
+    "0117120001 Yellow onion",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_garlic": [
+   [
+    "0117120002 Garlic",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_tomato": [
+   [
+    "0117150001 Tomatoes",
+    "Eur / 250g",
+    0.25
+   ]
+  ],
+  "g_pepper": [
+   [
+    "0117150002 Peppers",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_mushroom": [
+   [
+    "0117180001 Fresh mushrooms",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_frozenveg": [
+   [
+    "0117230001 Frozen vegetable mix",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_frozenspinach": [
+   [
+    "0117240001 Frozen spinach",
+    "Eur / 400g",
+    0.4
+   ]
+  ],
+  "g_beans": [
+   [
+    "0117360001 Dry beans",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_lentils": [
+   [
+    "0117360002 Lentils",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_potato": [
+   [
+    "0117410001 Potatoes",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_fries": [
+   [
+    "0117420001 French fries",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_sugar": [
+   [
+    "0118110001 Granulated sugar",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_powderedsugar": [
+   [
+    "0118120001 Powdered sugar",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_strawberryjam": [
+   [
+    "0118220001 Strawberry jam",
+    "Eur / 220g",
+    0.22
+   ]
+  ],
+  "g_milkchocolate": [
+   [
+    "0118310001 Milk chocolate",
+    "Eur / 100g",
+    0.1
+   ]
+  ],
+  "g_pralines": [
+   [
+    "0118340001 Chocolate bonbonniere",
+    "Eur / 250g",
+    0.25
+   ]
+  ],
+  "g_vinegar": [
+   [
+    "0119110001 Vinegar",
+    "Eur / l",
+    1
+   ]
+  ],
+  "g_mustard": [
+   [
+    "0119120001 Full fat mustard",
+    "Eur / 200g",
+    0.2
+   ]
+  ],
+  "g_salt": [
+   [
+    "0119210001 Salt",
+    "Eur / kg",
+    1
+   ]
+  ],
+  "g_paprika_spice": [
+   [
+    "0119230001 Sweet pepper ground",
+    "Eur / 50g",
+    0.05
+   ]
+  ],
+  "g_infantformula": [
+   [
+    "0119310001 Milk powder for infant formula",
+    "Eur / 400g",
+    0.4
+   ]
+  ],
+  "g_yeast": [
+   [
+    "0119910001 Fresh yeast",
+    "Eur / 42g",
+    0.042
+   ]
+  ],
+  "g_coffee": [
+   [
+    "0121110002 Coffee beans - 250g",
+    "Eur / 250g",
+    0.25
+   ]
+  ],
+  "g_instantcoffee": [
+   [
+    "0121130001 Instant coffee",
+    "Eur / 100g",
+    0.1
+   ]
+  ],
+  "g_cocoa": [
+   [
+    "0121310001 Cocoa powder",
+    "Eur / 100g",
+    0.1
+   ]
+  ],
+  "g_cocoadrinkpowder": [
+   [
+    "0121320001 Instant cocoa powder",
+    "Eur / 450g",
+    0.45
+   ]
+  ],
+  "g_water": [
+   [
+    "0122110001 Mineral water",
+    "Eur / l",
+    1
+   ]
+  ],
+  "g_cola": [
+   [
+    "0122210001 Cola-based lemonade",
+    "Eur / l",
+    1
+   ]
+  ],
+  "g_soda": [
+   [
+    "0122220001 Fruit-based lemonade",
+    "Eur / l",
+    1
+   ]
+  ],
+  "g_whitewine": [
+   [
+    "02102102 White wine bottled",
+    "Eur / l",
+    1
+   ]
+  ],
+  "g_beer": [
+   [
+    "02103102 Beer 12° bottled",
+    "Eur / 500ml",
+    0.5
+   ]
+  ],
+  "g_helles": [
+   [
+    "0213120002 Lager beer",
+    "Eur / l",
+    1
+   ]
+  ]
+ }
+}

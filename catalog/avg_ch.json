@@ -1,0 +1,778 @@
+{
+ "_comment": "Switzerland. 'bfs': exact article names (column A) of the Federal Statistical Office workbook 'LIK, ausgewaehlte Durchschnittspreise aktueller Monat' (price in CHF for the pack in columns B/C, converted to kg, l or pieces). 'blw': [product, production system] of the Federal Office for Agriculture market data cubes (Milk, Bread/Cereals/Flour, Oilseeds, Fruits/Vegetables/Potatoes; 'Consumption_Price_Month', 'Ab Detailhandel', region 'Schweiz'; CHF per kg, per litre or per piece). All listed values of a product are combined with the median. Left out on purpose: BLW egg prices (cube unit is Rappen per egg, not CHF), organic lines, BLW yoghurt-natur and Vollrahm (bulk packs, 30-50% below the BFS pack prices), potatoes from BLW (bulk lines), items sold per piece where the catalogue has kg (lemons, kiwis, cauliflower, cabbage) and vice versa, pieces of sausage (Cervelat, Wienerli).",
+ "items": {
+  "g_milk": {
+   "bfs": [
+    "Vollmilch pasteurisiert",
+    "Vollmilch UHT"
+   ],
+   "blw": [
+    [
+     "Vollmilch Past",
+     "Konventionell"
+    ],
+    [
+     "Vollmilch UHT",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_lowfatmilk": {
+   "bfs": [
+    "Drinkmilch pasteurisiert",
+    "Drinkmilch UHT"
+   ],
+   "blw": [
+    [
+     "Milch Drink Past",
+     "Konventionell"
+    ],
+    [
+     "Milch Drink UHT",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_skimmilk": {
+   "bfs": [],
+   "blw": [
+    [
+     "Magermilch UHT",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_emmental": {
+   "bfs": [
+    "Emmentaler"
+   ],
+   "blw": [
+    [
+     "Emmentaler mild",
+     "Konventionell"
+    ],
+    [
+     "Emmentaler surchoix",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_gruyere": {
+   "bfs": [
+    "Greyerzer"
+   ],
+   "blw": [
+    [
+     "Gruyère mild",
+     "Konventionell"
+    ],
+    [
+     "Gruyère surchoix",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_tilsiter": {
+   "bfs": [
+    "Tilsiter"
+   ],
+   "blw": [
+    [
+     "Tilsiter mild",
+     "Konventionell"
+    ],
+    [
+     "Tilsiter surchoix",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_appenzeller": {
+   "bfs": [],
+   "blw": [
+    [
+     "Appenzeller mild",
+     "Konventionell"
+    ],
+    [
+     "Appenzeller surchoix",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_raclette": {
+   "bfs": [],
+   "blw": [
+    [
+     "Raclettekäse",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_edam": {
+   "bfs": [],
+   "blw": [
+    [
+     "Edamer CH",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_camembert": {
+   "bfs": [],
+   "blw": [
+    [
+     "Camembert 60%",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_mozzarella": {
+   "bfs": [],
+   "blw": [
+    [
+     "Mozzarella",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_cottage": {
+   "bfs": [],
+   "blw": [
+    [
+     "Hüttenkäse nature 15%",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_yogurt": {
+   "bfs": [
+    "Joghurt, nature 120-180 gr"
+   ],
+   "blw": []
+  },
+  "g_fruityogurt": {
+   "bfs": [
+    "Joghurt aromatisiert oder mit Früchten 120-180 gr"
+   ],
+   "blw": [
+    [
+     "Fruchtjoghurt",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_cream": {
+   "bfs": [
+    "Vollrahm, verpackt, 1.8-2.5 dl"
+   ],
+   "blw": []
+  },
+  "g_coffeecream": {
+   "bfs": [
+    "Kaffeerahm, verpackt, 1.8-2.5 dl"
+   ],
+   "blw": []
+  },
+  "g_cookingcream": {
+   "bfs": [],
+   "blw": [
+    [
+     "Halbrahm UHT 25%",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_butter": {
+   "bfs": [
+    "Die Butter (Kochbutter)"
+   ],
+   "blw": [
+    [
+     "Kochbutter (Die Butter)",
+     "Konventionell"
+    ]
+   ]
+  },
+  "g_eggs": {
+   "bfs": [
+    "Inländische Eier (Bodenhaltung)",
+    "Ausländische Eier"
+   ],
+   "blw": []
+  },
+  "g_potato": {
+   "bfs": [
+    "Kartoffeln, 1 kg"
+   ],
+   "blw": []
+  },
+  "g_chocolate": {
+   "bfs": [
+    "Schokolade in Tafelform"
+   ],
+   "blw": []
+  },
+  "g_sugar": {
+   "bfs": [
+    "Kristall-Zucker"
+   ],
+   "blw": [
+    [
+     "Kristallzucker, nicht bio",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_water": {
+   "bfs": [
+    "Natürliche Mineralwasser, 1.5 l"
+   ],
+   "blw": []
+  },
+  "g_flour": {
+   "bfs": [],
+   "blw": [
+    [
+     "Weissmehl, nicht bio",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_wholewheatflour": {
+   "bfs": [],
+   "blw": [
+    [
+     "Vollkornmehl, nicht bio",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_speltflour": {
+   "bfs": [],
+   "blw": [
+    [
+     "Dinkelmehl",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_whitebread": {
+   "bfs": [],
+   "blw": [
+    [
+     "Halbweissbrot, nicht bio, Durchschnitt",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_oil": {
+   "bfs": [],
+   "blw": [
+    [
+     "Rapsöl, nicht bio, CH",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_sunfloweroil": {
+   "bfs": [],
+   "blw": [
+    [
+     "Sonnenblumenöl, nicht bio, CH",
+     "Nicht-Bio"
+    ],
+    [
+     "Sonnenblumenöl, nicht bio, Import",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_beef": {
+   "bfs": [
+    "Gehacktes Rindfleisch"
+   ],
+   "blw": []
+  },
+  "g_beefgoulash": {
+   "bfs": [
+    "Rindsvoressen"
+   ],
+   "blw": []
+  },
+  "g_beefroast": {
+   "bfs": [
+    "Rindsbraten"
+   ],
+   "blw": []
+  },
+  "g_vealschnitzel": {
+   "bfs": [
+    "Kalbsplätzli"
+   ],
+   "blw": []
+  },
+  "g_vealroast": {
+   "bfs": [
+    "Kalbsbraten"
+   ],
+   "blw": []
+  },
+  "g_porkschnitzel": {
+   "bfs": [
+    "Schweinsplätzli"
+   ],
+   "blw": []
+  },
+  "g_porkfilet": {
+   "bfs": [
+    "Schweinsfilet"
+   ],
+   "blw": []
+  },
+  "g_porkchop": {
+   "bfs": [
+    "Schweinskoteletts"
+   ],
+   "blw": []
+  },
+  "g_porkroast": {
+   "bfs": [
+    "Schweinsbraten"
+   ],
+   "blw": []
+  },
+  "g_apple": {
+   "bfs": [],
+   "blw": [
+    [
+     "Äpfel Gala I",
+     "Nicht-Bio"
+    ],
+    [
+     "Äpfel Golden I",
+     "Nicht-Bio"
+    ],
+    [
+     "Äpfel Braeburn I",
+     "Nicht-Bio"
+    ],
+    [
+     "Äpfel Boskoop I",
+     "Nicht-Bio"
+    ],
+    [
+     "Äpfel Übrige I",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_pear": {
+   "bfs": [],
+   "blw": [
+    [
+     "Birnen Conférence I",
+     "Nicht-Bio"
+    ],
+    [
+     "Birnen Williams I",
+     "Nicht-Bio"
+    ],
+    [
+     "Birnen Gute Luise I",
+     "Nicht-Bio"
+    ],
+    [
+     "Birnen Übrige I",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_banana": {
+   "bfs": [],
+   "blw": [
+    [
+     "Bananen",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_orange": {
+   "bfs": [],
+   "blw": [
+    [
+     "Blondorangen",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_clementine": {
+   "bfs": [],
+   "blw": [
+    [
+     "Clementinen",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_grape": {
+   "bfs": [],
+   "blw": [
+    [
+     "Trauben weiss kernlos",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_peach": {
+   "bfs": [],
+   "blw": [
+    [
+     "Pfirsiche",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_nectarine": {
+   "bfs": [],
+   "blw": [
+    [
+     "Nektarinen",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_damson": {
+   "bfs": [],
+   "blw": [
+    [
+     "Zwetschgen",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_apricot": {
+   "bfs": [],
+   "blw": [
+    [
+     "Aprikosen",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_cherry": {
+   "bfs": [],
+   "blw": [
+    [
+     "Kirschen 24mm+",
+     "Nicht-Bio"
+    ],
+    [
+     "Kirschen 28mm+",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_strawberry": {
+   "bfs": [],
+   "blw": [
+    [
+     "Erdbeeren, Inland",
+     "Nicht-Bio"
+    ],
+    [
+     "Erdbeeren, Ausland",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_raspberry": {
+   "bfs": [],
+   "blw": [
+    [
+     "Himbeeren",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_blueberry": {
+   "bfs": [],
+   "blw": [
+    [
+     "Heidelbeeren",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_blackberry": {
+   "bfs": [],
+   "blw": [
+    [
+     "Brombeeren",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_avocado": {
+   "bfs": [],
+   "blw": [
+    [
+     "Avocados",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_pineapple": {
+   "bfs": [],
+   "blw": [
+    [
+     "Ananas",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_mango": {
+   "bfs": [],
+   "blw": [
+    [
+     "Mangos",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_cantaloupe": {
+   "bfs": [],
+   "blw": [
+    [
+     "Melonen Charentais",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_tomato": {
+   "bfs": [],
+   "blw": [
+    [
+     "Tomaten Rispe",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_beeftomato": {
+   "bfs": [],
+   "blw": [
+    [
+     "Tomaten Fleisch",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_cherrytomato": {
+   "bfs": [],
+   "blw": [
+    [
+     "Tomaten Cherry",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_cucumber": {
+   "bfs": [],
+   "blw": [
+    [
+     "Salatgurken",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_pepper": {
+   "bfs": [],
+   "blw": [
+    [
+     "Peperoni",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_carrot": {
+   "bfs": [],
+   "blw": [
+    [
+     "Karotten",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_onion": {
+   "bfs": [],
+   "blw": [
+    [
+     "Zwiebeln gelb",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_garlic": {
+   "bfs": [],
+   "blw": [
+    [
+     "Knoblauch abgepackt",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_leek": {
+   "bfs": [],
+   "blw": [
+    [
+     "Lauch grün",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_zucchini": {
+   "bfs": [],
+   "blw": [
+    [
+     "Zucchetti",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_broccoli": {
+   "bfs": [],
+   "blw": [
+    [
+     "Broccoli",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_spinach": {
+   "bfs": [],
+   "blw": [
+    [
+     "Spinat",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_fennel": {
+   "bfs": [],
+   "blw": [
+    [
+     "Fenchel",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_mushroom": {
+   "bfs": [],
+   "blw": [
+    [
+     "Champignons weiss",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_chicory": {
+   "bfs": [],
+   "blw": [
+    [
+     "Brüsseler Witloof",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_arugula": {
+   "bfs": [],
+   "blw": [
+    [
+     "Rucola",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_lambslettuce": {
+   "bfs": [],
+   "blw": [
+    [
+     "Nüsslisalat",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_kohlrabi": {
+   "bfs": [],
+   "blw": [
+    [
+     "Kohlrabi",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_iceberg": {
+   "bfs": [],
+   "blw": [
+    [
+     "Eisberg",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_lettuce": {
+   "bfs": [],
+   "blw": [
+    [
+     "Kopfsalat grün",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_oakleaf": {
+   "bfs": [],
+   "blw": [
+    [
+     "Eichblattsalat",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_brussels": {
+   "bfs": [],
+   "blw": [
+    [
+     "Rosenkohl",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_sweetpotato": {
+   "bfs": [],
+   "blw": [
+    [
+     "Süsskartoffeln",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_cookedbeet": {
+   "bfs": [],
+   "blw": [
+    [
+     "Randen gedämpft",
+     "Nicht-Bio"
+    ]
+   ]
+  },
+  "g_endive": {
+   "bfs": [],
+   "blw": [
+    [
+     "Endivien lavato",
+     "Nicht-Bio"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "_comment": "STATEC Luxembourg, LUSTAT dataflow LU1:DSD_PRIX_PRODUIT@DF_E5300 'Average prices of certain products in June' (annual, EUR). Each entry: catalogue product -> [STATEC COMMON_PRODUCT code, exact English label incl. pack size (the builder refuses a changed label), quantity of that pack in the catalogue unit, unit]. Non-food rows of the dataflow (newspaper, fuel, tickets, doctor) are not mapped. 'Porc chop' is pork chops; 'Bread (500 g sliced)' is sliced sandwich bread.",
+ "items": {
+  "g_eggs": [
+   "EGGS",
+   "Eggs (a dozen)",
+   12,
+   "piece"
+  ],
+  "g_potato": [
+   "POT",
+   "Potatoes (5 kg)",
+   5,
+   "kg"
+  ],
+  "g_porkchop": [
+   "PORC",
+   "Porc chop (1 kg)",
+   1,
+   "kg"
+  ],
+  "g_banana": [
+   "BAN",
+   "Fresh bananas (1 kg)",
+   1,
+   "kg"
+  ],
+  "g_flour": [
+   "FAR",
+   "Wheat flour (1 kg)",
+   1,
+   "kg"
+  ],
+  "g_coffee": [
+   "COF",
+   "Coffee (250 g)",
+   0.25,
+   "kg"
+  ],
+  "g_stillwater": [
+   "WAT",
+   "Mineral water without fizz (1,5 l)",
+   1.5,
+   "l"
+  ],
+  "g_butter": [
+   "BUTT",
+   "Butter (250 g)",
+   0.25,
+   "kg"
+  ],
+  "g_croissant": [
+   "CROI",
+   "Croissant (1 piece)",
+   1,
+   "piece"
+  ],
+  "g_sugar": [
+   "SUG",
+   "White sugar (1 kg)",
+   1,
+   "kg"
+  ],
+  "g_toast": [
+   "PAIN",
+   "Bread (500 g sliced)",
+   0.5,
+   "kg"
+  ],
+  "g_milk": [
+   "MILK",
+   "Fresh milk (1 l)",
+   1,
+   "l"
+  ],
+  "g_apple": [
+   "APP",
+   "Apples (1 kg)",
+   1,
+   "kg"
+  ]
+ }
+}

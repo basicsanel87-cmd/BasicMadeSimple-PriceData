@@ -1,0 +1,497 @@
+{
+ "_comment": "STATISTIK AUSTRIA Preisradar (https://www.statistik.at/preisradar/), one JSON per product at data/ep/<id>.json. Each entry: catalogue product -> [Preisradar product id, exact German product title incl. pack size (the builder refuses a changed title), quantity of that pack in the catalogue unit (kg, l or pieces), unit]. The median of the monthly retail prices is used (meanData is skewed by organic/premium lines). Items without a safe conversion are left out on purpose: sold 'each' where the catalogue has kg (lemons, peppers), berries without a species, ketchup in grams versus litres, fresh fish without a species, pastry without a recipe, cheese/sausage sub-types the catalogue does not carry. Removed on review (approximate matches, not safe): g_yeastdumpling, g_bread.",
+ "items": {
+  "g_frozenpizza": [
+   "000100",
+   "Pizza, tiefgekühlt (330 Gramm)",
+   0.33,
+   "kg"
+  ],
+  "g_mixedbread": [
+   "000600",
+   "Mischbrot (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_whitebread": [
+   "000800",
+   "Weißbrot (500 Gramm)",
+   0.5,
+   "kg"
+  ],
+  "g_rolls": [
+   "000900",
+   "Semmel (1 Stück)",
+   1,
+   "piece"
+  ],
+  "g_pretzel": [
+   "001110",
+   "Laugengebäck (1 Stück)",
+   1,
+   "piece"
+  ],
+  "g_chococookie": [
+   "001500",
+   "Kekse mit Schokoladeanteil (200 Gramm)",
+   0.2,
+   "kg"
+  ],
+  "g_waferbiscuit": [
+   "001600",
+   "Haselnussschnitten (75 Gramm)",
+   0.075,
+   "kg"
+  ],
+  "g_pretzelsticks": [
+   "001700",
+   "Salzstäbchen (250 Gramm)",
+   0.25,
+   "kg"
+  ],
+  "g_rice": [
+   "001900",
+   "Langkornreis (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_flour": [
+   "002000",
+   "Weizenmehl (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_pasta": [
+   "002100",
+   "Teigwaren (500 Gramm)",
+   0.5,
+   "kg"
+  ],
+  "g_mixedmince": [
+   "002600",
+   "Faschiertes (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_bacon": [
+   "002800",
+   "Speck (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_goulashcan": [
+   "003000",
+   "Rindsgulaschkonserve (180 Gramm)",
+   0.18,
+   "kg"
+  ],
+  "g_beefgoulash": [
+   "003100",
+   "Rindfleisch, Gulasch (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_beefboil": [
+   "003300",
+   "Rind-Suppenfleisch (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_porkbelly": [
+   "003500",
+   "Bauchfleisch (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_porkneck": [
+   "003600",
+   "Schopfbraten (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_porkschnitzel": [
+   "003700",
+   "Schweinsschnitzel (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_wiener": [
+   "004000",
+   "Würstel (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_cookedham": [
+   "004200",
+   "Schinken vom Schwein (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_smokedturkey": [
+   "004300",
+   "Truthahnextrawurst (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_lyoner": [
+   "004400",
+   "Extrawurst (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_sausage": [
+   "004600",
+   "Salami (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_turkey": [
+   "004800",
+   "Putenbrustfleisch (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_nuggets": [
+   "004900",
+   "Hühnerfleisch paniert, tiefgekühlt (400 Gramm)",
+   0.4,
+   "kg"
+  ],
+  "g_chicken": [
+   "005000",
+   "Hühnerfilet (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_tuna": [
+   "005100",
+   "Thunfisch (200 Gramm)",
+   0.2,
+   "kg"
+  ],
+  "g_cod": [
+   "005200",
+   "Dorschfilet, tiefgekühlt (400 Gramm)",
+   0.4,
+   "kg"
+  ],
+  "g_fishfingers": [
+   "005300",
+   "Fischstäbchen, tiefgekühlt (300 Gramm)",
+   0.3,
+   "kg"
+  ],
+  "g_smokedsalmon": [
+   "005500",
+   "Räucherlachs (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_milk": [
+   "005661",
+   "Frischmilch (1000 Milliliter)",
+   1,
+   "l"
+  ],
+  "g_cream": [
+   "005900",
+   "Schlagobers (250 Milliliter)",
+   0.25,
+   "l"
+  ],
+  "g_quark": [
+   "006000",
+   "Speisetopfen (250 Gramm)",
+   0.25,
+   "kg"
+  ],
+  "g_fruityogurt": [
+   "006200",
+   "Fruchtjoghurt (180 Gramm)",
+   0.18,
+   "kg"
+  ],
+  "g_yogurt": [
+   "006400",
+   "Joghurt natur (180 Gramm)",
+   0.18,
+   "kg"
+  ],
+  "g_eggs": [
+   "006500",
+   "Eier (6 Stück)",
+   6,
+   "piece"
+  ],
+  "g_emmental": [
+   "006600",
+   "Emmentaler (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_cheese": [
+   "006700",
+   "Gouda (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_mountaincheese": [
+   "006800",
+   "Bergkäse (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_creamcheese": [
+   "007100",
+   "Frischkäse (200 Gramm)",
+   0.2,
+   "kg"
+  ],
+  "g_mozzarella": [
+   "007200",
+   "Mozzarella (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_butter": [
+   "007300",
+   "Butter (250 Gramm)",
+   0.25,
+   "kg"
+  ],
+  "g_margarine": [
+   "007400",
+   "Margarine (250 Gramm)",
+   0.25,
+   "kg"
+  ],
+  "g_oliveoil": [
+   "007800",
+   "Olivenöl (1000 Milliliter)",
+   1,
+   "l"
+  ],
+  "g_saltedpeanut": [
+   "008000",
+   "Erdnüsse geröstet / gesalzen (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_raisins": [
+   "008100",
+   "Rosinen (250 Gramm)",
+   0.25,
+   "kg"
+  ],
+  "g_apple": [
+   "008500",
+   "Äpfel (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_pear": [
+   "008600",
+   "Birnen (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_grape": [
+   "008900",
+   "Trauben (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_banana": [
+   "009200",
+   "Bananen (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_orange": [
+   "009400",
+   "Orangen (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_frozenveg": [
+   "009900",
+   "Mischgemüse, tiefgekühlt (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_frozenspinach": [
+   "010000",
+   "Spinat, tiefgekühlt (600 Gramm)",
+   0.6,
+   "kg"
+  ],
+  "g_fries": [
+   "010100",
+   "Pommes frites, tiefgekühlt (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_chips": [
+   "010200",
+   "Kartoffelchips (200 Gramm)",
+   0.2,
+   "kg"
+  ],
+  "g_avocado": [
+   "010490",
+   "Avocado (1 Stück)",
+   1,
+   "piece"
+  ],
+  "g_mushroom": [
+   "010500",
+   "Champignons (250 Gramm)",
+   0.25,
+   "kg"
+  ],
+  "g_cucumber": [
+   "010600",
+   "Gurken (1 Stück)",
+   1,
+   "piece"
+  ],
+  "g_cauliflower": [
+   "010700",
+   "Karfiol (1 Stück)",
+   1,
+   "piece"
+  ],
+  "g_lettuce": [
+   "010900",
+   "Grüner Blattsalat (1 Stück)",
+   1,
+   "piece"
+  ],
+  "g_tomato": [
+   "011400",
+   "Tomaten (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_onion": [
+   "011700",
+   "Zwiebeln (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_potato": [
+   "011800",
+   "Kartoffeln (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_milkchocolate": [
+   "012500",
+   "Vollmilchschokolade (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_pralines": [
+   "012550",
+   "Bonbonniere/ Pralinen (150 Gramm)",
+   0.15,
+   "kg"
+  ],
+  "g_chocobar": [
+   "012600",
+   "Schokoriegel (58 Gramm)",
+   1,
+   "piece"
+  ],
+  "g_gummybears": [
+   "012800",
+   "Fruchtbonbons, -gummi (250 Gramm)",
+   0.25,
+   "kg"
+  ],
+  "g_jam": [
+   "013000",
+   "Marmelade / Konfitüre (450 Gramm)",
+   0.45,
+   "kg"
+  ],
+  "g_sugar": [
+   "013200",
+   "Kristallzucker (1000 Gramm)",
+   1,
+   "kg"
+  ],
+  "g_paprika_spice": [
+   "013800",
+   "Gewürzpaprika (100 Gramm)",
+   0.1,
+   "kg"
+  ],
+  "g_mustard": [
+   "013900",
+   "Senf (200 Gramm)",
+   0.2,
+   "kg"
+  ],
+  "g_vinegar": [
+   "014100",
+   "Speiseessig (1000 Milliliter)",
+   1,
+   "l"
+  ],
+  "g_infantformula": [
+   "014103",
+   "Baby-Milchnahrung (400 Gramm)",
+   0.4,
+   "kg"
+  ],
+  "g_blacktea": [
+   "014200",
+   "Teebeutel (25 Stück)",
+   25,
+   "piece"
+  ],
+  "g_coffee": [
+   "014300",
+   "Bohnenkaffee (500 Gramm)",
+   0.5,
+   "kg"
+  ],
+  "g_instantcoffee": [
+   "014302",
+   "Löslicher Kaffee (200 Gramm)",
+   0.2,
+   "kg"
+  ],
+  "g_cocoadrinkpowder": [
+   "014500",
+   "Kakaohältiges Getränkepulver (500 Gramm)",
+   0.5,
+   "kg"
+  ],
+  "g_water": [
+   "014800",
+   "Mineral-, Tafelwasser (1000 Milliliter)",
+   1,
+   "l"
+  ],
+  "g_soda": [
+   "014900",
+   "Kohlensäurehältige Limonade (1000 Milliliter)",
+   1,
+   "l"
+  ],
+  "g_cola": [
+   "015000",
+   "Colagetränk (1000 Milliliter)",
+   1,
+   "l"
+  ],
+  "g_orangejuice": [
+   "015200",
+   "Orangensaft (1000 Milliliter)",
+   1,
+   "l"
+  ]
+ }
+}
