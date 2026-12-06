@@ -177,6 +177,35 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    shops' declared prices was taken per chain and product; offers of the day
    are shown as sale prices. Observation days are shown in the app.
 
+16. Egypt (ref_EG.json, national average prices)
+   Source: World Food Programme (WFP), Food Prices for Egypt,
+   https://data.humdata.org/dataset/wfp-food-prices-for-egypt (original data:
+   CAPMAS, Central Agency for Public Mobilization and Statistics, and IDSC),
+   licence Creative Commons Attribution for Intergovernmental Organisations
+   (CC BY-IGO 3.0), https://creativecommons.org/licenses/by/3.0/igo/.
+   Adapted by Basic Made Simple: the monthly retail average price of a
+   commodity (Cairo, national average) was converted to a price per kg or per
+   piece. Not an official WFP, CAPMAS or IDSC product; they have not reviewed
+   or endorsed it.
+
+17. Ecuador (ref_EC.json, average prices of Quito and Guayaquil)
+   Source: WFP, Food Prices for Ecuador,
+   https://data.humdata.org/dataset/wfp-food-prices-for-ecuador (original data:
+   INEC and Ministerio de Agricultura, SIPA), CC BY-IGO 3.0,
+   https://creativecommons.org/licenses/by/3.0/igo/.
+   Adapted by Basic Made Simple: the retail prices of Quito and Guayaquil were
+   converted to a price per kg or litre and averaged. Not an official WFP,
+   INEC or MAG product; no endorsement is implied.
+
+18. Indonesia (ref_ID.json, traditional market prices)
+   Source: WFP, Food Prices for Indonesia,
+   https://data.humdata.org/dataset/wfp-food-prices-for-indonesia (original
+   data: PIHPS Nasional, Bank Indonesia, and BPS), CC BY-IGO 3.0,
+   https://creativecommons.org/licenses/by/3.0/igo/.
+   Adapted by Basic Made Simple: for each commodity the median of the retail
+   prices of the markets in the newest month was taken (price per kg). Not an
+   official WFP, Bank Indonesia or BPS product; no endorsement is implied.
+
 National average prices are statistics over many shops. They are never the price
 of a particular shop and the app shows them separately from retailer prices.
 
