@@ -1,0 +1,534 @@
+{
+"_comment": "Uruguay SIPC: rules on the normalised generic product name (column \"producto\" of productos.csv). The pack size comes from the \"especificacion\" column and must convert to the catalogue unit (kg, l, or pieces counted in the text); products sold per kg that the catalogue counts per piece, grams for litre products etc. are left out on purpose. Check: python3 -I tools/build_uy.py",
+"rules": [
+{
+"pid": "g_sunfloweroil",
+"any": [
+"^aceite de girasol"
+],
+"none": []
+},
+{
+"pid": "g_cornoil",
+"any": [
+"^aceite de maiz"
+],
+"none": []
+},
+{
+"pid": "g_water",
+"any": [
+"^agua de mesa con gas"
+],
+"none": []
+},
+{
+"pid": "g_stillwater",
+"any": [
+"^agua de mesa sin gas"
+],
+"none": []
+},
+{
+"pid": "g_beef",
+"any": [
+"^carne picada vacuna"
+],
+"none": []
+},
+{
+"pid": "g_beefroast",
+"any": [
+"^nalga vacuna",
+"^peceto",
+"^paleta vacuna",
+"^rueda vacuna"
+],
+"none": []
+},
+{
+"pid": "g_rice",
+"any": [
+"^arroz blanco"
+],
+"none": []
+},
+{
+"pid": "g_cannedpea",
+"any": [
+"^arvejas en conserva"
+],
+"none": []
+},
+{
+"pid": "g_sugar",
+"any": [
+"^azucar blanco"
+],
+"none": []
+},
+{
+"pid": "g_banana",
+"any": [
+"^banana"
+],
+"none": []
+},
+{
+"pid": "g_sweetpotato",
+"any": [
+"^boniato"
+],
+"none": []
+},
+{
+"pid": "g_coffee",
+"any": [
+"^cafe envasado"
+],
+"none": []
+},
+{
+"pid": "g_onion",
+"any": [
+"^cebolla seca"
+],
+"none": []
+},
+{
+"pid": "g_beer",
+"any": [
+"^cerveza"
+],
+"none": []
+},
+{
+"pid": "g_shampoo",
+"any": [
+"^champu"
+],
+"none": []
+},
+{
+"pid": "g_greenbean",
+"any": [
+"^chaucha"
+],
+"none": []
+},
+{
+"pid": "g_sweetcorn_cob",
+"any": [
+"^choclo"
+],
+"none": []
+},
+{
+"pid": "g_plum",
+"any": [
+"^ciruela"
+],
+"none": []
+},
+{
+"pid": "g_cocoa",
+"any": [
+"^cocoa"
+],
+"none": []
+},
+{
+"pid": "g_cauliflower",
+"any": [
+"^coliflor"
+],
+"none": []
+},
+{
+"pid": "g_facecream",
+"any": [
+"^crema facial"
+],
+"none": []
+},
+{
+"pid": "g_dishsoap",
+"any": [
+"^detergente para vajilla"
+],
+"none": []
+},
+{
+"pid": "g_caramelspread",
+"any": [
+"^dulce de leche"
+],
+"none": []
+},
+{
+"pid": "g_peach",
+"any": [
+"^durazno"
+],
+"none": []
+},
+{
+"pid": "g_strawberry",
+"any": [
+"^frutilla"
+],
+"none": []
+},
+{
+"pid": "g_eggpasta",
+"any": [
+"^fideos secos al huevo"
+],
+"none": []
+},
+{
+"pid": "g_pasta",
+"any": [
+"^fideos secos semolados"
+],
+"none": []
+},
+{
+"pid": "g_crackers",
+"any": [
+"^galletitas al agua"
+],
+"none": []
+},
+{
+"pid": "g_cola",
+"any": [
+"^gaseosa tipo cola"
+],
+"none": []
+},
+{
+"pid": "g_cornflour",
+"any": [
+"^harina de maiz"
+],
+"none": []
+},
+{
+"pid": "g_flour",
+"any": [
+"^harina trigo comun"
+],
+"none": []
+},
+{
+"pid": "g_bleach_oxy",
+"any": [
+"^hipoclorito de sodio"
+],
+"none": []
+},
+{
+"pid": "g_eggs",
+"any": [
+"^huevos colorados"
+],
+"none": []
+},
+{
+"pid": "g_soap",
+"any": [
+"^jabon de tocador",
+"^jabon de glicerina"
+],
+"none": []
+},
+{
+"pid": "g_powderdetergent",
+"any": [
+"^jabon en polvo maquina"
+],
+"none": []
+},
+{
+"pid": "g_cookedham",
+"any": [
+"^jamon cocido"
+],
+"none": []
+},
+{
+"pid": "g_kiwi",
+"any": [
+"^kiwi"
+],
+"none": []
+},
+{
+"pid": "g_lettuce",
+"any": [
+"^lechuga"
+],
+"none": []
+},
+{
+"pid": "g_lemon",
+"any": [
+"^limon$"
+],
+"none": []
+},
+{
+"pid": "g_mandarin",
+"any": [
+"^mandarina"
+],
+"none": []
+},
+{
+"pid": "g_butter",
+"any": [
+"^manteca$"
+],
+"none": []
+},
+{
+"pid": "g_apple",
+"any": [
+"^manzana"
+],
+"none": []
+},
+{
+"pid": "g_margarine",
+"any": [
+"^margarina"
+],
+"none": []
+},
+{
+"pid": "g_jam",
+"any": [
+"^mermelada de durazno"
+],
+"none": []
+},
+{
+"pid": "g_pepper",
+"any": [
+"^morron"
+],
+"none": []
+},
+{
+"pid": "g_orange",
+"any": [
+"^naranja"
+],
+"none": []
+},
+{
+"pid": "g_toast",
+"any": [
+"^pan de molde"
+],
+"none": []
+},
+{
+"pid": "g_potato",
+"any": [
+"^papa "
+],
+"none": []
+},
+{
+"pid": "g_toiletpaper",
+"any": [
+"^papel higienico"
+],
+"none": []
+},
+{
+"pid": "g_diapers",
+"any": [
+"^panales$"
+],
+"none": []
+},
+{
+"pid": "g_incontinence",
+"any": [
+"^panales adultos"
+],
+"none": []
+},
+{
+"pid": "g_pear",
+"any": [
+"^pera "
+],
+"none": []
+},
+{
+"pid": "g_wholechicken",
+"any": [
+"^pollo entero"
+],
+"none": []
+},
+{
+"pid": "g_gratedcheese",
+"any": [
+"^queso rallado"
+],
+"none": []
+},
+{
+"pid": "g_cabbage",
+"any": [
+"^repollo blanco"
+],
+"none": []
+},
+{
+"pid": "g_iodizedsalt",
+"any": [
+"^sal fina yodada"
+],
+"none": []
+},
+{
+"pid": "g_tomato",
+"any": [
+"^tomate"
+],
+"none": []
+},
+{
+"pid": "g_pads",
+"any": [
+"^toallitas femeninas"
+],
+"none": []
+},
+{
+"pid": "g_grape",
+"any": [
+"^uva "
+],
+"none": []
+},
+{
+"pid": "g_redwine",
+"any": [
+"^vino tinto"
+],
+"none": []
+},
+{
+"pid": "g_mate",
+"any": [
+"^yerba mate"
+],
+"none": []
+},
+{
+"pid": "g_carrot",
+"any": [
+"^zanahoria"
+],
+"none": []
+},
+{
+"pid": "g_zucchini",
+"any": [
+"^zapallito zuchini"
+],
+"none": []
+},
+{
+"pid": "g_cottonwool",
+"any": [
+"^algodon"
+],
+"none": []
+},
+{
+"pid": "g_plasters",
+"any": [
+"^curitas"
+],
+"none": []
+},
+{
+"pid": "g_talc",
+"any": [
+"^talco"
+],
+"none": []
+},
+{
+"pid": "g_perfume",
+"any": [
+"^perfume"
+],
+"none": []
+},
+{
+"pid": "g_sunscreen",
+"any": [
+"^protector solar"
+],
+"none": []
+},
+{
+"pid": "g_repellent",
+"any": [
+"^repelente (?:aerosol|spray)"
+],
+"none": []
+},
+{
+"pid": "g_handsanitizer",
+"any": [
+"^alcohol en gel"
+],
+"none": []
+},
+{
+"pid": "g_disposablerazor",
+"any": [
+"^afeitadora"
+],
+"none": []
+},
+{
+"pid": "g_ballpoint",
+"any": [
+"^boligrafo"
+],
+"none": []
+},
+{
+"pid": "g_pencil",
+"any": [
+"^lapiz negro"
+],
+"none": []
+},
+{
+"pid": "g_gluestick",
+"any": [
+"^barra adhesiva"
+],
+"none": []
+},
+{
+"pid": "g_adhesivetape",
+"any": [
+"^cinta adhesiva"
+],
+"none": []
+}
+]
+}
