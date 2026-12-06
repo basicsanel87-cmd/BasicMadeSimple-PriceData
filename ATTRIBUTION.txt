@@ -57,6 +57,100 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    Stats NZ's data, which are licensed by Stats NZ for reuse under CC BY 4.0.
    Stats NZ has not reviewed or endorsed it.
 
+7. Chile (ref_CL.json, supermarket price benchmark)
+   Source: Oficina de Estudios y Politicas Agrarias (ODEPA), Ministerio de
+   Agricultura, Chile, data set "Precios al Consumidor",
+   https://datos.odepa.gob.cl/dataset/precios-consumidor
+   Licence: Creative Commons Attribution (CC BY; the portal's default licence
+   is CC BY 4.0), https://datos.odepa.gob.cl/manual/terminos-y-condiciones.pdf
+   Modified by Basic Made Simple: from the weekly supermarket prices of nine
+   regions, the average price of an item was converted to a price per kg, per
+   litre or per piece, and the median over the regions (and, separately, the
+   value for the Region Metropolitana) was taken. These are statistical
+   averages, not the price of a particular shop. Not an official ODEPA product;
+   ODEPA has not reviewed or endorsed it.
+
+8. Japan (ref_JP.json, Tokyo average prices)
+   Source: Statistics Bureau of Japan, Ministry of Internal Affairs and
+   Communications, Retail Price Survey, Table 2 "Retail prices of principal
+   items, Tokyo Ku-area", published on e-Stat,
+   https://www.e-stat.go.jp/stat-search/files?toukei=00200571
+   Licence: Government of Japan Standard Terms of Use (version 2.0),
+   https://www.e-stat.go.jp/terms-of-use, compatible with CC BY 4.0.
+   Edited by Basic Made Simple (the original is the Statistics Bureau's
+   Retail Price Survey): the monthly average price (tax included) of an item in
+   the 23 wards of Tokyo was converted to a price per kg, per litre or per
+   piece, only where the pack converts exactly. The prices are those of the
+   Bureau's defined basic brands, for Tokyo only. This is not an official
+   product of the Statistics Bureau or the Government of Japan and has not been
+   reviewed or endorsed by them.
+
+9. Hong Kong (ref_HK.json, shelf prices and offers of supermarkets and drugstores)
+   Source: Consumer Council, Hong Kong, "Online Price Watch", published on
+   DATA.GOV.HK, https://data.gov.hk/en-data/dataset/cc-pricewatch-pricewatch
+   Terms: DATA.GOV.HK Terms and Conditions of Use,
+   https://data.gov.hk/en/terms-and-conditions (use, distribution and
+   reproduction for commercial and non-commercial purposes, with identification
+   of the source and acknowledgement of the Government's and the Consumer
+   Council's ownership of the intellectual property rights in the Data).
+   Changes made: product names were matched to generic products, the unit price
+   per kg, per litre or per piece was computed from the pack size in the name,
+   and the median per shop and product was taken; single-item percentage offers
+   were converted to a price per item (multi-buy offers are left out). The shop
+   price list and offers may differ in the shop. This is not an official
+   product of the Consumer Council or the Government; no endorsement is implied.
+
+10. Singapore (ref_SG.json, national average prices)
+   Source: Singapore Department of Statistics, SingStat Table Builder, "Average
+   Retail Prices Of Selected Consumer Items, Monthly" (table M213761),
+   https://tablebuilder.singstat.gov.sg/table/TS/M213761
+   Contains information from "Average Retail Prices Of Selected Consumer Items,
+   Monthly" accessed on the generation date of the file from SingStat Table
+   Builder (Singapore Department of Statistics) which is made available under
+   the terms of the Singapore Open Data Licence version 1.0,
+   https://data.gov.sg/open-data-licence
+   Adapted by Basic Made Simple: the national average price of an item was
+   converted to a price per kg, per litre or per piece. This is not an official
+   product of the Singapore Department of Statistics and no endorsement by the
+   Government is implied.
+
+11. Saudi Arabia (ref_SA.json, national average prices)
+   Source: General Authority for Statistics (GASTAT), Saudi Arabia, "Average
+   Prices of Goods and Services" (monthly tables),
+   https://stats.gov.sa/en/statistics-tabs?tab=436312&category=121662
+   Terms: GASTAT Use Policy, https://stats.gov.sa/en/use-policy (reuse for any
+   purpose including commercial use, with GASTAT acknowledged as the official
+   source and modifications indicated).
+   Modified by Basic Made Simple: the national average price of an item (often
+   of one named brand) was converted to a price per kg or per litre. This is not
+   an official GASTAT statistic; GASTAT has not reviewed or endorsed it.
+
+12. Malaysia (ref_MY.json, supermarket shelf prices)
+   Source: PriceCatcher, Ministry of Domestic Trade and Cost of Living (KPDN)
+   and Department of Statistics Malaysia (DOSM), published on data.gov.my,
+   https://data.gov.my/data-catalogue/pricecatcher
+   Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),
+   https://creativecommons.org/licenses/by/4.0/
+   Changes made: the prices of selected groceries in hypermarkets, supermarkets
+   and mini markets of the chains named in the file were converted to a price
+   per kg, per litre or per piece; the price of a chain and product is the
+   median of the newest prices of the last 60 days. Not an official KPDN or DOSM
+   product; they have not reviewed or endorsed it.
+
+13. South Korea (ref_KR.json, supermarket shelf prices)
+   Source: Korea Consumer Agency, price information of daily necessities,
+   published on the public data portal as "Korea Consumer Agency - daily
+   necessities price information",
+   https://www.data.go.kr/data/15083256/fileData.do
+   Terms: use scope "no restrictions" (the portal's licence field), free of
+   charge.
+   Changes made: the survey prices of selected products at the stores of the
+   named chains were converted to a price per kg, per litre or per piece; the
+   price of a chain and product is the median over the products' median survey
+   prices; sale and 1+1 prices were left out. Survey days are shown in the app.
+   Not an official product of the Korea Consumer Agency; it has not reviewed or
+   endorsed it.
+
 National average prices are statistics over many shops. They are never the price
 of a particular shop and the app shows them separately from retailer prices.
 
