@@ -38,6 +38,25 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    The monthly average price was converted to a price per kg, per litre or per
    piece. BLS has not reviewed or endorsed this conversion.
 
+5. Ireland (ref_IE.json, national average prices)
+   Source: Central Statistics Office (CSO), Ireland, table CPM12 "National
+   Average Price", https://data.cso.ie/table/CPM12
+   Licence: Creative Commons Attribution 4.0 (CC BY 4.0),
+   https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/
+   Adapted by Basic Made Simple: the national monthly average price of an item
+   was converted to a price per kg, per litre or per piece. Not an official CSO
+   product; the CSO logo is not used.
+
+6. New Zealand (ref_NZ.json, national average prices)
+   Source: Stats NZ, Food Price Index selected monthly weighted average prices,
+   https://www.stats.govt.nz/large-datasets/csv-files-for-download/
+   Licence: Creative Commons Attribution 4.0 International,
+   https://www.stats.govt.nz/about-us/copyright
+   Adapted by Basic Made Simple: the weighted average price of an item was
+   converted to a price per kg, per litre or per piece. This work is based on
+   Stats NZ's data, which are licensed by Stats NZ for reuse under CC BY 4.0.
+   Stats NZ has not reviewed or endorsed it.
+
 National average prices are statistics over many shops. They are never the price
 of a particular shop and the app shows them separately from retailer prices.
 
