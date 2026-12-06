@@ -1,0 +1,707 @@
+{
+ "_comment": "Statistics Bureau of Japan, Retail Price Survey (Tokyo 23 wards, Table 2) -> catalogue product. code = 銘柄符号 (item code), label = start of the item name, pack = the price unit in the table (price is for exactly this pack); amount/unit = what the pack is in kg, l or piece. One explicit rule per product; nothing is matched by similarity. spec = the Statistics Bureau's definition of the basic brand (銘柄), copied from the 2026-12 item list (調査品目及び基本銘柄), for audit only.",
+ "g_rice": {
+  "code": "1001",
+  "label": "うるち米(単一原料米,「コシヒカリ」)",
+  "pack": "1袋・5kg",
+  "amount": 5,
+  "unit": "kg",
+  "spec": "国内産,精米,単一原料米(産地,品種及び産年が同一のもの),袋入り(5kg入り),「コシヒカリ」"
+ },
+ "g_whitebread": {
+  "code": "1021",
+  "label": "食パン",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "普通品"
+ },
+ "g_toast": {
+  "code": "1021",
+  "label": "食パン",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "普通品"
+ },
+ "g_udon": {
+  "code": "1031",
+  "label": "ゆでうどん",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "1食入り(180~220g入り),普通品"
+ },
+ "g_spaghetti": {
+  "code": "1042",
+  "label": "スパゲッティ",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "袋入り(600~700g入り),結束タイプ,「マ・マー チャック付結束スパゲティ」又は「オーマイプレミアム もちっとおいしいスパゲッティ」"
+ },
+ "g_flour": {
+  "code": "1071",
+  "label": "小麦粉",
+  "pack": "1袋・1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "薄力粉,袋入り(1kg入り),「日清フラワー チャック付」"
+ },
+ "g_granola": {
+  "code": "1090",
+  "label": "シリアル",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "グラノーラ,袋入り(700~800g入り),「フルグラ」"
+ },
+ "g_sardine_fresh": {
+  "code": "1103",
+  "label": "いわし",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "まいわし,丸(長さ約12cm以上)"
+ },
+ "g_frozenprawn": {
+  "code": "1114",
+  "label": "えび",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "輸入品,冷凍,「パック包装」又は「真空包装」,無頭(10~14尾入り)"
+ },
+ "g_clam": {
+  "code": "1131",
+  "label": "あさり",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "殻付き"
+ },
+ "g_tunaoil": {
+  "code": "1173",
+  "label": "魚介缶詰",
+  "pack": "1缶・70g",
+  "amount": 0.07,
+  "unit": "kg",
+  "spec": "まぐろ缶詰,油漬,きはだまぐろ,フレーク,内容量70g入り,3缶パック又は4缶パック"
+ },
+ "g_tuna": {
+  "code": "1173",
+  "label": "魚介缶詰",
+  "pack": "1缶・70g",
+  "amount": 0.07,
+  "unit": "kg",
+  "spec": "まぐろ缶詰,油漬,きはだまぐろ,フレーク,内容量70g入り,3缶パック又は4缶パック"
+ },
+ "g_porkbelly": {
+  "code": "1211",
+  "label": "豚肉(国産品,バラ)",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "国産品,バラ(黒豚を除く)"
+ },
+ "g_porkloin": {
+  "code": "1214",
+  "label": "豚肉(輸入品,ロース)",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "輸入品,チルド(冷蔵),ロース(黒豚を除く)"
+ },
+ "g_chickenthigh": {
+  "code": "1221",
+  "label": "鶏肉",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "ブロイラー,もも肉"
+ },
+ "g_cookedham": {
+  "code": "1252",
+  "label": "ハム",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "ロースハム,JAS格付けなし,普通品"
+ },
+ "g_wiener": {
+  "code": "1261",
+  "label": "ソーセージ",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "ウインナーソーセージ,袋入り,JAS規格品・特級"
+ },
+ "g_bacon": {
+  "code": "1271",
+  "label": "ベーコン",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "ベーコン,JAS格付なし,普通品"
+ },
+ "g_milk": {
+  "code": "1303",
+  "label": "牛乳",
+  "pack": "1本・1,000mL",
+  "amount": 1,
+  "unit": "l",
+  "spec": "紙パック入り(1,000mL入り)"
+ },
+ "g_infantformula": {
+  "code": "1311",
+  "label": "粉ミルク",
+  "pack": "1缶・780g",
+  "amount": 0.78,
+  "unit": "kg",
+  "spec": "調製粉乳,缶入り(780g入り),「明治ほほえみ」"
+ },
+ "g_butter": {
+  "code": "1321",
+  "label": "バター",
+  "pack": "1箱・200g",
+  "amount": 0.2,
+  "unit": "kg",
+  "spec": "箱入り(200g入り),食塩不使用は除く"
+ },
+ "g_saltedbutter": {
+  "code": "1321",
+  "label": "バター",
+  "pack": "1箱・200g",
+  "amount": 0.2,
+  "unit": "kg",
+  "spec": "箱入り(200g入り),食塩不使用は除く"
+ },
+ "g_cheeseslices": {
+  "code": "1331",
+  "label": "チーズ(国産品)",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "国産品,プロセスチーズ,スライスチーズ,とろけるタイプ,袋入り(7又は8枚入り),内容量112~128g"
+ },
+ "g_processedcheese": {
+  "code": "1331",
+  "label": "チーズ(国産品)",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "国産品,プロセスチーズ,スライスチーズ,とろけるタイプ,袋入り(7又は8枚入り),内容量112~128g"
+ },
+ "g_camembert": {
+  "code": "1332",
+  "label": "チーズ(輸入品)",
+  "pack": "1個・125g",
+  "amount": 0.125,
+  "unit": "kg",
+  "spec": "輸入品,フランス産,ナチュラルチーズ,カマンベール,紙容器入り(125g入り)"
+ },
+ "g_yogurt": {
+  "code": "1333",
+  "label": "ヨーグルト",
+  "pack": "1個・400g",
+  "amount": 0.4,
+  "unit": "kg",
+  "spec": "プレーンヨーグルト,400g入り,「明治ブルガリアヨーグルトLB81プレーン」,「ビヒダスプレーンヨーグルト」又は「ナチュレ恵megumi」"
+ },
+ "g_eggs": {
+  "code": "1341",
+  "label": "鶏卵",
+  "pack": "1パック・10個",
+  "amount": 10,
+  "unit": "piece",
+  "spec": "白色卵,パック詰(10個入り),サイズ混合,〔卵重〕「MS52g~LL76g未満」,「MS52g~L70g未満」又は「M58g~L70g未満」"
+ },
+ "g_spinach": {
+  "code": "1402",
+  "label": "ほうれんそう",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": ""
+ },
+ "g_mungsprouts": {
+  "code": "1407",
+  "label": "もやし",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "緑豆もやし,根切りもやしは除く"
+ },
+ "g_broccoli": {
+  "code": "1409",
+  "label": "ブロッコリー",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": ""
+ },
+ "g_greenasparagus": {
+  "code": "1410",
+  "label": "アスパラガス",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "グリーンアスパラガス"
+ },
+ "g_sweetpotato": {
+  "code": "1411",
+  "label": "さつまいも",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": ""
+ },
+ "g_potato": {
+  "code": "1412",
+  "label": "じゃがいも",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": ""
+ },
+ "g_taro": {
+  "code": "1413",
+  "label": "さといも",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "土付き"
+ },
+ "g_carrot": {
+  "code": "1415",
+  "label": "にんじん",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": ""
+ },
+ "g_onion": {
+  "code": "1417",
+  "label": "たまねぎ",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "赤たまねぎを除く"
+ },
+ "g_lotusroot": {
+  "code": "1419",
+  "label": "れんこん",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": ""
+ },
+ "g_ginger": {
+  "code": "1421",
+  "label": "しょうが",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "根しょうが"
+ },
+ "g_greenbean": {
+  "code": "1432",
+  "label": "さやいんげん",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": ""
+ },
+ "g_tomato": {
+  "code": "1436",
+  "label": "トマト",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "ミニトマト(プチトマト)を除く"
+ },
+ "g_pepper": {
+  "code": "1437",
+  "label": "ピーマン",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": ""
+ },
+ "g_shiitake": {
+  "code": "1438",
+  "label": "生しいたけ",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": ""
+ },
+ "g_enoki": {
+  "code": "1442",
+  "label": "えのきたけ",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": ""
+ },
+ "g_drymushroom_shiitake": {
+  "code": "1453",
+  "label": "干ししいたけ",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "こうしん,国産品,並"
+ },
+ "g_nori": {
+  "code": "1461",
+  "label": "干しのり",
+  "pack": "1袋・10枚",
+  "amount": 10,
+  "unit": "piece",
+  "spec": "焼きのり,袋入り(全形10枚入り),普通品"
+ },
+ "g_wakame": {
+  "code": "1462",
+  "label": "わかめ",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "乾燥わかめ,カットわかめ,湯通し塩蔵わかめ,国産品,袋入り(7~30g入り),並"
+ },
+ "g_tofu": {
+  "code": "1471",
+  "label": "豆腐",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "木綿豆腐,並"
+ },
+ "g_kimchi": {
+  "code": "1487",
+  "label": "キムチ",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "はくさいキムチ,蓋付きプラスチック容器入り(180~330g入り),並"
+ },
+ "g_corn": {
+  "code": "1491",
+  "label": "野菜缶詰",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "スイートコーン缶詰,ホールカーネル(つぶ状),固形量120~155g入り,1缶"
+ },
+ "g_apple": {
+  "code": "1502",
+  "label": "りんご",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "「ふじ」又は「つがる」,1個200~400g"
+ },
+ "g_mandarin": {
+  "code": "1511",
+  "label": "みかん",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "温州みかん(ハウスみかんを除く),1個70~130g"
+ },
+ "g_orange": {
+  "code": "1515",
+  "label": "オレンジ",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "輸入品,バレンシアオレンジ又はネーブルオレンジ,1個170~310g"
+ },
+ "g_peach": {
+  "code": "1551",
+  "label": "桃",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "1個200~350g"
+ },
+ "g_strawberry": {
+  "code": "1571",
+  "label": "いちご",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "国産品"
+ },
+ "g_cherry": {
+  "code": "1572",
+  "label": "さくらんぼ",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "国産品"
+ },
+ "g_banana": {
+  "code": "1581",
+  "label": "バナナ",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "フィリピン産"
+ },
+ "g_kiwi": {
+  "code": "1582",
+  "label": "キウイフルーツ",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "1個85~144g"
+ },
+ "g_almond": {
+  "code": "1594",
+  "label": "ナッツ",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "アーモンド,袋入り,普通品"
+ },
+ "g_margarine": {
+  "code": "1602",
+  "label": "マーガリン",
+  "pack": "1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "ファットスプレッド,ポリ容器入り(300~320g入り),「雪印 ネオソフト」又は「明治コーンソフト」"
+ },
+ "g_salt": {
+  "code": "1611",
+  "label": "食塩",
+  "pack": "1袋・1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "袋入り(1kg入り),〔原材料〕海水,〔製造工程〕イオン膜・立釜・乾燥"
+ },
+ "g_soysauce": {
+  "code": "1621",
+  "label": "しょう油",
+  "pack": "1本・450mL",
+  "amount": 0.45,
+  "unit": "l",
+  "spec": "本醸造,こいくちしょうゆ,生しょうゆ,JAS規格品・特級,ペットボトル入り(450mL入り),「キッコーマン いつでも新鮮しぼりたて生しょうゆ」"
+ },
+ "g_miso": {
+  "code": "1631",
+  "label": "みそ",
+  "pack": "1個・750g",
+  "amount": 0.75,
+  "unit": "kg",
+  "spec": "米みそ,カップ入り(750g入り),並"
+ },
+ "g_sugar": {
+  "code": "1632",
+  "label": "砂糖",
+  "pack": "1袋・1kg",
+  "amount": 1,
+  "unit": "kg",
+  "spec": "上白,袋入り(1kg入り)"
+ },
+ "g_vinegar": {
+  "code": "1633",
+  "label": "酢",
+  "pack": "1本・500mL",
+  "amount": 0.5,
+  "unit": "l",
+  "spec": "醸造酢,穀物酢,JAS規格品,内容量500mL,「穀物酢(ミツカン)」"
+ },
+ "g_strawberryjam": {
+  "code": "1644",
+  "label": "ジャム",
+  "pack": "1個・150g",
+  "amount": 0.15,
+  "unit": "kg",
+  "spec": "いちごジャム,プレザーブスタイル,瓶入り(150g入り),「アヲハタ55 イチゴ さわやかブレンド」又は「アヲハタ55 イチゴ 濃厚ブレンド」"
+ },
+ "g_sesamedressing": {
+  "code": "1645",
+  "label": "ドレッシング",
+  "pack": "1本・380mL",
+  "amount": 0.38,
+  "unit": "l",
+  "spec": "乳化液状ドレッシング,プラスチックボトル入り(380mL入り),「キユーピー深煎りごまドレッシング」"
+ },
+ "g_dashi": {
+  "code": "1654",
+  "label": "風味調味料",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "かつお風味,箱入り(120~150g入り),「ほんだし」"
+ },
+ "g_bolognese": {
+  "code": "1658",
+  "label": "パスタソース",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "レトルトパウチ食品,ミートソース,袋入り(260~286g入り),「マ・マー トマトの果肉たっぷりのミートソース」"
+ },
+ "g_wasabi": {
+  "code": "1660",
+  "label": "香辛料",
+  "pack": "1箱・43g",
+  "amount": 0.043,
+  "unit": "kg",
+  "spec": "わさび,〔主原料〕本わさび,箱入り(43g入り),「本生 本わさび」"
+ },
+ "g_biscuits": {
+  "code": "1721",
+  "label": "ビスケット",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "箱入り(3枚パック×7袋入り),「森永マリー」"
+ },
+ "g_ricecracker": {
+  "code": "1741",
+  "label": "せんべい",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "うるち米製せんべい,しょう油味,個装タイプ袋入り,普通品"
+ },
+ "g_milkchocolate": {
+  "code": "1761",
+  "label": "チョコレート",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "板チョコレート,50~55g,「明治ミルクチョコレート」又は「ロッテガーナミルクチョコレート」"
+ },
+ "g_saltedpeanut": {
+  "code": "1772",
+  "label": "落花生",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "バターピーナッツ,袋入り,普通品"
+ },
+ "g_chips": {
+  "code": "1783",
+  "label": "ポテトチップス",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "袋入り(55~72g入り),成型ポテトチップスを除く"
+ },
+ "g_gyoza": {
+  "code": "1853",
+  "label": "冷凍ぎょうざ",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "肉入り,袋入り(12個入り),内容量276~294g"
+ },
+ "g_blacktea": {
+  "code": "1911",
+  "label": "紅茶",
+  "pack": "10袋",
+  "amount": 10,
+  "unit": "piece",
+  "spec": "ティーバッグ,20~30袋入り,「リプトン イエローラベル ティーバッグ」又は「日東紅茶 デイリークラブ ティーバッグ」"
+ },
+ "g_instantcoffee": {
+  "code": "1921",
+  "label": "インスタントコーヒー",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "瓶入り(80~90g入り),「ネスカフェ ゴールドブレンド」"
+ },
+ "g_coffee": {
+  "code": "1922",
+  "label": "コーヒー豆",
+  "pack": "100g",
+  "amount": 0.1,
+  "unit": "kg",
+  "spec": "レギュラーコーヒー(粉),ブレンド,袋入り(200~260g入り),「UCCゴールドスペシャル スペシャルブレンド」,「グランドテイスト コク深いリッチブレンド」又は「ちょっと贅沢な珈琲店 スペシャル・ブレンド」"
+ },
+ "g_orangejuice": {
+  "code": "1930",
+  "label": "果実飲料(濃縮還元)",
+  "pack": "1,000mL",
+  "amount": 1,
+  "unit": "l",
+  "spec": "果実ジュース,オレンジジュース(濃縮還元),紙容器入り(900~1,000mL入り)"
+ },
+ "g_vegjuice": {
+  "code": "1941",
+  "label": "野菜ジュース",
+  "pack": "1本・200mL",
+  "amount": 0.2,
+  "unit": "l",
+  "spec": "野菜汁・果汁100%(野菜汁60~88%入り),紙容器入り(200mL入り)"
+ },
+ "g_cola": {
+  "code": "1951",
+  "label": "コーラ",
+  "pack": "1,000mL",
+  "amount": 1,
+  "unit": "l",
+  "spec": "ペットボトル入り(350~500mL入り),「コカ・コーラ」"
+ },
+ "g_alcoholfreebeer": {
+  "code": "1952",
+  "label": "ノンアルコールビール",
+  "pack": "1パック・350mL×6",
+  "amount": 2.1,
+  "unit": "l",
+  "spec": "缶入り(350mL入り),6缶入り"
+ },
+ "g_stillwater": {
+  "code": "1982",
+  "label": "ミネラルウォーター(配達を除く。)",
+  "pack": "1本・2,000mL",
+  "amount": 2,
+  "unit": "l",
+  "spec": "ペットボトル入り(2,000mL入り),「サントリー天然水」,「い・ろ・は・す 天然水」又は「アサヒ おいしい水 天然水」"
+ },
+ "g_soydrink": {
+  "code": "1983",
+  "label": "豆乳",
+  "pack": "1本・1,000mL",
+  "amount": 1,
+  "unit": "l",
+  "spec": "調製豆乳,紙容器入り(1,000mL入り)"
+ },
+ "g_sake": {
+  "code": "2003",
+  "label": "清酒",
+  "pack": "1本・2,000mL",
+  "amount": 2,
+  "unit": "l",
+  "spec": "普通酒,紙容器入り(2,000mL入り),アルコール分13度以上16度未満"
+ },
+ "g_beer": {
+  "code": "2021",
+  "label": "ビール",
+  "pack": "1パック・350mL×6",
+  "amount": 2.1,
+  "unit": "l",
+  "spec": "淡色,缶入り(350mL入り),6缶入り"
+ },
+ "g_whisky": {
+  "code": "2033",
+  "label": "ウイスキー",
+  "pack": "1本・700mL",
+  "amount": 0.7,
+  "unit": "l",
+  "spec": "瓶入り(700mL入り),アルコール分40度以上41度未満,「サントリーウイスキー 角瓶」"
+ },
+ "g_redwine": {
+  "code": "2042",
+  "label": "ワイン(輸入品)",
+  "pack": "1本・750mL",
+  "amount": 0.75,
+  "unit": "l",
+  "spec": "輸入品,チリ産,瓶入り(750mL入り),赤,「サンタ・ヘレナ・アルパカ」又は「フロンテラ」"
+ }
+}

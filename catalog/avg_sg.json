@@ -1,0 +1,39 @@
+{
+ "_comment": "SingStat Table Builder tables: M213761 (Average Retail Prices Of Selected Consumer Items, Monthly; 37 items) and M213821 (Annual; 89 items incl. the monthly ones). Each entry: catalogue product -> [exact row text of the table, quantity of that row in the catalogue unit (kg, l or pieces), unit]. The monthly table is used by default; the annual-only items are used only with --annual (the newest year is then 6-18 months old). Items without a safe conversion are left out on purpose: sold \"each\" for kg products (apple, orange), unknown can/packet sizes, cooking oil per kg (density), cheese per slice count, fish not in the catalogue by weight.",
+ "monthly": {
+  "g_crackers": ["Cracker (Per 100 Gram)", 0.1, "kg"],
+  "g_cupnoodle": ["Instant Noodles (Per 5 Packets)", 5, "piece"],
+  "g_jasmine": ["Premium Thai Rice (Per 5 Kilogram)", 5, "kg"],
+  "g_bread": ["Wholemeal Bread (Per 400 Gram)", 0.4, "kg"],
+  "g_beefgoulash": ["Beef Cube, Frozen (Per 500 Gram)", 0.5, "kg"],
+  "g_chickenwing": ["Chicken Wing, Chilled (Per Kilogram)", 1, "kg"],
+  "g_pork": ["Lean Pork, Chilled (Per Kilogram)", 1, "kg"],
+  "g_spareribs": ["Pork Rib Bones, Chilled (Per Kilogram)", 1, "kg"],
+  "g_ribeye": ["Ribeye Beef, Chilled (Per Kilogram)", 1, "kg"],
+  "g_porkbelly": ["Streaky Pork, Chilled (Per Kilogram)", 1, "kg"],
+  "g_wholechicken": ["Whole Chicken, Chilled (Per Kilogram)", 1, "kg"],
+  "g_cod": ["Cod Fish (Per Kilogram)", 1, "kg"],
+  "g_shrimp": ["Medium Prawns (Per Kilogram)", 1, "kg"],
+  "g_salmon": ["Salmon (Per Kilogram)", 1, "kg"],
+  "g_squid": ["Squids (Per Kilogram)", 1, "kg"],
+  "g_milk": ["Fresh Milk (Per Litre)", 1, "l"],
+  "g_infantformula": ["Infant Milk Powder (Per 100 Gram)", 0.1, "kg"],
+  "g_eggs": ["Hen Eggs (Per 10)", 10, "piece"],
+  "g_banana": ["Bananas (Per Kilogram)", 1, "kg"],
+  "g_grape": ["Grapes (Per Kilogram)", 1, "kg"]
+ },
+ "annual": {
+  "g_broccoli": ["Broccoli (Per Kilogram)", 1, "kg"],
+  "g_carrot": ["Carrots (Per Kilogram)", 1, "kg"],
+  "g_ginger": ["Old Ginger (Per Kilogram)", 1, "kg"],
+  "g_potato": ["Potatoes (Per Kilogram)", 1, "kg"],
+  "g_tomato": ["Tomatoes (Per Kilogram)", 1, "kg"],
+  "g_bakedbeans": ["Canned Baked Beans (Per 100 Gram)", 0.1, "kg"],
+  "g_luncheonmeat": ["Canned Luncheon Meat (Per 100 Gram)", 0.1, "kg"],
+  "g_sugar": ["White Sugar (Per 2 Kilogram)", 2, "kg"],
+  "g_soysauce": ["Light Soy Sauce (640 Ml)", 0.64, "l"],
+  "g_instantcoffee": ["Instant Coffee (Per 200 Gram)", 0.2, "kg"],
+  "g_diapers": ["Baby Diapers (60 Pieces Per Pack)", 60, "piece"],
+  "g_toiletpaper": ["Toilet Paper (10 Rolls)", 10, "piece"]
+ }
+}

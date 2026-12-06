@@ -1,0 +1,1153 @@
+{
+"_comment": "South Korea, Korea Consumer Agency price information (참가격) via data.go.kr file data 15083256. chains: store name (판매업소) prefix; store types (store_types) kept. rules: matched on the product name (상품명) as written in the file; the pack size is read from the last bracket of the name (\"(900ml)\", \"(2L*6개)\", \"(15개)\", \"(껍질 있는 감자, 100g)\") and must convert to the catalogue unit; each=true: the pack counts as one piece whatever its size (a cone, a roll); min: smallest pack accepted (catalogue unit). Chains marked regional are offered only in the regions of their stores (store_region), postcode areas = first two digits.",
+"store_types": [
+"슈퍼마켓",
+"대형마트",
+"백화점"
+],
+"chains": [
+{
+"id": "emart",
+"name": "Emart (이마트)",
+"any": [
+"^이마트(?!24)"
+],
+"scope": null
+},
+{
+"id": "lotte_super",
+"name": "Lotte Super (롯데슈퍼)",
+"any": [
+"^롯데슈퍼"
+],
+"scope": null
+},
+{
+"id": "gs_the_fresh",
+"name": "GS The Fresh (GS더프레시)",
+"any": [
+"^GS더프레시"
+],
+"scope": null
+},
+{
+"id": "nonghyup_hanaro",
+"name": "NH Hanaro Mart (농협하나로마트)",
+"any": [
+"^\\(주\\)농협(하나로)?유통"
+],
+"scope": "regional"
+},
+{
+"id": "hyundai_department_store",
+"name": "Hyundai Department Store (현대백화점)",
+"any": [
+"^현대백화점"
+],
+"scope": "regional"
+},
+{
+"id": "shinsegae_department_store",
+"name": "Shinsegae Department Store (신세계백화점)",
+"any": [
+"^신세계백화점"
+],
+"scope": "regional"
+}
+],
+"regions": {
+"서울": [
+"01",
+"02",
+"03",
+"04",
+"05",
+"06",
+"07",
+"08",
+"09"
+],
+"경기": [
+"10",
+"11",
+"12",
+"13",
+"14",
+"15",
+"16",
+"17",
+"18",
+"19",
+"20"
+],
+"인천": [
+"21",
+"22",
+"23"
+],
+"강원": [
+"24",
+"25",
+"26"
+],
+"충북": [
+"27",
+"28",
+"29"
+],
+"세종": [
+"30"
+],
+"충남": [
+"31",
+"32",
+"33"
+],
+"대전": [
+"34",
+"35"
+],
+"경북": [
+"36",
+"37",
+"38",
+"39",
+"40"
+],
+"대구": [
+"41",
+"42",
+"43"
+],
+"울산": [
+"44",
+"45"
+],
+"부산": [
+"46",
+"47",
+"48",
+"49"
+],
+"경남": [
+"50",
+"51",
+"52",
+"53"
+],
+"전북": [
+"54",
+"55",
+"56"
+],
+"전남": [
+"57",
+"58",
+"59",
+"60"
+],
+"광주": [
+"61",
+"62"
+],
+"제주": [
+"63"
+]
+},
+"store_region": [
+[
+"농협유통 대전점",
+"대전"
+],
+[
+"농협유통 부산점",
+"부산"
+],
+[
+"농협유통 양재점",
+"서울"
+],
+[
+"농협유통 창동점",
+"서울"
+],
+[
+"농협유통 청주점",
+"충북"
+],
+[
+"하나로유통 고양점",
+"경기"
+],
+[
+"하나로유통 광주점",
+"광주"
+],
+[
+"하나로유통 김해점",
+"경남"
+],
+[
+"하나로유통 달성점",
+"대구"
+],
+[
+"하나로유통 성남점",
+"경기"
+],
+[
+"하나로유통 수원점",
+"경기"
+],
+[
+"하나로유통 울산점",
+"울산"
+],
+[
+"현대백화점대구점",
+"대구"
+],
+[
+"현대백화점목동점",
+"서울"
+],
+[
+"현대백화점무역센터점",
+"서울"
+],
+[
+"현대백화점미아점",
+"서울"
+],
+[
+"현대백화점본점",
+"서울"
+],
+[
+"현대백화점부산점",
+"부산"
+],
+[
+"현대백화점신촌점",
+"서울"
+],
+[
+"현대백화점울산동구점",
+"울산"
+],
+[
+"현대백화점울산점",
+"울산"
+],
+[
+"현대백화점중동점",
+"경기"
+],
+[
+"현대백화점천호점",
+"서울"
+],
+[
+"현대백화점충청점",
+"충남"
+],
+[
+"현대백화점킨텍스점",
+"경기"
+],
+[
+"현대백화점판교점",
+"경기"
+],
+[
+"신세계백화점광주신세계점",
+"광주"
+],
+[
+"신세계백화점본점",
+"서울"
+],
+[
+"신세계백화점센텀시티점",
+"부산"
+],
+[
+"신세계백화점영등포점",
+"서울"
+],
+[
+"신세계백화점죽전점",
+"경기"
+]
+],
+"rules": [
+{
+"pid": "g_milk",
+"any": [
+"^(매일우유 오리지널|서울우유 흰우유|남양유업 맛있는우유|파스퇴르우유 후레쉬|덴마크 대니쉬우유|남양 아인슈타인)"
+],
+"none": []
+},
+{
+"pid": "g_lowfatmilk",
+"any": [
+"저지방"
+],
+"none": [
+"치즈"
+]
+},
+{
+"pid": "g_lactosefreemilk",
+"any": [
+"소화가 잘되는 우유"
+],
+"none": []
+},
+{
+"pid": "g_goatmilk",
+"any": [
+"산양우유"
+],
+"none": []
+},
+{
+"pid": "g_butter",
+"any": [
+"(^서울우유 버터|슬로우버터|무염버터|무염 버터|홈버터|앵커버터)"
+],
+"none": []
+},
+{
+"pid": "g_margarine",
+"any": [
+"마가린"
+],
+"none": []
+},
+{
+"pids": [
+"g_cheeseslices",
+"g_processedcheese"
+],
+"any": [
+"체다슬라이스치즈",
+"뼈로가는 칼슘치즈"
+],
+"none": []
+},
+{
+"pid": "g_eggs",
+"any": [
+"^CJ 1등급 깨끗한 계란"
+],
+"none": []
+},
+{
+"pid": "g_tofu",
+"any": [
+"(국산콩두부|행복한콩 (부침|찌개)두부)"
+],
+"none": []
+},
+{
+"pid": "g_sprouts",
+"any": [
+"(행복한콩 안심아삭 콩나물|전주 콩나물)"
+],
+"none": []
+},
+{
+"pid": "g_rice",
+"any": [
+"^(김천 금물쌀|당진 해나루쌀|당찬진미|대왕님표 여주 진상미|바른고을 의성진쌀|임금님표 이천쌀|철원 오대쌀)"
+],
+"none": []
+},
+{
+"pid": "g_wholerice",
+"any": [
+"^(불릴필요없는 )?현미\\("
+],
+"none": []
+},
+{
+"pid": "g_flour",
+"any": [
+"(밀가루 중력다목적용|중력 ?밀가루|중력분)"
+],
+"none": []
+},
+{
+"pid": "g_breadflour",
+"any": [
+"강력 밀가루"
+],
+"none": []
+},
+{
+"pid": "g_sugar",
+"any": [
+"하얀설탕"
+],
+"none": []
+},
+{
+"pid": "g_brownsugar",
+"any": [
+"(갈색설탕|흑설탕)"
+],
+"none": [
+"유기농"
+]
+},
+{
+"pid": "g_salt",
+"any": [
+"꽃소금"
+],
+"none": []
+},
+{
+"pid": "g_oil",
+"any": [
+"(콩기름|카놀라유|맑고 신선한 식용유)"
+],
+"none": []
+},
+{
+"pid": "g_grapeseedoil",
+"any": [
+"포도씨유"
+],
+"none": []
+},
+{
+"pid": "g_sesameoil",
+"any": [
+"참기름"
+],
+"none": []
+},
+{
+"pids": [
+"g_applevinegar",
+"g_vinegar"
+],
+"any": [
+"사과식초"
+],
+"none": []
+},
+{
+"pids": [
+"g_ricevinegar",
+"g_vinegar"
+],
+"any": [
+"현미식초"
+],
+"none": []
+},
+{
+"pid": "g_soysauce",
+"any": [
+"(양조간장|진간장)"
+],
+"none": []
+},
+{
+"pid": "g_sesame",
+"any": [
+"볶음참깨"
+],
+"none": [
+"유기농"
+]
+},
+{
+"pid": "g_gochujang",
+"any": [
+"고추장"
+],
+"none": []
+},
+{
+"pid": "g_doenjang",
+"any": [
+"(재래식안심생된장|재래식 된장|샘표 토장)"
+],
+"none": []
+},
+{
+"pid": "g_gochugaru",
+"any": [
+"고춧가루"
+],
+"none": []
+},
+{
+"pid": "g_glucosesyrup",
+"any": [
+"물엿"
+],
+"none": []
+},
+{
+"pid": "g_honey",
+"any": [
+"벌꿀"
+],
+"none": []
+},
+{
+"pids": [
+"g_strawberryjam",
+"g_jam"
+],
+"any": [
+"딸기잼"
+],
+"none": []
+},
+{
+"pid": "g_wasabi",
+"any": [
+"(생와사비|연와사비)"
+],
+"none": []
+},
+{
+"pids": [
+"g_spaghetti",
+"g_pasta"
+],
+"any": [
+"스파게티\\("
+],
+"none": []
+},
+{
+"pid": "g_pasta",
+"any": [
+"^백설 파스타"
+],
+"none": []
+},
+{
+"pid": "g_glassnoodle",
+"any": [
+"당면"
+],
+"none": []
+},
+{
+"pid": "g_cornflakes",
+"any": [
+"(콘푸로스트|콘푸라이트)"
+],
+"none": []
+},
+{
+"pid": "g_peanut",
+"any": [
+"볶음땅콩"
+],
+"none": []
+},
+{
+"pid": "g_wakame",
+"any": [
+"미역\\("
+],
+"none": []
+},
+{
+"pid": "g_surimi",
+"any": [
+"(게맛살|싱싱맛살|크래미)"
+],
+"none": []
+},
+{
+"pid": "g_tuna",
+"any": [
+"(동원참치 라이트스탠다드|사조참치 살코기 안심따개)"
+],
+"none": []
+},
+{
+"pid": "g_luncheonmeat",
+"any": [
+"^스팸 클래식"
+],
+"none": []
+},
+{
+"pid": "g_kimchi",
+"any": [
+"(포기배추김치|포기김치)"
+],
+"none": []
+},
+{
+"pid": "g_gyoza",
+"any": [
+"(고향만두|왕교자|얄피꽉찬)"
+],
+"none": []
+},
+{
+"pid": "g_frozenschnitzel",
+"any": [
+"(돈카츠|돈까스|돈가스)"
+],
+"none": [
+"소스"
+]
+},
+{
+"pid": "g_nuggets",
+"any": [
+"너겟"
+],
+"none": []
+},
+{
+"pid": "g_wiener",
+"any": [
+"(그릴후랑크|그릴 비엔나|빅그릴 비엔나|프랑크소시지)"
+],
+"none": []
+},
+{
+"pid": "g_bacon",
+"any": [
+"베이컨"
+],
+"none": [
+"청정원 담백"
+]
+},
+{
+"pid": "g_cookedham",
+"any": [
+"(델리햄|한입슬라이스햄)"
+],
+"none": []
+},
+{
+"pid": "g_salmon",
+"any": [
+"(생연어 필렛|동원생연어)"
+],
+"none": []
+},
+{
+"pid": "g_gravlax",
+"any": [
+"그라브락스"
+],
+"none": []
+},
+{
+"pid": "g_soupchicken",
+"any": [
+"참진 토종닭백숙"
+],
+"none": []
+},
+{
+"pid": "g_cannedpeach",
+"any": [
+"황도"
+],
+"none": []
+},
+{
+"pid": "g_cannedpineapple",
+"any": [
+"파인애플 슬라이스"
+],
+"none": []
+},
+{
+"pid": "g_potato",
+"any": [
+"^감자\\("
+],
+"none": []
+},
+{
+"pid": "g_sweetpotato",
+"any": [
+"^고구마\\("
+],
+"none": []
+},
+{
+"pid": "g_carrot",
+"any": [
+"^당근\\("
+],
+"none": []
+},
+{
+"pid": "g_garlic",
+"any": [
+"^마늘\\("
+],
+"none": []
+},
+{
+"pid": "g_onion",
+"any": [
+"^양파\\("
+],
+"none": []
+},
+{
+"pid": "g_mushroom",
+"any": [
+"^양송이버섯"
+],
+"none": []
+},
+{
+"pid": "g_oystermushroom",
+"any": [
+"^느타리버섯"
+],
+"none": []
+},
+{
+"pid": "g_shrimp",
+"any": [
+"^흰다리새우"
+],
+"none": []
+},
+{
+"pid": "g_porkbelly",
+"any": [
+"^돼지고기 삼겹살"
+],
+"none": []
+},
+{
+"pid": "g_porkneck",
+"any": [
+"^돼지고기 목살"
+],
+"none": []
+},
+{
+"pid": "g_beefsteak",
+"any": [
+"^쇠고기 등심"
+],
+"none": []
+},
+{
+"pid": "g_beefstrips",
+"any": [
+"^쇠고기 불고기"
+],
+"none": []
+},
+{
+"pids": [
+"g_water",
+"g_stillwater"
+],
+"any": [
+"^(삼다수|아이시스)\\("
+],
+"none": [],
+"min": 1.5
+},
+{
+"pid": "g_cola",
+"any": [
+"^(코카콜라|펩시콜라)\\("
+],
+"none": []
+},
+{
+"pid": "g_lemonsoda",
+"any": [
+"^스프라이트"
+],
+"none": []
+},
+{
+"pid": "g_isotonic",
+"any": [
+"^(게토레이|파워에이드|포카리스웨트)"
+],
+"none": []
+},
+{
+"pid": "g_energy",
+"any": [
+"^(레드불 에너지|몬스터 에너지|롯데 핫식스)"
+],
+"none": []
+},
+{
+"pid": "g_pilsner",
+"any": [
+"^(카스 프레쉬|하이트 엑스트라 콜드|테라)\\(\\d+ml\\)"
+],
+"none": []
+},
+{
+"pid": "g_wheatbeer",
+"any": [
+"위트 에일"
+],
+"none": []
+},
+{
+"pid": "g_icedcoffee",
+"any": [
+"^(맥심 티오피|칸타타|바리스타룰스|아카페라)"
+],
+"none": []
+},
+{
+"pid": "g_greentea",
+"any": [
+"현미녹차"
+],
+"none": []
+},
+{
+"pid": "g_vanillaice",
+"any": [
+"투게더 오리지널 바닐라"
+],
+"none": []
+},
+{
+"pid": "g_icecone",
+"any": [
+"(월드콘|부라보콘)"
+],
+"none": [],
+"each": true
+},
+{
+"pid": "g_icelolly",
+"any": [
+"(^메로나|^돼지바|바밤바)"
+],
+"none": [],
+"each": true
+},
+{
+"pid": "g_chips",
+"any": [
+"(포카칩|포테토칩)"
+],
+"none": []
+},
+{
+"pid": "g_crackers",
+"any": [
+"^(참크래커|아이비)\\("
+],
+"none": []
+},
+{
+"pid": "g_darkchocolate",
+"any": [
+"드림카카오"
+],
+"none": []
+},
+{
+"pid": "g_milkchocolate",
+"any": [
+"빅가나"
+],
+"none": []
+},
+{
+"pid": "g_gummybears",
+"any": [
+"(하리보 골드베렌|왕꿈틀이|마이구미)"
+],
+"none": []
+},
+{
+"pid": "g_rolls",
+"any": [
+"(모닝롤|버터롤)"
+],
+"none": []
+},
+{
+"pids": [
+"g_whitebread",
+"g_toast",
+"g_sandwichbread"
+],
+"any": [
+"(우유식빵|탕종숙식빵)"
+],
+"none": []
+},
+{
+"pid": "g_batteries_aa",
+"any": [
+"(건전지 AA\\(|^에너자이저 맥스플러스 AA\\()"
+],
+"none": []
+},
+{
+"pid": "g_batteries_aaa",
+"any": [
+"건전지 AAA\\("
+],
+"none": []
+},
+{
+"pid": "g_batteries_aaa",
+"any": [
+"^에너자이저 맥스 AAA"
+],
+"none": []
+},
+{
+"pid": "g_toiletpaper",
+"any": [
+"3겹.*\\(\\d+롤\\)"
+],
+"none": []
+},
+{
+"pid": "g_paper towels",
+"any": [
+"키친타월"
+],
+"none": []
+},
+{
+"pid": "g_clingfilm",
+"any": [
+"^크린랩\\(22cm"
+],
+"none": [],
+"each": true
+},
+{
+"pid": "g_bakingpaper",
+"any": [
+"종이호일\\(25cm"
+],
+"none": [],
+"each": true
+},
+{
+"pid": "g_aluminium",
+"any": [
+"호일\\(25cm"
+],
+"none": [
+"종이호일"
+],
+"each": true
+},
+{
+"pid": "g_gloves",
+"any": [
+"고무장갑"
+],
+"none": []
+},
+{
+"pid": "g_shampoo",
+"any": [
+"샴푸"
+],
+"none": []
+},
+{
+"pid": "g_conditioner",
+"any": [
+"(미쟝센 퍼펙트 세럼 트리트먼트|려 함빛 극손상앤영양 트리트먼트|엘라스틴 아르간오일 데미지 트리트먼트|케라시스 데미지 클리닉 오리지널 트리트먼트|팬틴 극손상케어 트리트먼트)"
+],
+"none": []
+},
+{
+"pid": "g_showergel",
+"any": [
+"^도브 (뷰티 너리싱|센스티브 스킨) 바디워시"
+],
+"none": []
+},
+{
+"pid": "g_bodylotion",
+"any": [
+"해피바스 정말 순한 바디밀크"
+],
+"none": []
+},
+{
+"pid": "g_babylotion",
+"any": [
+"(베이비로션|베드타임 로션)"
+],
+"none": []
+},
+{
+"pid": "g_toothbrush",
+"any": [
+"(미세모\\(10개\\)|칫솔 힘있는 미세모)"
+],
+"none": []
+},
+{
+"pid": "g_mouthwash",
+"any": [
+"(가그린|리스테린)"
+],
+"none": []
+},
+{
+"pid": "g_razorblades",
+"any": [
+"면도날"
+],
+"none": []
+},
+{
+"pid": "g_lipbalm",
+"any": [
+"(^니베아 립|^바세린 립테라피)"
+],
+"none": [],
+"each": true
+},
+{
+"pid": "g_sunscreen",
+"any": [
+"(바세린 데일리 선크림|니베아 퍼펙트 선 세럼|니베아 선 페이스)"
+],
+"none": []
+},
+{
+"pid": "g_liquidsoap",
+"any": [
+"(랩신 핸드워시|아이!깨끗해 항균폼)"
+],
+"none": []
+},
+{
+"pid": "g_softener",
+"any": [
+"섬유유연제"
+],
+"none": []
+},
+{
+"pid": "g_colordetergent",
+"any": [
+"(퍼실 파워젤|테크 실내건조 액체세제|액츠 퍼펙트)"
+],
+"none": []
+},
+{
+"pid": "g_powderdetergent",
+"any": [
+"분말세제"
+],
+"none": []
+},
+{
+"pid": "g_dishsoap",
+"any": [
+"(자연퐁 솔잎|메소드 주방세제|프릴 시크릿)"
+],
+"none": []
+},
+{
+"pid": "g_bathcleaner",
+"any": [
+"(홈스타 맥스프레쉬 욕실용|유한락스 욕실청소용)"
+],
+"none": []
+},
+{
+"pid": "g_insectspray",
+"any": [
+"(에프킬라 에어로졸|컴배트 스피드|홈키파 수성)"
+],
+"none": []
+},
+{
+"pid": "g_pads",
+"any": [
+"(쏘피 바디피트|좋은느낌 오리지널|화이트 수퍼흡수)"
+],
+"none": []
+},
+{
+"pid": "g_diapers",
+"any": [
+"하기스 매직컴포트"
+],
+"none": []
+},
+{
+"pid": "g_incontinence",
+"any": [
+"(디펜드 스타일 언더웨어|라이프리 안심 언더웨어)"
+],
+"none": []
+},
+{
+"pid": "g_plasters",
+"any": [
+"(대일밴드|해피홈 탄력아쿠아밴드|해피홈 멸균밴드)"
+],
+"none": []
+},
+{
+"pid": "g_babyjar_menu",
+"any": [
+"(맘마밀 안심이유식|아이꼬야 맘스쿠킹|아이얌 아기밀)"
+],
+"none": []
+},
+{
+"pid": "g_babyjar_veg",
+"any": [
+"단호박 퓨레"
+],
+"none": []
+},
+{
+"pid": "g_infantformula",
+"any": [
+"산양분유 시그니처 1단계"
+],
+"none": []
+},
+{
+"pid": "g_drycatfood",
+"any": [
+"밥이보약 CAT"
+],
+"none": []
+},
+{
+"pid": "g_drydogfood",
+"any": [
+"밥이보약 DOG"
+],
+"none": []
+}
+]
+}

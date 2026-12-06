@@ -1,0 +1,1258 @@
+{
+"_comment": "Malaysia PriceCatcher (KPDN/DOSM, CC BY 4.0). chains: matched on lookup_premise name (lower case) for premise types in \"types\"; first match wins. rules: matched on lookup_item name (lower case); the pack size is read from lookup_item.unit (kg, g, liter, ml, N biji, N beg, M<N>) and must convert to the catalog unit. density: kg per litre, only for cooking oils sold by weight. min: smallest pack (catalog unit) accepted.",
+"types": [
+"hypermarket",
+"pasar raya / supermarket",
+"pasar mini"
+],
+"chains": [
+{
+"id": "giant",
+"name": "Giant",
+"any": [
+"\\bgiant\\b"
+]
+},
+{
+"id": "lotuss",
+"name": "Lotus's (Tesco)",
+"any": [
+"\\btesco\\b",
+"\\blotus"
+]
+},
+{
+"id": "aeon",
+"name": "AEON",
+"any": [
+"\\baeon\\b",
+"\\bjusco\\b"
+]
+},
+{
+"id": "mydin",
+"name": "Mydin",
+"any": [
+"\\bmydin\\b"
+]
+},
+{
+"id": "econsave",
+"name": "Econsave",
+"any": [
+"\\becon ?save\\b"
+]
+},
+{
+"id": "99_speedmart",
+"name": "99 Speedmart",
+"any": [
+"^(pasar mini )?99 ?spee?d ?mart",
+"^99 sped mart",
+"^99speedmart"
+]
+},
+{
+"id": "tf_value_mart",
+"name": "TF Value-Mart",
+"any": [
+"\\btf value"
+]
+},
+{
+"id": "segi_fresh",
+"name": "Segi Fresh",
+"any": [
+"\\bsegi\\b"
+]
+},
+{
+"id": "tunas_manja",
+"name": "Tunas Manja",
+"any": [
+"\\btunas manja\\b"
+]
+},
+{
+"id": "billion",
+"name": "Billion",
+"any": [
+"\\bbillion\\b"
+]
+},
+{
+"id": "bataras",
+"name": "Bataras",
+"any": [
+"\\bbataras\\b"
+]
+},
+{
+"id": "servay",
+"name": "Servay",
+"any": [
+"\\bservay\\b"
+]
+},
+{
+"id": "jaya_grocer",
+"name": "Jaya Grocer",
+"any": [
+"\\bjaya grocer\\b"
+]
+},
+{
+"id": "nsk",
+"name": "NSK",
+"any": [
+"^(pasaraya )?nsk\\b"
+]
+},
+{
+"id": "hero_market",
+"name": "Hero Market",
+"any": [
+"\\bhero (market|distribution)\\b",
+"^pasaraya hero\\b"
+]
+},
+{
+"id": "village_grocer",
+"name": "Village Grocer",
+"any": [
+"\\bvillage grocer\\b"
+]
+},
+{
+"id": "the_store",
+"name": "The Store",
+"any": [
+"\\bthe store\\b"
+]
+},
+{
+"id": "emart",
+"name": "eMart",
+"any": [
+"^e-?mart\\b"
+]
+},
+{
+"id": "mercato",
+"name": "Mercato",
+"any": [
+"^mercato\\b"
+]
+},
+{
+"id": "cold_storage",
+"name": "Cold Storage",
+"any": [
+"^cold storage\\b"
+]
+},
+{
+"id": "family_store",
+"name": "Family Store",
+"any": [
+"^family store\\b"
+]
+},
+{
+"id": "pantai_timur",
+"name": "Pantai Timur",
+"any": [
+"\\bpantai tim[ou]r\\b"
+]
+},
+{
+"id": "everwin",
+"name": "Everwin",
+"any": [
+"\\beverwin\\b"
+]
+},
+{
+"id": "tmg",
+"name": "TMG",
+"any": [
+"\\btmg\\b"
+]
+},
+{
+"id": "lyc",
+"name": "LYC",
+"any": [
+"\\blyc\\b"
+]
+},
+{
+"id": "bs_freshmart",
+"name": "BS Freshmart",
+"any": [
+"\\bbs (fresh ?mart|supermart)\\b",
+"^pasaraya bs\\b"
+]
+},
+{
+"id": "maslee",
+"name": "Maslee",
+"any": [
+"\\bmaslee\\b"
+]
+},
+{
+"id": "salamku",
+"name": "Salamku",
+"any": [
+"\\bsalamku\\b"
+]
+},
+{
+"id": "pkt",
+"name": "PKT",
+"any": [
+"\\bpkt\\b"
+]
+},
+{
+"id": "target",
+"name": "Target",
+"any": [
+"\\btarget (super|grand|cash)",
+"^pasaraya target\\b"
+]
+},
+{
+"id": "nirwana",
+"name": "Nirwana",
+"any": [
+"\\bnirwana\\b"
+]
+}
+],
+"rules": [
+{
+"pids": [
+"g_chicken",
+"g_wholechicken"
+],
+"any": [
+"^ayam bersih"
+],
+"none": []
+},
+{
+"pid": "g_chickenleg",
+"any": [
+"^whole leg ayam"
+],
+"none": []
+},
+{
+"pid": "g_chickenthigh",
+"any": [
+"^thigh ayam"
+],
+"none": []
+},
+{
+"pid": "g_chickendrum",
+"any": [
+"^paha ayam"
+],
+"none": []
+},
+{
+"pid": "g_chickenwing",
+"any": [
+"^kepak ayam"
+],
+"none": []
+},
+{
+"pid": "g_turkeywhole",
+"any": [
+"^ayam belanda"
+],
+"none": []
+},
+{
+"pid": "g_beef",
+"any": [
+"^daging lembu"
+],
+"none": []
+},
+{
+"pid": "g_pork",
+"any": [
+"^daging babi \\((daging & lemak|isi daging)"
+],
+"none": []
+},
+{
+"pid": "g_porkbelly",
+"any": [
+"^daging babi \\(perut"
+],
+"none": []
+},
+{
+"pid": "g_spareribs",
+"any": [
+"^daging babi \\(rusuk"
+],
+"none": []
+},
+{
+"pid": "g_lambleg",
+"any": [
+"^daging paha kambing bebiri import"
+],
+"none": []
+},
+{
+"pid": "g_goat",
+"any": [
+"^daging kambing tempatan"
+],
+"none": []
+},
+{
+"pid": "g_shrimp",
+"any": [
+"^udang (putih|harimau)"
+],
+"none": [
+"kering"
+]
+},
+{
+"pid": "g_squid",
+"any": [
+"^sotong \\("
+],
+"none": [
+"kering"
+]
+},
+{
+"pid": "g_tilapia",
+"any": [
+"^ikan tilapia"
+],
+"none": []
+},
+{
+"pid": "g_catfish",
+"any": [
+"^ikan keli"
+],
+"none": []
+},
+{
+"pid": "g_sardine_fresh",
+"any": [
+"^ikan selayang"
+],
+"none": []
+},
+{
+"pid": "g_eggs",
+"any": [
+"^telur ayam gred [abc]"
+],
+"none": []
+},
+{
+"pid": "g_quaileggs",
+"any": [
+"^telur puyuh"
+],
+"none": []
+},
+{
+"pid": "g_banana",
+"any": [
+"^pisang"
+],
+"none": []
+},
+{
+"pid": "g_pineapple",
+"any": [
+"^nenas"
+],
+"none": []
+},
+{
+"pid": "g_grape",
+"any": [
+"^anggur"
+],
+"none": []
+},
+{
+"pid": "g_lime",
+"any": [
+"^limau nipis"
+],
+"none": []
+},
+{
+"pid": "g_coconut",
+"any": [
+"^kelapa biji"
+],
+"none": []
+},
+{
+"pid": "g_ginger",
+"any": [
+"^halia basah"
+],
+"none": []
+},
+{
+"pid": "g_turmericroot",
+"any": [
+"^kunyit hidup"
+],
+"none": []
+},
+{
+"pid": "g_galangal",
+"any": [
+"^lengkuas"
+],
+"none": []
+},
+{
+"pid": "g_okra",
+"any": [
+"^kacang bendi"
+],
+"none": []
+},
+{
+"pid": "g_greenbean",
+"any": [
+"^kacang buncis"
+],
+"none": []
+},
+{
+"pid": "g_chili",
+"any": [
+"^cili (hijau|merah)"
+],
+"none": []
+},
+{
+"pid": "g_tomato",
+"any": [
+"^tomato$"
+],
+"none": []
+},
+{
+"pid": "g_carrot",
+"any": [
+"^lobak merah"
+],
+"none": []
+},
+{
+"pid": "g_broccoli",
+"any": [
+"^brokoli"
+],
+"none": []
+},
+{
+"pid": "g_bokchoy",
+"any": [
+"^sawi pendek"
+],
+"none": []
+},
+{
+"pid": "g_mungsprouts",
+"any": [
+"^tauge"
+],
+"none": []
+},
+{
+"pid": "g_potato",
+"any": [
+"^ubi kentang"
+],
+"none": []
+},
+{
+"pid": "g_onion",
+"any": [
+"^bawang besar"
+],
+"none": []
+},
+{
+"pid": "g_shallot",
+"any": [
+"^bawang kecil merah"
+],
+"none": []
+},
+{
+"pid": "g_garlic",
+"any": [
+"^bawang putih"
+],
+"none": []
+},
+{
+"pid": "g_leek",
+"any": [
+"^bawang perai"
+],
+"none": []
+},
+{
+"pid": "g_rice",
+"any": [
+"^beras"
+],
+"none": [
+"pulut",
+"basmat"
+]
+},
+{
+"pid": "g_basmati",
+"any": [
+"^beras basmat"
+],
+"none": []
+},
+{
+"pid": "g_stickyrice",
+"any": [
+"^beras pulut"
+],
+"none": []
+},
+{
+"pid": "g_flour",
+"any": [
+"^tepung gandum"
+],
+"none": []
+},
+{
+"pid": "g_riceflour",
+"any": [
+"^tepung beras"
+],
+"none": []
+},
+{
+"pid": "g_cornstarch",
+"any": [
+"^tepung jagung"
+],
+"none": []
+},
+{
+"pid": "g_sugar",
+"any": [
+"^gula putih"
+],
+"none": []
+},
+{
+"pid": "g_brownsugar",
+"any": [
+"^gula merah"
+],
+"none": []
+},
+{
+"pid": "g_salt",
+"any": [
+"^garam halus"
+],
+"none": []
+},
+{
+"pid": "g_oil",
+"any": [
+"^minyak masak"
+],
+"none": [],
+"density": 0.92
+},
+{
+"pid": "g_cornoil",
+"any": [
+"^minyak jagung"
+],
+"none": [],
+"density": 0.92
+},
+{
+"pid": "g_clarifiedbutter",
+"any": [
+"^minyak sapi"
+],
+"none": []
+},
+{
+"pid": "g_margarine",
+"any": [
+"^marjerin"
+],
+"none": []
+},
+{
+"pids": [
+"g_butter",
+"g_saltedbutter"
+],
+"any": [
+"^mentega (scs|anchor)"
+],
+"none": []
+},
+{
+"pid": "g_peanutbutter",
+"any": [
+"^mentega kacang"
+],
+"none": []
+},
+{
+"pid": "g_strawberryjam",
+"any": [
+"^jem strawberi"
+],
+"none": []
+},
+{
+"pids": [
+"g_cheeseslices",
+"g_processedcheese"
+],
+"any": [
+"singles (processed )?cheese"
+],
+"none": []
+},
+{
+"pid": "g_soysauce",
+"any": [
+"^kicap (lemak )?masin"
+],
+"none": []
+},
+{
+"pid": "g_darksoy",
+"any": [
+"dark soy sauce"
+],
+"none": []
+},
+{
+"pid": "g_ketjap",
+"any": [
+"^kicap (lemak )?manis",
+"^kicap soya pekat manis"
+],
+"none": []
+},
+{
+"pid": "g_mayonnaise",
+"any": [
+"^mayonis"
+],
+"none": []
+},
+{
+"pid": "g_instantcoffee",
+"any": [
+"^nescafe classic",
+"^indocafe"
+],
+"none": []
+},
+{
+"pid": "g_coffee",
+"any": [
+"^serbuk kopi"
+],
+"none": []
+},
+{
+"pid": "g_maltdrink",
+"any": [
+"^milo \\(paket\\)",
+"^horlicks"
+],
+"none": []
+},
+{
+"pid": "g_blacktea",
+"any": [
+"^teh (boh|lipton) \\(uncang\\)"
+],
+"none": []
+},
+{
+"pid": "g_tea",
+"any": [
+"^teh (boh|lipton) \\(serbuk\\)"
+],
+"none": []
+},
+{
+"pid": "g_milk",
+"any": [
+"^susu segar dutch lady",
+"^desa fresh milk",
+"^susu segar farm fresh"
+],
+"none": [
+"kurma"
+],
+"min": 0.9
+},
+{
+"pid": "g_lowfatmilk",
+"any": [
+"^susu marigold hl"
+],
+"none": [],
+"min": 0.9
+},
+{
+"pid": "g_condensedmilk",
+"any": [
+"^susu sejat",
+"^krimer sejat"
+],
+"none": []
+},
+{
+"pid": "g_sweetcondensed",
+"any": [
+"^susu isian pekat manis",
+"^krimer manis"
+],
+"none": []
+},
+{
+"pid": "g_milkpowder",
+"any": [
+"^susu tepung"
+],
+"none": []
+},
+{
+"pid": "g_infantformula",
+"any": [
+"rumusan bayi"
+],
+"none": [
+"susulan"
+]
+},
+{
+"pid": "g_followonmilk",
+"any": [
+"rumusan susulan"
+],
+"none": []
+},
+{
+"pid": "g_babyporridge",
+"any": [
+"^nestle cerelac"
+],
+"none": []
+},
+{
+"pid": "g_ricenoodle",
+"any": [
+"^bihun kering"
+],
+"none": []
+},
+{
+"pid": "g_bread",
+"any": [
+"^roti (sandwich|wholemeal|breakthru|gardenia|massimo)"
+],
+"none": []
+},
+{
+"pids": [
+"g_whitebread",
+"g_sandwichbread",
+"g_toast"
+],
+"any": [
+"^roti sandwich gardenia original"
+],
+"none": []
+},
+{
+"pid": "g_wholetoast",
+"any": [
+"wholemeal",
+"germa gandum",
+"gandum penuh"
+],
+"none": []
+},
+{
+"pid": "g_bakingpowder",
+"any": [
+"^serbuk penaik"
+],
+"none": []
+},
+{
+"pid": "g_yeast",
+"any": [
+"^(mauripan )?yis segera",
+"^bunga raya yis segera",
+"^mauripan yis"
+],
+"none": []
+},
+{
+"pid": "g_turmeric",
+"any": [
+"^serbuk kunyit"
+],
+"none": [
+"campuran"
+]
+},
+{
+"pid": "g_chilipowder",
+"any": [
+"^serbuk (cili|cabai)"
+],
+"none": []
+},
+{
+"pid": "g_curry",
+"any": [
+"^serbuk kari (ikan|daging|ayam)"
+],
+"none": []
+},
+{
+"pid": "g_cinnamonstick",
+"any": [
+"^kulit kayu manis"
+],
+"none": []
+},
+{
+"pid": "g_clove",
+"any": [
+"^bunga cengkih"
+],
+"none": []
+},
+{
+"pid": "g_staranise",
+"any": [
+"^bunga lawang"
+],
+"none": []
+},
+{
+"pid": "g_nutmeg",
+"any": [
+"^buah pala"
+],
+"none": []
+},
+{
+"pid": "g_mustardseed",
+"any": [
+"^biji sawi"
+],
+"none": []
+},
+{
+"pid": "g_corianderseed",
+"any": [
+"^biji ketumbar"
+],
+"none": []
+},
+{
+"pid": "g_peppercorn",
+"any": [
+"^lada hitam"
+],
+"none": []
+},
+{
+"pid": "g_whitepepper",
+"any": [
+"^lada putih"
+],
+"none": []
+},
+{
+"pid": "g_fennelseed",
+"any": [
+"^jintan manis"
+],
+"none": []
+},
+{
+"pid": "g_cardamom",
+"any": [
+"^buah pelaga"
+],
+"none": []
+},
+{
+"pid": "g_fenugreek",
+"any": [
+"^halba"
+],
+"none": []
+},
+{
+"pid": "g_peanut",
+"any": [
+"^kacang tanah"
+],
+"none": []
+},
+{
+"pid": "g_mungbean",
+"any": [
+"^kacang hijau"
+],
+"none": []
+},
+{
+"pid": "g_soybean",
+"any": [
+"^kacang soya"
+],
+"none": []
+},
+{
+"pid": "g_sardines",
+"any": [
+"^sardin cap"
+],
+"none": []
+},
+{
+"pid": "g_cannedmackerel",
+"any": [
+"^mackarel"
+],
+"none": []
+},
+{
+"pid": "g_tuna",
+"any": [
+"^tuna cap"
+],
+"none": []
+},
+{
+"pid": "g_chips",
+"any": [
+"^(pringles|mister potato)"
+],
+"none": []
+},
+{
+"pid": "g_milkchocolate",
+"any": [
+"^toblerone"
+],
+"none": []
+},
+{
+"pid": "g_nutchocolate",
+"any": [
+"^cadbury dairy milk hazelnut"
+],
+"none": []
+},
+{
+"pid": "g_cola",
+"any": [
+"^coca cola \\(botol"
+],
+"none": [],
+"min": 1.0
+},
+{
+"pid": "g_orangesoda",
+"any": [
+"^f&n oren \\(botol",
+"^mirinda oren"
+],
+"none": [],
+"min": 1.0
+},
+{
+"pid": "g_isotonic",
+"any": [
+"^100 plus"
+],
+"none": [],
+"min": 0.5
+},
+{
+"pid": "g_energy",
+"any": [
+"^red bull"
+],
+"none": []
+},
+{
+"pid": "g_orangejuice",
+"any": [
+"^jus oren"
+],
+"none": [],
+"min": 0.9
+},
+{
+"pid": "g_oats",
+"any": [
+"^quaker oats"
+],
+"none": []
+},
+{
+"pid": "g_coconutmilk",
+"any": [
+"^santan kelapa jenama"
+],
+"none": [],
+"min": 0.2
+},
+{
+"pid": "g_diapers",
+"any": [
+"^(drypers|huggies|petpet|diapex|fitti|mamypoko)"
+],
+"none": [],
+"unitre": "^[a-z]\\d+$"
+},
+{
+"pid": "g_showergel",
+"any": [
+"^sabun mandian"
+],
+"none": []
+},
+{
+"pid": "g_shampoo",
+"any": [
+"^syampu"
+],
+"none": [],
+"min": 0.3
+},
+{
+"pid": "g_deodorant",
+"any": [
+"^deodoran nivea"
+],
+"none": []
+},
+{
+"pid": "g_rollon",
+"any": [
+"^deodoran rexona"
+],
+"none": []
+},
+{
+"pid": "g_dishsoap",
+"any": [
+"^sabun pencuci (sunlight|glo)"
+],
+"none": []
+},
+{
+"pid": "g_powderdetergent",
+"any": [
+"^sabun (serbuk|detergen)",
+"^daia"
+],
+"none": []
+},
+{
+"pid": "g_softener",
+"any": [
+"^pelembut pakaian"
+],
+"none": []
+},
+{
+"pid": "g_allpurpose",
+"any": [
+"^pencuci pelbagai guna"
+],
+"none": []
+},
+{
+"pid": "g_mouthwash",
+"any": [
+"^listerine"
+],
+"none": []
+},
+{
+"pid": "g_toothbrush",
+"any": [
+"^berus gigi",
+"^colgate toothbrush"
+],
+"none": []
+},
+{
+"pid": "g_pads",
+"any": [
+"^kotex",
+"^tuala wanita"
+],
+"none": []
+}
+],
+"state_areas": {
+"Johor": [
+"79",
+"80",
+"81",
+"82",
+"83",
+"84",
+"85",
+"86"
+],
+"Kedah": [
+"05",
+"06",
+"07",
+"08",
+"09"
+],
+"Kelantan": [
+"15",
+"16",
+"17",
+"18"
+],
+"Melaka": [
+"75"
+],
+"Negeri Sembilan": [
+"70",
+"71",
+"72",
+"73"
+],
+"Pahang": [
+"25",
+"26",
+"27",
+"28",
+"39",
+"49"
+],
+"Perak": [
+"30",
+"31",
+"32",
+"33",
+"34",
+"35",
+"36"
+],
+"Perlis": [
+"01",
+"02"
+],
+"Pulau Pinang": [
+"10",
+"11",
+"12",
+"13",
+"14"
+],
+"Sabah": [
+"88",
+"89",
+"90",
+"91"
+],
+"Sarawak": [
+"93",
+"94",
+"95",
+"96",
+"97",
+"98"
+],
+"Selangor": [
+"40",
+"41",
+"42",
+"43",
+"44",
+"45",
+"46",
+"47",
+"48",
+"63",
+"68"
+],
+"Terengganu": [
+"20",
+"21",
+"22",
+"23",
+"24"
+],
+"W.P. Kuala Lumpur": [
+"50",
+"51",
+"52",
+"53",
+"54",
+"55",
+"56",
+"57",
+"58",
+"59",
+"60"
+],
+"W.P. Labuan": [
+"87"
+],
+"W.P. Putrajaya": [
+"62"
+]
+},
+"_state_areas": "Postcode areas (first two digits, as used by the feed scope) of each state, from the Pos Malaysia postcode ranges. A chain present in fewer than 8 states is offered only in the states where PriceCatcher lists its premises."
+}

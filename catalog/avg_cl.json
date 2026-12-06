@@ -1,0 +1,241 @@
+{
+ "_note": "Rules for tools/build_cl.py. 'name' is a regular expression on the normalised ODEPA 'Producto' (lower case, no accents); several source products of one rule family map to one catalogue product (first-grade fruit and vegetables of all varieties are pooled). The pack size of 'Unidad' must convert to the unit of the catalogue product (kg, l, piece), otherwise the row is skipped. Only first grade (Primera / 1a) is used. Deliberately NOT mapped: aceite vegetal, arroz grano ancho, yoghurt (flavoured/unspecified), pan (marraqueta, hallulla), poroto negro/hallado (no dried-bean product), cordero, queso chanco/mantecoso, repollo crespo (savoy vs white uncertain), pimiento, zapallo, palta, ajo, brocoli (sold per unit, catalogue per kg).",
+ "rules": [
+  {
+   "pid": "g_oliveoil",
+   "name": "^aceite de oliva$"
+  },
+  {
+   "pid": "g_sunfloweroil",
+   "name": "^aceite maravilla$"
+  },
+  {
+   "pid": "g_rice",
+   "name": "^arroz grano largo delgado grado 2$"
+  },
+  {
+   "pid": "g_sugar",
+   "name": "^azucar$"
+  },
+  {
+   "pid": "g_flour",
+   "name": "^harina sin polvos de hornear$"
+  },
+  {
+   "pid": "g_lentils",
+   "name": "^lentejas 6 mm$"
+  },
+  {
+   "pid": "g_driedchickpea",
+   "name": "^garbanzos sin piel$"
+  },
+  {
+   "pid": "g_splitpea",
+   "name": "^arvejas verdes partidas$"
+  },
+  {
+   "pid": "g_honey",
+   "name": "^miel$"
+  },
+  {
+   "pid": "g_quinoa",
+   "name": "^quinoa$"
+  },
+  {
+   "pid": "g_spaghetti",
+   "name": "^spaghetti n.5$"
+  },
+  {
+   "pid": "g_wholechicken",
+   "name": "^pollo entero$"
+  },
+  {
+   "pid": "g_chicken",
+   "name": "^pollo pechuga deshuesada$"
+  },
+  {
+   "pid": "g_chickenleg",
+   "name": "^pollo trutro entero$"
+  },
+  {
+   "pid": "g_porkloin",
+   "name": "^cerdo lomo$"
+  },
+  {
+   "pid": "g_spareribs",
+   "name": "^cerdo costillar$"
+  },
+  {
+   "pid": "g_porkchop",
+   "name": "^chuleta \\(centro\\)$"
+  },
+  {
+   "pid": "g_pork",
+   "name": "^cerdo pulpa s/hueso$"
+  },
+  {
+   "pid": "g_turkey",
+   "name": "^pavo pechuga s/hueso$"
+  },
+  {
+   "pid": "g_beeffilet",
+   "name": "^filete$"
+  },
+  {
+   "pid": "g_ribeye",
+   "name": "^lomo vetado$"
+  },
+  {
+   "pid": "g_beefshin",
+   "name": "^osobuco$"
+  },
+  {
+   "pid": "g_beefribs",
+   "name": "^asado de tira$"
+  },
+  {
+   "pid": "g_beefbrisket",
+   "name": "^tapapecho$"
+  },
+  {
+   "pid": "g_beefroast",
+   "name": "^posta rosada$"
+  },
+  {
+   "pid": "g_milk",
+   "name": "^leche fluida entera$"
+  },
+  {
+   "pid": "g_skimmilk",
+   "name": "^leche fluida descremada$"
+  },
+  {
+   "pid": "g_milkpowder",
+   "name": "^leche en polvo entera$"
+  },
+  {
+   "pid": "g_saltedbutter",
+   "name": "^mantequilla con sal$"
+  },
+  {
+   "pid": "g_margarine",
+   "name": "^margarina$"
+  },
+  {
+   "pid": "g_cheese",
+   "name": "^queso gauda$"
+  },
+  {
+   "pid": "g_eggs",
+   "name": "^huevo blanco grande \\(primera\\)$"
+  },
+  {
+   "pid": "g_apple",
+   "name": "^manzana\\|"
+  },
+  {
+   "pid": "g_orange",
+   "name": "^naranja\\|"
+  },
+  {
+   "pid": "g_lemon",
+   "name": "^limon\\|"
+  },
+  {
+   "pid": "g_pear",
+   "name": "^pera\\|"
+  },
+  {
+   "pid": "g_banana",
+   "name": "^platano\\|"
+  },
+  {
+   "pid": "g_kiwi",
+   "name": "^kiwi\\|"
+  },
+  {
+   "pid": "g_mandarin",
+   "name": "^mandarina\\|"
+  },
+  {
+   "pid": "g_strawberry",
+   "name": "^frutilla\\|"
+  },
+  {
+   "pid": "g_blueberry",
+   "name": "^arandano \\(blue\\)\\|"
+  },
+  {
+   "pid": "g_apricot",
+   "name": "^damasco\\|"
+  },
+  {
+   "pid": "g_cherry",
+   "name": "^cereza\\|"
+  },
+  {
+   "pid": "g_raspberry",
+   "name": "^frambuesa\\|"
+  },
+  {
+   "pid": "g_watermelon",
+   "name": "^sandia\\|"
+  },
+  {
+   "pid": "g_onion",
+   "name": "^cebolla\\|"
+  },
+  {
+   "pid": "g_spinach",
+   "name": "^espinaca\\|"
+  },
+  {
+   "pid": "g_greenasparagus",
+   "name": "^esparragos\\|"
+  },
+  {
+   "pid": "g_potato",
+   "name": "^papa\\|"
+  },
+  {
+   "pid": "g_tomato",
+   "name": "^tomate\\|"
+  },
+  {
+   "pid": "g_carrot",
+   "name": "^zanahoria\\|"
+  },
+  {
+   "pid": "g_greenbean",
+   "name": "^poroto verde\\|"
+  },
+  {
+   "pid": "g_broadbean",
+   "name": "^haba\\|"
+  },
+  {
+   "pid": "g_artichoke",
+   "name": "^alcachofa\\|"
+  },
+  {
+   "pid": "g_celery",
+   "name": "^apio\\|"
+  },
+  {
+   "pid": "g_cauliflower",
+   "name": "^coliflor\\|"
+  },
+  {
+   "pid": "g_sweetcorn_cob",
+   "name": "^choclo\\|"
+  },
+  {
+   "pid": "g_lettuce",
+   "name": "^lechuga\\|"
+  },
+  {
+   "pid": "g_cucumber",
+   "name": "^pepino ensalada\\|"
+  }
+ ]
+}
