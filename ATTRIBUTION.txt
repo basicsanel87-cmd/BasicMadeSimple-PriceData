@@ -97,7 +97,9 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    per kg, per litre or per piece was computed from the pack size in the name,
    and the median per shop and product was taken; single-item percentage offers
    were converted to a price per item (multi-buy offers are left out). The shop
-   price list and offers may differ in the shop. This is not an official
+   price list and offers may differ in the shop. The Consumer Council states that
+   the prices come from the online shopping websites/apps of the chains and may
+   differ from the prices in the physical stores and between delivery districts. This is not an official
    product of the Consumer Council or the Government; no endorsement is implied.
 
 10. Singapore (ref_SG.json, national average prices)
