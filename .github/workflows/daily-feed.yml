@@ -33,6 +33,12 @@ jobs:
             curl -fsSL --retry 3 -o work/dump/$f.jsonl.gz https://prices.openfoodfacts.org/data/$f.jsonl.gz
           done
           curl -fsSL --retry 3 -o work/tax/categories.json https://static.openfoodfacts.org/data/taxonomies/categories.json
+      - name: Cache the monthly Korean file (the portal is slow and limits downloads)
+        uses: actions/cache@v4
+        with:
+          path: work/kr_cache
+          key: kr-${{ github.run_id }}
+          restore-keys: kr-
       - name: Join, build and check
         run: |
           python3 -I tools/join_dump.py --dump work/dump --out work/joined
@@ -41,6 +47,14 @@ jobs:
           # official retailer lists: a failing national portal must not stop the daily feed
           python3 -I tools/build_rs.py --cache work/rs_cache --out work/parts || echo "::warning::Serbian price lists could not be built today"
           python3 -I tools/build_avg.py --out work/parts || echo "::warning::National average prices could not be built today"
+          # official sources of further countries: each one may fail without stopping the feed
+          python3 -I tools/build_hk.py --out work/parts --cache work/hk_cache --offers single || echo "::warning::Hong Kong prices could not be built today"
+          python3 -I tools/build_sg.py --out work/parts --cache work/sg_cache || echo "::warning::Singapore averages could not be built today"
+          python3 -I tools/build_sa.py --out work/parts --cache work/sa_cache || echo "::warning::Saudi averages could not be built today"
+          python3 -I tools/build_cl.py --out work/parts --cache work/cl_cache || echo "::warning::Chile benchmark could not be built today"
+          python3 -I tools/build_jp.py --out work/parts --cache work/jp_cache || echo "::warning::Japan averages could not be built today"
+          python3 -I tools/build_my.py --out work/parts --cache work/my_cache || echo "::warning::Malaysian prices could not be built today"
+          python3 -I tools/build_kr.py --out work/parts --cache work/kr_cache || echo "::warning::Korean prices could not be built today"
           python3 -I tools/build_feed.py --src work/ref --extra work/parts --out site/feed
           python3 -I tools/check_feed.py site/feed
       - uses: actions/upload-pages-artifact@v3
