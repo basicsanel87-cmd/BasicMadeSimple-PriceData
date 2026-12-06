@@ -1,0 +1,124 @@
+{
+ "_comment": "WFP food prices for Ecuador (HDX, CC BY-IGO; original sources INEC and MAG SIPA, retail, markets Quito and Guayaquil, monthly). Each entry: catalogue product -> [commodity, unit, quantity in the catalogue unit, catalogue unit]. The price of a product is the mean of the two cities (one city if only one has a value). Left out on purpose: eggs (sold per kg here, catalogue per piece), avocado (kg vs piece), vegetable oil and lemons (no generic catalogue product / lime vs lemon), bread and cheese (no defined product), meat (bone-in vs boneless, chicken whole vs cuts unclear).",
+ "country": "EC",
+ "currency": "USD",
+ "dataset": "wfp-food-prices-for-ecuador",
+ "pricetype": "Retail",
+ "min_markets": 1,
+ "chain": {
+  "id": "avg_ec",
+  "name": "Ecuador, Quito and Guayaquil average (INEC / MAG via WFP)",
+  "type": "regional_average",
+  "kind": 6
+ },
+ "source": {
+  "id": "ec_wfp_inec",
+  "name": "WFP Food Prices for Ecuador (sources: INEC, Ministerio de Agricultura SIPA), HDX",
+  "url": "https://data.humdata.org/dataset/wfp-food-prices-for-ecuador",
+  "publisher": "World Food Programme (data of INEC / MAG)"
+ },
+ "items": {
+  "g_rice": [
+   "Rice",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_sugar": [
+   "Sugar",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_salt": [
+   "Salt",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_potato": [
+   "Potatoes",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_banana": [
+   "Bananas",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_plantain": [
+   "Plantains",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_cassava": [
+   "Cassava",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_orange": [
+   "Oranges",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_tomato": [
+   "Tomatoes (local)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_onion": [
+   "Onions (white)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_redonion": [
+   "Onions (red)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_lentils": [
+   "Lentils",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_peanut": [
+   "Peanut",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_pasta": [
+   "Noodles (short)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_tuna": [
+   "Fish (tuna, canned)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_cookingfat": [
+   "Cooking fat",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_milk": [
+   "Milk",
+   "L",
+   1,
+   "l"
+  ]
+ }
+}

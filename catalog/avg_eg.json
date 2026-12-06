@@ -1,0 +1,100 @@
+{
+ "_comment": "WFP food prices for Egypt (HDX, CC BY-IGO; original source CAPMAS / IDSC agriprice, retail, 'Cairo (national average)', monthly). Each entry: catalogue product -> [commodity as in column commodity, unit as in column unit, quantity of that unit in the catalogue unit (kg, l or pieces), catalogue unit]. Left out on purpose: items sold per kg where the catalogue unit is a piece (eggplant, cucumber, melon), milk and cotton oil (kg or 800 g vs litres: no density guess), buffalo meat, dried fava and kidney beans (the catalogue kidney bean is the tinned one), processed cheese by 8 pieces, items without a generic catalogue product. Items whose newest value is older than 6 months are dropped by the builder (pasta, sugar, tilapia, oranges are only updated now and then).",
+ "country": "EG",
+ "currency": "EGP",
+ "dataset": "wfp-food-prices-for-egypt",
+ "pricetype": "Retail",
+ "min_markets": 1,
+ "chain": {
+  "id": "avg_eg",
+  "name": "Egypt, national average (CAPMAS via WFP)",
+  "type": "national_average",
+  "kind": 5
+ },
+ "source": {
+  "id": "eg_wfp_capmas",
+  "name": "WFP Food Prices for Egypt (source: CAPMAS, Central Agency for Public Mobilization and Statistics / IDSC Agriprice), HDX",
+  "url": "https://data.humdata.org/dataset/wfp-food-prices-for-egypt",
+  "publisher": "World Food Programme (data of CAPMAS / IDSC)"
+ },
+ "items": {
+  "g_rice": [
+   "Rice",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_flour": [
+   "Wheat flour (unpacked, 72%)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_lentils": [
+   "Lentils",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_sugar": [
+   "Sugar",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_pasta": [
+   "Pasta",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_tomato": [
+   "Tomatoes",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_onion": [
+   "Onions",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_greenbean": [
+   "Beans (green)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_arugula": [
+   "Arugula",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_orange": [
+   "Oranges",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_wholechicken": [
+   "Meat (chicken, farm)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_whitecheese": [
+   "Cheese (local, Koreish)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_eggs": [
+   "Eggs (medium size)",
+   "1 piece",
+   1,
+   "piece"
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "_comment": "WFP food prices for Indonesia (HDX, CC BY-IGO; original sources PIHPS Nasional of Bank Indonesia and BPS, retail prices in traditional markets, monthly). Each entry: catalogue product -> [commodity, unit, quantity in the catalogue unit, catalogue unit]. The price of a product is the median over all markets that have a value in the newest month (at least min_markets markets). Left out on purpose: eggs and vegetable oil (sold per kg, catalogue per piece / litre, no density guess), beef (cut not defined), red chilli large vs curly (only 'large' used).",
+ "country": "ID",
+ "currency": "IDR",
+ "dataset": "wfp-food-prices-for-indonesia",
+ "pricetype": "Retail",
+ "min_markets": 10,
+ "chain": {
+  "id": "avg_id",
+  "name": "Indonesia, traditional markets (PIHPS / Bank Indonesia via WFP)",
+  "type": "national_average",
+  "kind": 5
+ },
+ "source": {
+  "id": "id_wfp_pihps",
+  "name": "WFP Food Prices for Indonesia (sources: PIHPS Nasional, Bank Indonesia; BPS), HDX",
+  "url": "https://data.humdata.org/dataset/wfp-food-prices-for-indonesia",
+  "publisher": "World Food Programme (data of Bank Indonesia / BPS)"
+ },
+ "items": {
+  "g_rice": [
+   "Rice (medium quality)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_sugar": [
+   "Sugar (local)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_garlic": [
+   "Garlic (medium)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_shallot": [
+   "Onions (shallot, medium)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_chili": [
+   "Chili (red, large)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_wholechicken": [
+   "Meat (chicken)",
+   "KG",
+   1,
+   "kg"
+  ]
+ }
+}
