@@ -1,0 +1,843 @@
+{
+ "_note": "Rules for tools/build_mx.py. UNVERIFIED DRAFT: written without access to the live PROFECO file (datos.gob.mx answered HTTP 403 from the author's IP). 'chains[].any' are regular expressions on the normalised 'cadena_comercial' (lower case, no accents); only the chains listed here are used. 'rules[].any' are regular expressions on the normalised 'producto' (anchored with ^ where the keyword must open the name), 'none' on producto + presentacion. The pack size from 'presentacion' (else the product name) must convert to the unit of the catalogue product (kg, l, piece). Each chain 'id' gets the suffix _qqp so the PROFECO rows stay a separate source next to the crowd-sourced Open Prices chains; rename the id to the Open Prices id to replace them instead (tools/build_feed.py merge rule). After the first successful run read <cache>/mx_unmatched.tsv and extend the rules.",
+ "chains": [
+  {
+   "id": "walmart_qqp",
+   "name": "Walmart",
+   "any": [
+    "^wal ?mart",
+    "^walmart",
+    "^superama"
+   ]
+  },
+  {
+   "id": "bodega_aurrera_qqp",
+   "name": "Bodega Aurrera",
+   "any": [
+    "aurrera",
+    "^bodega ?wal"
+   ]
+  },
+  {
+   "id": "soriana_qqp",
+   "name": "Soriana",
+   "any": [
+    "^soriana",
+    "^mercado soriana",
+    "^super soriana",
+    "^hiper soriana"
+   ]
+  },
+  {
+   "id": "chedraui_qqp",
+   "name": "Chedraui",
+   "any": [
+    "chedraui"
+   ]
+  },
+  {
+   "id": "costco_qqp",
+   "name": "Costco",
+   "any": [
+    "^costco"
+   ]
+  },
+  {
+   "id": "la_comer_qqp",
+   "name": "La Comer",
+   "any": [
+    "^la comer",
+    "^comercial mexicana"
+   ]
+  },
+  {
+   "id": "sams_club_qqp",
+   "name": "Sam's Club",
+   "any": [
+    "^sam.?s club",
+    "^sams club"
+   ]
+  },
+  {
+   "id": "heb_qqp",
+   "name": "H-E-B",
+   "any": [
+    "^h-?e-?b$",
+    "^heb\\b"
+   ]
+  },
+  {
+   "id": "casa_ley_qqp",
+   "name": "Casa Ley",
+   "any": [
+    "^casa ley"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "pid": "g_milk",
+   "any": [
+    "^leche (ultra ?pasteurizada |pasteurizada |uht )?entera"
+   ],
+   "none": [
+    "deslact",
+    "descrem",
+    "light",
+    "sabor",
+    "chocol",
+    "polvo",
+    "condens",
+    "evapor",
+    "cabra",
+    "soya",
+    "almendra",
+    "avena",
+    "fresa",
+    "vainilla",
+    "formula",
+    "crema"
+   ]
+  },
+  {
+   "pid": "g_skimmilk",
+   "any": [
+    "^leche (ultra ?pasteurizada |pasteurizada |uht )?descremada"
+   ],
+   "none": [
+    "semi",
+    "deslact",
+    "sabor",
+    "chocol",
+    "polvo",
+    "fresa",
+    "vainilla",
+    "formula"
+   ]
+  },
+  {
+   "pid": "g_lowfatmilk",
+   "any": [
+    "^leche (ultra ?pasteurizada |pasteurizada |uht )?semi ?descremada"
+   ],
+   "none": [
+    "deslact",
+    "sabor",
+    "chocol",
+    "polvo",
+    "fresa",
+    "vainilla",
+    "formula"
+   ]
+  },
+  {
+   "pid": "g_lactosefreemilk",
+   "any": [
+    "^leche (ultra ?pasteurizada |pasteurizada |uht )?deslactosada"
+   ],
+   "none": [
+    "sabor",
+    "chocol",
+    "polvo",
+    "fresa",
+    "vainilla",
+    "formula",
+    "light",
+    "descrem",
+    "semi"
+   ]
+  },
+  {
+   "pid": "g_milkpowder",
+   "any": [
+    "^leche en polvo"
+   ],
+   "none": [
+    "formula",
+    "infantil",
+    "bebe",
+    "etapa",
+    "nan\\b",
+    "descrem",
+    "deslact",
+    "sabor",
+    "chocol"
+   ]
+  },
+  {
+   "pid": "g_sweetcondensed",
+   "any": [
+    "^leche condensada"
+   ],
+   "none": [
+    "light",
+    "sabor"
+   ]
+  },
+  {
+   "pid": "g_condensedmilk",
+   "any": [
+    "^leche evaporada"
+   ],
+   "none": [
+    "light",
+    "sabor"
+   ]
+  },
+  {
+   "pid": "g_eggs",
+   "any": [
+    "^huevo( blanco| rojo)?\\b"
+   ],
+   "none": [
+    "codorniz",
+    "organic",
+    "rancho",
+    "pavo",
+    "pata",
+    "liquido",
+    "cocido",
+    "polvo"
+   ]
+  },
+  {
+   "pid": "g_rice",
+   "any": [
+    "^arroz\\b"
+   ],
+   "none": [
+    "leche",
+    "chocol",
+    "sopla",
+    "cereal",
+    "harina",
+    "pastel",
+    "galleta",
+    "tortita",
+    "frijol",
+    "integral",
+    "precocid",
+    "vapor",
+    "basmati",
+    "jazmin",
+    "sushi",
+    "arborio",
+    "salvaje",
+    "mezcla"
+   ]
+  },
+  {
+   "pid": "g_wholerice",
+   "any": [
+    "^arroz integral"
+   ],
+   "none": [
+    "leche",
+    "galleta",
+    "tortita",
+    "cereal"
+   ]
+  },
+  {
+   "pid": "g_sugar",
+   "any": [
+    "^azucar( estandar| refinada| blanca| granulada| standard)?\\b"
+   ],
+   "none": [
+    "morena",
+    "mascabad",
+    "glass",
+    "glas",
+    "impalpable",
+    "sustituto",
+    "splenda",
+    "light",
+    "stevia",
+    "diet",
+    "edulcor",
+    "vainilla",
+    "cubo",
+    "terron",
+    "cana"
+   ]
+  },
+  {
+   "pid": "g_brownsugar",
+   "any": [
+    "^azucar (morena|mascabado)"
+   ],
+   "none": [
+    "sustituto",
+    "light",
+    "stevia"
+   ]
+  },
+  {
+   "pid": "g_powderedsugar",
+   "any": [
+    "^azucar (glass|glas|impalpable)"
+   ],
+   "none": [
+    "sustituto"
+   ]
+  },
+  {
+   "pid": "g_salt",
+   "any": [
+    "^sal( de mesa| yodada| refinada| fina)?$"
+   ],
+   "none": [
+    "mar",
+    "gruesa",
+    "grano",
+    "ajo",
+    "apio",
+    "limon",
+    "chile",
+    "himalaya",
+    "rosa",
+    "sustituto"
+   ]
+  },
+  {
+   "pid": "g_flour",
+   "any": [
+    "^harina de trigo"
+   ],
+   "none": [
+    "integral",
+    "hot ?cake",
+    "pastel",
+    "leudante",
+    "preparada",
+    "pan\\b",
+    "tortilla",
+    "hot cakes",
+    "galleta",
+    "mezcla"
+   ]
+  },
+  {
+   "pid": "g_wholewheatflour",
+   "any": [
+    "^harina (de trigo )?integral"
+   ],
+   "none": [
+    "hot ?cake",
+    "pastel",
+    "mezcla"
+   ]
+  },
+  {
+   "pid": "g_cornflour",
+   "any": [
+    "^harina (de maiz|nixtamalizada|para tortillas)"
+   ],
+   "none": [
+    "tamal",
+    "atole",
+    "hot ?cake",
+    "pastel",
+    "mezcla"
+   ]
+  },
+  {
+   "pid": "g_pasta",
+   "any": [
+    "^sopa de pasta",
+    "^pasta para sopa",
+    "^pasta (de )?(codo|coditos|fideo|fusilli|plumas|mono|conchas|municion|letras|estrellas)"
+   ],
+   "none": [
+    "instantan",
+    "vaso",
+    "maruchan",
+    "salsa",
+    "queso",
+    "lista",
+    "precocid",
+    "huevo",
+    "integral",
+    "espagueti",
+    "spaghetti",
+    "pollo",
+    "camaron",
+    "res\\b",
+    "verdura"
+   ]
+  },
+  {
+   "pid": "g_spaghetti",
+   "any": [
+    "^(espagueti|spaghetti)\\b",
+    "^sopa de pasta espagueti",
+    "^pasta (para sopa )?(espagueti|spaghetti)"
+   ],
+   "none": [
+    "instantan",
+    "vaso",
+    "maruchan",
+    "salsa",
+    "queso",
+    "lista",
+    "precocid",
+    "integral",
+    "pollo",
+    "camaron"
+   ]
+  },
+  {
+   "pid": "g_oil",
+   "any": [
+    "^aceite (comestible |vegetal )?(puro )?de canola"
+   ],
+   "none": [
+    "spray",
+    "aerosol",
+    "mezcla",
+    "oliva"
+   ]
+  },
+  {
+   "pid": "g_sunfloweroil",
+   "any": [
+    "^aceite (comestible |vegetal )?(puro )?de girasol"
+   ],
+   "none": [
+    "spray",
+    "aerosol",
+    "mezcla"
+   ]
+  },
+  {
+   "pid": "g_cornoil",
+   "any": [
+    "^aceite (comestible |vegetal )?(puro )?de maiz"
+   ],
+   "none": [
+    "spray",
+    "aerosol",
+    "mezcla"
+   ]
+  },
+  {
+   "pid": "g_oliveoil",
+   "any": [
+    "^aceite (extra ?virgen )?de oliva"
+   ],
+   "none": [
+    "spray",
+    "aerosol",
+    "mezcla",
+    "sabor"
+   ]
+  },
+  {
+   "pid": "g_tuna",
+   "any": [
+    "^atun\\b.*\\ben agua\\b"
+   ],
+   "none": [
+    "ensalada",
+    "pate",
+    "aceite",
+    "salsa",
+    "chipotle",
+    "pasta",
+    "jitomate",
+    "mayonesa",
+    "frijol"
+   ]
+  },
+  {
+   "pid": "g_tunaoil",
+   "any": [
+    "^atun\\b.*\\ben aceite\\b"
+   ],
+   "none": [
+    "ensalada",
+    "pate",
+    "agua",
+    "salsa",
+    "chipotle",
+    "pasta",
+    "jitomate"
+   ]
+  },
+  {
+   "pid": "g_sardines",
+   "any": [
+    "^sardinas?\\b.*\\ben aceite\\b"
+   ],
+   "none": [
+    "salsa",
+    "tomate",
+    "jitomate",
+    "chipotle",
+    "picante"
+   ]
+  },
+  {
+   "pid": "g_lentils",
+   "any": [
+    "^lentejas?\\b"
+   ],
+   "none": [
+    "sopa",
+    "lata",
+    "enlatad",
+    "cocid",
+    "instantane",
+    "vaso"
+   ]
+  },
+  {
+   "pid": "g_driedchickpea",
+   "any": [
+    "^garbanzo\\b"
+   ],
+   "none": [
+    "lata",
+    "enlatad",
+    "cocid",
+    "sopa",
+    "hummus",
+    "frasco"
+   ]
+  },
+  {
+   "pid": "g_toast",
+   "any": [
+    "^pan (de )?caja (blanco )?",
+    "^pan blanco (rebanado|de caja|molde)",
+    "^pan (blanco )?(de )?molde"
+   ],
+   "none": [
+    "integral",
+    "multigrano",
+    "centeno",
+    "bimbollo",
+    "hamburguesa",
+    "hot ?dog",
+    "dulce",
+    "avena",
+    "light",
+    "sin gluten",
+    "tostado"
+   ]
+  },
+  {
+   "pid": "g_wholetoast",
+   "any": [
+    "^pan (de )?caja integral",
+    "^pan integral (rebanado|de caja|molde)"
+   ],
+   "none": [
+    "hamburguesa",
+    "hot ?dog",
+    "dulce",
+    "sin gluten"
+   ]
+  },
+  {
+   "pid": "g_instantcoffee",
+   "any": [
+    "^cafe soluble"
+   ],
+   "none": [
+    "capuchino",
+    "cappuccino",
+    "moka",
+    "mocha",
+    "vainilla",
+    "3 en 1",
+    "2 en 1",
+    "descafeinado",
+    "sobre",
+    "cacao"
+   ]
+  },
+  {
+   "pid": "g_cornflakes",
+   "any": [
+    "^corn ?flakes",
+    "^cereal (de )?(hojuelas de maiz|corn flakes)"
+   ],
+   "none": [
+    "azucar",
+    "chocol",
+    "miel",
+    "frut",
+    "granola"
+   ]
+  },
+  {
+   "pid": "g_oats",
+   "any": [
+    "^avena (en )?hojuelas",
+    "^hojuelas de avena"
+   ],
+   "none": [
+    "instantan",
+    "sabor",
+    "bebida",
+    "galleta",
+    "barra",
+    "cereal"
+   ]
+  },
+  {
+   "pid": "g_margarine",
+   "any": [
+    "^margarina\\b"
+   ],
+   "none": [
+    "light",
+    "untable light"
+   ]
+  },
+  {
+   "pid": "g_butter",
+   "any": [
+    "^mantequilla( sin sal)?$",
+    "^mantequilla sin sal\\b"
+   ],
+   "none": [
+    "con sal",
+    "cacahuate",
+    "mani",
+    "almendra",
+    "vegetal",
+    "untable"
+   ]
+  },
+  {
+   "pid": "g_saltedbutter",
+   "any": [
+    "^mantequilla con sal\\b"
+   ],
+   "none": [
+    "cacahuate",
+    "mani",
+    "almendra",
+    "vegetal"
+   ]
+  },
+  {
+   "pid": "g_yogurt",
+   "any": [
+    "^yogh?urt natural"
+   ],
+   "none": [
+    "griego",
+    "bebible",
+    "light",
+    "fresa",
+    "sabor",
+    "fruta",
+    "deslact",
+    "cuchareable fresa"
+   ]
+  },
+  {
+   "pid": "g_greekyogurt",
+   "any": [
+    "^yogh?urt griego"
+   ],
+   "none": [
+    "bebible",
+    "fresa",
+    "sabor",
+    "fruta",
+    "miel"
+   ]
+  },
+  {
+   "pid": "g_mustard",
+   "any": [
+    "^mostaza\\b"
+   ],
+   "none": [
+    "miel",
+    "dijon\\b.*aderezo",
+    "aderezo"
+   ]
+  },
+  {
+   "pid": "g_cocoadrinkpowder",
+   "any": [
+    "^chocolate (en )?polvo",
+    "^chocolate instantaneo",
+    "^polvo para preparar chocolate"
+   ],
+   "none": [
+    "tableta",
+    "barra",
+    "leche",
+    "light",
+    "sin azucar"
+   ]
+  },
+  {
+   "pid": "g_powderdetergent",
+   "any": [
+    "^detergente (en )?polvo"
+   ],
+   "none": [
+    "suavizante",
+    "liquido",
+    "trastes",
+    "bebe",
+    "delicad",
+    "antibacterial"
+   ]
+  },
+  {
+   "pid": "g_detergent",
+   "any": [
+    "^detergente liquido"
+   ],
+   "none": [
+    "trastes",
+    "trastes",
+    "bebe",
+    "delicad",
+    "suavizante",
+    "polvo"
+   ]
+  },
+  {
+   "pid": "g_toiletpaper",
+   "any": [
+    "^papel higienico"
+   ],
+   "none": [
+    "humedo",
+    "toallita",
+    "portatil",
+    "bebe"
+   ]
+  },
+  {
+   "pid": "g_diapers",
+   "any": [
+    "^panal(es)?\\b"
+   ],
+   "none": [
+    "toallita",
+    "entrenador",
+    "calzon",
+    "ropa interior",
+    "adult",
+    "incontinencia"
+   ]
+  },
+  {
+   "pid": "g_soap",
+   "any": [
+    "^jabon (de )?(tocador|barra)"
+   ],
+   "none": [
+    "liquido",
+    "antibacterial liquido",
+    "trastes",
+    "ropa",
+    "lavanderia",
+    "zote",
+    "detergente"
+   ]
+  },
+  {
+   "pid": "g_shampoo",
+   "any": [
+    "^shampoo\\b",
+    "^champu\\b"
+   ],
+   "none": [
+    "caspa",
+    "bebe",
+    "mascota",
+    "perro",
+    "acondicionador",
+    "2 en 1",
+    "seco",
+    "tinte",
+    "combo",
+    "kit"
+   ]
+  },
+  {
+   "pid": "g_dandruffshampoo",
+   "any": [
+    "^(shampoo|champu) (anti ?)?caspa",
+    "^(shampoo|champu) control caspa"
+   ],
+   "none": [
+    "acondicionador",
+    "2 en 1",
+    "bebe",
+    "combo",
+    "kit"
+   ]
+  },
+  {
+   "pid": "g_toothpaste",
+   "any": [
+    "^pasta (dental|de dientes)",
+    "^crema dental"
+   ],
+   "none": [
+    "infantil",
+    "nino",
+    "bebe",
+    "blanqueador",
+    "enjuague",
+    "cepillo",
+    "kit",
+    "combo",
+    "gel"
+   ]
+  },
+  {
+   "pid": "g_stillwater",
+   "any": [
+    "^agua (purificada|natural|embotellada)\\b"
+   ],
+   "none": [
+    "saboriz",
+    "mineral",
+    "gas",
+    "alcalin",
+    "electrolit",
+    "coco",
+    "tonica",
+    "oxigen",
+    "garrafon.*dispensador"
+   ]
+  },
+  {
+   "pid": "g_cola",
+   "any": [
+    "^refresco (de )?cola"
+   ],
+   "none": [
+    "light",
+    "zero",
+    "sin azucar",
+    "diet",
+    "vainilla",
+    "cereza"
+   ]
+  },
+  {
+   "pid": "g_colazero",
+   "any": [
+    "^refresco (de )?cola (light|zero|sin azucar|diet)"
+   ],
+   "none": [
+    "vainilla",
+    "cereza"
+   ]
+  }
+ ]
+}
