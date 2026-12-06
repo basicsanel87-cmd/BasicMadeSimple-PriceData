@@ -67,6 +67,8 @@ jobs:
           # large sources (Argentina: one 330 MB ZIP, Uruguay: the newest 30 days of a 1.5 GB file by HTTP range) are read as a stream and never stored
           python3 -I tools/build_ar.py --out work/parts --cache work/ar_cache || echo "::warning::Argentine prices could not be built today"
           python3 -I tools/build_uy.py --out work/parts --cache work/uy_cache || echo "::warning::Uruguayan prices could not be built today"
+          # WFP/HDX food prices (CC BY-IGO): Egypt, Ecuador, Indonesia; one country failing must not block the others
+          for c in EG EC ID; do python3 -I tools/build_wfp.py --out work/parts --cache work/wfp_cache --only $c || echo "::warning::WFP prices for $c could not be built today"; done
           python3 -I tools/build_feed.py --src work/ref --extra work/parts --out site/feed
           python3 -I tools/check_feed.py site/feed
       - uses: actions/upload-pages-artifact@v3
