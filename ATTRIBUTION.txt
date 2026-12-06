@@ -23,6 +23,24 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    typical price per trader and generic product (lower quartile of matching
    articles); everything else was left out.
 
+3. Canada (ref_CA.json, national average prices)
+   Source: Statistics Canada, Table 18-10-0245-01, Monthly average retail prices
+   for selected products, https://doi.org/10.25318/1810024501-eng
+   Licence: Statistics Canada Open Licence,
+   https://www.statcan.gc.ca/en/terms-conditions/open-licence
+   Adapted by Basic Made Simple: the national monthly average price of a product
+   was converted to a price per kg, per litre or per piece. This is not an
+   official Statistics Canada product and is not endorsed by Statistics Canada.
+
+4. United States (ref_US.json, national average prices)
+   Source: U.S. Bureau of Labor Statistics, Average Price Data (U.S. city
+   average), https://www.bls.gov/data/ (public domain).
+   The monthly average price was converted to a price per kg, per litre or per
+   piece. BLS has not reviewed or endorsed this conversion.
+
+National average prices are statistics over many shops. They are never the price
+of a particular shop and the app shows them separately from retailer prices.
+
 Prices and offers may differ in the shop. Nothing in this feed was invented:
 a price exists only where one of the sources above contains it; rows marked as
 estimates (kind 2) are derived from the price level of a chain and are shown
