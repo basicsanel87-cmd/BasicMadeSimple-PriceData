@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -55,6 +55,9 @@ jobs:
           python3 -I tools/build_jp.py --out work/parts --cache work/jp_cache || echo "::warning::Japan averages could not be built today"
           python3 -I tools/build_my.py --out work/parts --cache work/my_cache || echo "::warning::Malaysian prices could not be built today"
           python3 -I tools/build_kr.py --out work/parts --cache work/kr_cache || echo "::warning::Korean prices could not be built today"
+          # large sources (Argentina: one 330 MB ZIP, Uruguay: the newest 30 days of a 1.5 GB file by HTTP range) are read as a stream and never stored
+          python3 -I tools/build_ar.py --out work/parts --cache work/ar_cache || echo "::warning::Argentine prices could not be built today"
+          python3 -I tools/build_uy.py --out work/parts --cache work/uy_cache || echo "::warning::Uruguayan prices could not be built today"
           python3 -I tools/build_feed.py --src work/ref --extra work/parts --out site/feed
           python3 -I tools/check_feed.py site/feed
       - uses: actions/upload-pages-artifact@v3
