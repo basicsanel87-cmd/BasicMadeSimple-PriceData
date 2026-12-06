@@ -1,0 +1,34 @@
+# Manual test of the Mexican builder on a GitHub runner (the data portal blocks
+# some home networks). Publishes nothing: the result is only printed to the log
+# and kept as a workflow artifact for 3 days.
+name: probe-mx
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run the builder
+        run: python3 -I tools/build_mx.py --out work/parts --cache work/mx_cache 2>&1 | tail -60
+      - name: Summary
+        if: always()
+        run: |
+          ls -la work/parts work/mx_cache || true
+          python3 -c "import json;d=json.load(open('work/parts/MX.part.json'));print(len(d['prices']),'rows');[print(c) for c in d['chains']]" || true
+          head -20 work/mx_cache/mx_rejects.tsv || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mx-probe
+          path: work
+          retention-days: 3
