@@ -40,6 +40,7 @@ jobs:
           mkdir -p work/parts
           # official retailer lists: a failing national portal must not stop the daily feed
           python3 -I tools/build_rs.py --cache work/rs_cache --out work/parts || echo "::warning::Serbian price lists could not be built today"
+          python3 -I tools/build_avg.py --out work/parts || echo "::warning::National average prices could not be built today"
           python3 -I tools/build_feed.py --src work/ref --extra work/parts --out site/feed
           python3 -I tools/check_feed.py site/feed
       - uses: actions/upload-pages-artifact@v3
