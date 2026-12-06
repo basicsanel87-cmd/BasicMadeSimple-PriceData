@@ -29,8 +29,17 @@ jobs:
       - name: Download the Open Prices dumps and the category taxonomy
         run: |
           mkdir -p work/dump work/tax
+          # Open Prices rewrites its dumps around 23:00 UTC; a file fetched
+          # during that moment can be cut off. Check every file and try again.
           for f in prices locations products; do
-            curl -fsSL --retry 3 -o work/dump/$f.jsonl.gz https://prices.openfoodfacts.org/data/$f.jsonl.gz
+            ok=0
+            for try in 1 2 3 4; do
+              curl -fsSL --retry 3 -o work/dump/$f.jsonl.gz https://prices.openfoodfacts.org/data/$f.jsonl.gz
+              if gzip -t work/dump/$f.jsonl.gz; then ok=1; break; fi
+              echo "::warning::$f.jsonl.gz is incomplete (attempt $try), waiting"
+              sleep $((try * 60))
+            done
+            [ "$ok" = 1 ] || { echo "::error::$f.jsonl.gz stays incomplete"; exit 1; }
           done
           curl -fsSL --retry 3 -o work/tax/categories.json https://static.openfoodfacts.org/data/taxonomies/categories.json
       - name: Cache the monthly Korean file (the portal is slow and limits downloads)
