@@ -1,0 +1,217 @@
+{
+ "g_apple": [
+  "Apples, 1kg",
+  1,
+  "kg"
+ ],
+ "g_banana": [
+  "Bananas, 1kg",
+  1,
+  "kg"
+ ],
+ "g_broccoli": [
+  "Broccoli, 1kg",
+  1,
+  "kg"
+ ],
+ "g_butter": [
+  "Butter - salted, 500g",
+  0.5,
+  "kg"
+ ],
+ "g_carrot": [
+  "Carrots, 1kg",
+  1,
+  "kg"
+ ],
+ "g_cheddar": [
+  "Cheese - mild cheddar (supermarket only), 1kg",
+  1,
+  "kg"
+ ],
+ "g_chicken": [
+  "Chicken breast, 1kg",
+  1,
+  "kg"
+ ],
+ "g_eggs": [
+  "Eggs, dozen",
+  12,
+  "piece"
+ ],
+ "g_flour": [
+  "Flour - white (supermarket only), 1.5kg",
+  1.5,
+  "kg"
+ ],
+ "g_jam": [
+  "Jam, 375g",
+  0.375,
+  "kg"
+ ],
+ "g_kiwi": [
+  "Kiwifruit, 1kg",
+  1,
+  "kg"
+ ],
+ "g_milk": [
+  "Milk - standard homogenised, 2 litres",
+  2,
+  "l"
+ ],
+ "g_mushroom": [
+  "Mushrooms, 1kg",
+  1,
+  "kg"
+ ],
+ "g_oliveoil": [
+  "Olive oil, pure, not extra virgin or light, 1 litre",
+  1,
+  "l"
+ ],
+ "g_onion": [
+  "Onions, 1kg",
+  1,
+  "kg"
+ ],
+ "g_orangejuice": [
+  "Orange juice, not apple based, 1 litre - Cheapest Available",
+  1,
+  "l"
+ ],
+ "g_orange": [
+  "Oranges, 1kg",
+  1,
+  "kg"
+ ],
+ "g_pasta": [
+  "Dried pasta, spaghetti or other type, 500g",
+  0.5,
+  "kg"
+ ],
+ "g_spaghetti": [
+  "Dried pasta, spaghetti or other type, 500g",
+  0.5,
+  "kg"
+ ],
+ "g_peanutbutter": [
+  "Peanut butter, not salt free, 375g",
+  0.375,
+  "kg"
+ ],
+ "g_pear": [
+  "Pears, 1kg",
+  1,
+  "kg"
+ ],
+ "g_potato": [
+  "Potatoes, 1kg",
+  1,
+  "kg"
+ ],
+ "g_rice": [
+  "Rice - long grain, white (supermarket only), 1kg",
+  1,
+  "kg"
+ ],
+ "g_sugar": [
+  "Sugar - white, 1.5kg",
+  1.5,
+  "kg"
+ ],
+ "g_tomato": [
+  "Tomatoes, 1kg",
+  1,
+  "kg"
+ ],
+ "g_cannedtomato": [
+  "Tomatoes, canned, 400g",
+  0.4,
+  "kg"
+ ],
+ "g_honey": [
+  "Honey, clover, creamed, 500g",
+  0.5,
+  "kg"
+ ],
+ "g_margarine": [
+  "Margarine/table spread, 500g",
+  0.5,
+  "kg"
+ ],
+ "g_porkchop": [
+  "Pork - loin chops, 1kg",
+  1,
+  "kg"
+ ],
+ "g_lambchop": [
+  "Lamb - chops, 1kg",
+  1,
+  "kg"
+ ],
+ "g_beef": [
+  "Beef - mince, 1kg",
+  1,
+  "kg"
+ ],
+ "g_whitebread": [
+  "Bread - white sliced loaf, 600g",
+  0.6,
+  "kg"
+ ],
+ "g_mandarin": [
+  "Mandarins, 1kg",
+  1,
+  "kg"
+ ],
+ "g_parsnip": [
+  "Parsnips, 1kg",
+  1,
+  "kg"
+ ],
+ "g_zucchini": [
+  "Courgettes, 1kg",
+  1,
+  "kg"
+ ],
+ "g_frozenpea": [
+  "Peas - frozen (supermarket only), 1kg",
+  1,
+  "kg"
+ ],
+ "g_cornflakes": [
+  "Corn flakes, 500g",
+  0.5,
+  "kg"
+ ],
+ "g_instantcoffee": [
+  "Coffee - instant, 100g",
+  0.1,
+  "kg"
+ ],
+ "g_mayonnaise": [
+  "Mayonnaise, 380ml",
+  0.38,
+  "l"
+ ],
+ "g_hummus": [
+  "Hummus dip, 200g",
+  0.2,
+  "kg"
+ ],
+ "g_vinegar": [
+  "Vinegar, 750ml",
+  0.75,
+  "l"
+ ],
+ "g_soysauce": [
+  "Soy sauce, 300ml",
+  0.3,
+  "l"
+ ],
+ "g_muesli": [
+  "Muesli, natural or toasted, 750g",
+  0.75,
+  "kg"
+ ]
+}

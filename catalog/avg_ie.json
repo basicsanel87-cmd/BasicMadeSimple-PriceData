@@ -1,0 +1,177 @@
+{
+ "g_wholewheatflour": [
+  "Brown, wholemeal flour per 2 kg",
+  2,
+  "kg"
+ ],
+ "g_whitebread": [
+  "Bread, white sliced pan, large (800g)",
+  0.8,
+  "kg"
+ ],
+ "g_bread": [
+  "Bread, brown sliced pan, large (800g)",
+  0.8,
+  "kg"
+ ],
+ "g_spaghetti": [
+  "Spaghetti per 500g",
+  0.5,
+  "kg"
+ ],
+ "g_beefroast": [
+  "Roast beef - topside or rib per kg",
+  1,
+  "kg"
+ ],
+ "g_beefgoulash": [
+  "Sliced / diced beef pieces per kg",
+  1,
+  "kg"
+ ],
+ "g_porkchop": [
+  "Pork loin chops per kg",
+  1,
+  "kg"
+ ],
+ "g_lambleg": [
+  "Lamb - whole leg / half leg per kg",
+  1,
+  "kg"
+ ],
+ "g_lambchop": [
+  "Lamb loin chops per kg",
+  1,
+  "kg"
+ ],
+ "g_wholechicken": [
+  "Uncooked chicken medium size 1.6kg",
+  1.6,
+  "kg"
+ ],
+ "g_cookedham": [
+  "Cooked ham per kg",
+  1,
+  "kg"
+ ],
+ "g_bacon": [
+  "Best back rashers per kg",
+  1,
+  "kg"
+ ],
+ "g_cod": [
+  "Fresh fillet of cod per kg",
+  1,
+  "kg"
+ ],
+ "g_salmon": [
+  "Fresh salmon per kg",
+  1,
+  "kg"
+ ],
+ "g_hake": [
+  "Fresh hake per kg",
+  1,
+  "kg"
+ ],
+ "g_smokedsalmon": [
+  "Smoked salmon per kg",
+  1,
+  "kg"
+ ],
+ "g_milk": [
+  "Full fat milk per 2 litre",
+  2,
+  "l"
+ ],
+ "g_lowfatmilk": [
+  "Low fat milk per 1 litre",
+  1,
+  "l"
+ ],
+ "g_cheddar": [
+  "Irish cheddar per kg",
+  1,
+  "kg"
+ ],
+ "g_eggs": [
+  "Large eggs per half dozen",
+  6,
+  "piece"
+ ],
+ "g_butter": [
+  "Butter per lb",
+  0.4536,
+  "kg"
+ ],
+ "g_grape": [
+  "Grapes per kg",
+  1,
+  "kg"
+ ],
+ "g_banana": [
+  "Bananas per kg",
+  1,
+  "kg"
+ ],
+ "g_tomato": [
+  "Tomatoes per kg",
+  1,
+  "kg"
+ ],
+ "g_onion": [
+  "Onions per kg",
+  1,
+  "kg"
+ ],
+ "g_broccoli": [
+  "Broccoli per kg",
+  1,
+  "kg"
+ ],
+ "g_carrot": [
+  "Carrots per kg",
+  1,
+  "kg"
+ ],
+ "g_mushroom": [
+  "Mushrooms per kg",
+  1,
+  "kg"
+ ],
+ "g_cannedtomato": [
+  "Tomatoes tinned per 400g",
+  0.4,
+  "kg"
+ ],
+ "g_potato": [
+  "Potatoes 2.5 kg",
+  2.5,
+  "kg"
+ ],
+ "g_sugar": [
+  "White granulated sugar per 1 kg",
+  1,
+  "kg"
+ ],
+ "g_jam": [
+  "Jam per lb",
+  0.4536,
+  "kg"
+ ],
+ "g_orangejam": [
+  "Marmalade per lb",
+  0.4536,
+  "kg"
+ ],
+ "g_blacktea": [
+  "Tea bags per 80",
+  80,
+  "piece"
+ ],
+ "g_orangejuice": [
+  "Orange juice per litre",
+  1,
+  "l"
+ ]
+}
