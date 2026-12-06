@@ -1,0 +1,57 @@
+# Builds the price feed every day from the official Open Prices dumps and
+# publishes it with GitHub Pages. Free for public repositories; the published
+# files are not committed, so the repository does not grow.
+name: daily-price-feed
+
+on:
+  schedule:
+    - cron: '30 6 * * *'     # Open Prices regenerates its dumps around 23:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download the Open Prices dumps and the category taxonomy
+        run: |
+          mkdir -p work/dump work/tax
+          for f in prices locations products; do
+            curl -fsSL --retry 3 -o work/dump/$f.jsonl.gz https://prices.openfoodfacts.org/data/$f.jsonl.gz
+          done
+          curl -fsSL --retry 3 -o work/tax/categories.json https://static.openfoodfacts.org/data/taxonomies/categories.json
+      - name: Join, build and check
+        run: |
+          python3 -I tools/join_dump.py --dump work/dump --out work/joined
+          python3 -I tools/build_reference.py --data work/joined --taxonomy work/tax/categories.json --out work/ref
+          mkdir -p work/parts
+          # official retailer lists: a failing national portal must not stop the daily feed
+          python3 -I tools/build_rs.py --cache work/rs_cache --out work/parts || echo "::warning::Serbian price lists could not be built today"
+          python3 -I tools/build_feed.py --src work/ref --extra work/parts --out site/feed
+          python3 -I tools/check_feed.py site/feed
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
