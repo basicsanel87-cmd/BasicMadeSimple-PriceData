@@ -151,6 +151,30 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    Not an official product of the Korea Consumer Agency; it has not reviewed or
    endorsed it.
 
+14. Argentina (ref_AR.json, supermarket shelf prices and promotions)
+   Prices are derived from "Precios Claros - Base SEPA" (Sistema Electronico de
+   Publicidad de Precios Argentinos), published by the Secretaria de Comercio
+   Interior, Argentina, at https://datos.produccion.gob.ar/dataset/sepa-precios
+   under the Creative Commons Attribution 4.0 licence (CC BY 4.0,
+   https://creativecommons.org/licenses/by/4.0/).
+   Changes made: product names were matched to our own catalogue, prices were
+   converted to price per kg / litre / piece, and the median of the traders'
+   own declared shelf prices was taken per chain and product; general
+   promotions (promo 1) are shown as sale prices with their validity. The data
+   are declared by the traders; the Secretaria de Comercio Interior does not
+   endorse this feed and is not responsible for its content.
+
+15. Uruguay (ref_UY.json, supermarket shelf prices)
+   Prices are derived from "Sistema de Informacion de Precios al Consumidor
+   (SIPC) 2026", provided by the Area Defensa del Consumidor, Ministerio de
+   Economia y Finanzas (Uruguay), published at
+   https://catalogodatos.gub.uy/dataset/defensa-del-consumidor-sistema-de-informacion-de-precios-al-consumidor-2026
+   under the "Licencia de Datos Abiertos - Uruguay" (version 0.1).
+   Changes made: product descriptions were matched to our own catalogue,
+   prices were converted to price per kg / litre / piece, and the median of the
+   shops' declared prices was taken per chain and product; offers of the day
+   are shown as sale prices. Observation days are shown in the app.
+
 National average prices are statistics over many shops. They are never the price
 of a particular shop and the app shows them separately from retailer prices.
 
