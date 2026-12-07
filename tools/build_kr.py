@@ -198,8 +198,9 @@ store_chain = {}
 
 
 def chain_of(store, stype):
-    if stype not in store_types:
-        return None
+    # Since the Nov 2026 file, column 5 holds the manufacturer instead of the store
+    # type, so it is not used as a filter any more. The chain patterns match only
+    # supermarkets and department stores (convenience stores like 이마트24 excluded).
     if store not in store_chain:
         store_chain[store] = next((c['id'] for c in chains if any(p.search(store) for p in c['_any'])), None)
     return store_chain[store]
