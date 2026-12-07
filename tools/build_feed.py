@@ -59,7 +59,35 @@ if args.extra and os.path.isdir(args.extra):
             part.setdefault('source', 'official retailer price lists')
             docs[cc] = part
 
+def screen_single_sightings(doc):
+    """Drops shop prices that rest on one single sighting and differ from the
+    official average of the same product by more than a factor of three: such a
+    price is far more likely a mislabelled or premium pack than a real shelf
+    price. Prices with two or more sightings, and all official lists, stay."""
+    avg = {}
+    for r in doc['prices']:
+        if len(r) > 5 and r[5] in (5, 6):
+            avg.setdefault(r[0], []).append(r[2])
+    if not avg:
+        return 0
+    med = {p: sorted(v)[len(v) // 2] for p, v in avg.items()}
+    keep, dropped = [], 0
+    for r in doc['prices']:
+        kind = r[5] if len(r) > 5 else 0
+        if kind in (0, 1, 2) and r[3] <= 1 and r[0] in med and med[r[0]] > 0:
+            q = r[2] / med[r[0]]
+            if q > 3 or q < 1 / 3:
+                dropped += 1
+                continue
+        keep.append(r)
+    doc['prices'] = keep
+    return dropped
+
+
 for cc, doc in sorted(docs.items()):
+    n = screen_single_sightings(doc)
+    if n:
+        print(f'{cc}: {n} single-sighting prices far from the official average left out')
     name = f'ref_{cc}.json'
     raw = json.dumps(doc, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
     with open(os.path.join(args.out, name), 'wb') as f:

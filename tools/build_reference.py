@@ -379,6 +379,11 @@ for PASS in (1, 2):
       for pid, m in pmed.items():
           for ci, ch in enumerate(chains):
               if (ci, pid) in observed or 'index' not in ch: continue
+              # A price for a chain that was never seen selling the product is
+              # only worth showing when the country median rests on at least
+              # two observations; one sighting (possibly a mislabelled or
+              # premium pack) must not be spread over every chain.
+              if cnt[pid] < 2: continue
               prices.append([pid, ci, round(m * ch['index'], 4), cnt[pid], newest[pid], 2])
       doc = {'country': cc, 'currency': currency, 'generated': TODAY.isoformat(),
              'source': 'Open Prices (Open Food Facts), ODbL 1.0, https://prices.openfoodfacts.org',
