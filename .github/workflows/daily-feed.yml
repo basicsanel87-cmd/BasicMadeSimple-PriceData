@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Fetch the currently published feed (fallback for a failing national source)
+        run: python3 -I tools/fetch_previous.py --out work/prev || echo "::warning::previous feed not available"
       - name: Download the Open Prices dumps and the category taxonomy
         run: |
           mkdir -p work/dump work/tax
@@ -71,7 +73,7 @@ jobs:
           for c in EG EC ID; do python3 -I tools/build_wfp.py --out work/parts --cache work/wfp_cache --only $c || echo "::warning::WFP prices for $c could not be built today"; done
           # national statistical offices (open licences): average prices of Austria, Switzerland, Luxembourg, Slovakia, Hungary
           for c in at ch lu sk hu; do python3 -I tools/build_$c.py --out work/parts --cache work/${c}_cache || echo "::warning::Average prices for $c could not be built today"; done
-          python3 -I tools/build_feed.py --src work/ref --extra work/parts --out site/feed
+          python3 -I tools/build_feed.py --src work/ref --extra work/parts --previous work/prev --out site/feed
           python3 -I tools/check_feed.py site/feed
       - uses: actions/upload-pages-artifact@v3
         with:
