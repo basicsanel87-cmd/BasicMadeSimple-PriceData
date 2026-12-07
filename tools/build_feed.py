@@ -11,6 +11,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--src', required=True, help='folder with ref_<CC>.json from build_reference.py')
 ap.add_argument('--out', required=True)
 ap.add_argument('--extra', default=None, help='folder with <CC>.part.json files (retailer lists, averages) merged into the countries')
+ap.add_argument('--previous', default=None, help='folder with the previously published feed (fetch_previous.py): a country whose source failed today keeps its last valid file')
+ap.add_argument('--max-carry-days', type=int, default=60)
 ap.add_argument('--today', default=None)
 args = ap.parse_args()
 
@@ -58,6 +60,26 @@ if args.extra and os.path.isdir(args.extra):
         else:
             part.setdefault('source', 'official retailer price lists')
             docs[cc] = part
+
+if args.previous and os.path.isdir(args.previous):
+    # A national source can fail on a given day. The country then keeps the
+    # last valid file with its ORIGINAL generation date (never re-dated), but
+    # only for a limited time, so that very old prices do not stay forever.
+    for name in sorted(os.listdir(args.previous)):
+        if not (name.startswith('ref_') and name.endswith('.json')):
+            continue
+        cc = name[4:-5]
+        if cc in docs:
+            continue
+        try:
+            old = json.load(open(os.path.join(args.previous, name), encoding='utf-8'))
+            age = (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(old['generated'])).days
+        except Exception:
+            continue
+        if old.get('country') == cc and old.get('prices') and 0 <= age <= args.max_carry_days:
+            docs[cc] = old
+            print(f'{cc}: no new data today, last valid file from {old["generated"]} kept')
+
 
 def screen_single_sightings(doc):
     """Drops shop prices that rest on one single sighting and differ from the
