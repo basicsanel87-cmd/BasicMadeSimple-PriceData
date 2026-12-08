@@ -135,8 +135,8 @@ jobs:
           python3 -I tools/build_uy.py --out work/parts --cache work/uy_cache || echo "::warning::Uruguayan prices could not be built today"
           # WFP/HDX food prices (CC BY-IGO): Egypt, Ecuador, Indonesia, Turkiye, India, Cambodia; one country failing must not block the others
           for c in EG EC ID TR IN KH; do python3 -I tools/build_wfp.py --out work/parts --cache work/wfp_cache --only $c || echo "::warning::WFP prices for $c could not be built today"; done
-          # national statistical offices (open licences): average prices of Austria, Switzerland, Luxembourg, Slovakia, Hungary
-          for c in at ch lu sk hu; do python3 -I tools/build_$c.py --out work/parts --cache work/${c}_cache || echo "::warning::Average prices for $c could not be built today"; done
+          # national statistical offices (open licences): average prices of Austria, Switzerland, Luxembourg, Slovakia, Hungary, Czech Republic, Latvia
+          for c in at ch lu sk hu cz lv; do python3 -I tools/build_$c.py --out work/parts --cache work/${c}_cache || echo "::warning::Average prices for $c could not be built today"; done
           python3 -I tools/build_feed.py --src work/ref --extra work/parts --previous work/prev --out site/feed
           python3 -I tools/check_feed.py site/feed
       - uses: actions/upload-pages-artifact@v3
