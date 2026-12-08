@@ -1,11 +1,27 @@
 # Builds the price feed every day from the official Open Prices dumps and
 # publishes it with GitHub Pages. Free for public repositories; the published
 # files are not committed, so the repository does not grow.
+#
+# Reliability:
+# - Two scheduled times. GitHub starts scheduled runs late on busy days (often
+#   by hours) and sometimes drops one; the second time is the fallback. A run
+#   whose feed of today is already complete (every country dated today) stops
+#   after a quick check, so the sources are not asked twice a day.
+# - If the Open Prices dumps cannot be fetched, yesterday's shop prices are
+#   kept and only the official national sources are refreshed.
+# - Each national source may fail without stopping the feed; that country
+#   keeps its last valid file (at most 60 days, with its original date).
+# - check_feed.py refuses a broken or much smaller feed; the published feed
+#   then simply stays as it was.
+# - GitHub switches off scheduled workflows of a public repository after 60
+#   days without activity; the keepalive job re-enables this workflow on
+#   every scheduled run.
 name: daily-price-feed
 
 on:
   schedule:
-    - cron: '30 6 * * *'     # Open Prices regenerates its dumps around 23:00 UTC
+    - cron: '30 6 * * *'     # main time; Open Prices regenerates its dumps around 23:00 UTC
+    - cron: '41 16 * * *'    # fallback time (an odd minute: fewer delays than full or half hours)
   workflow_dispatch: {}
 
 permissions:
@@ -18,7 +34,45 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      fresh: ${{ steps.fresh.outputs.fresh }}
+    steps:
+      - id: fresh
+        name: Is today's feed already complete?
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "fresh=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          curl -fsSL --retry 3 -o manifest.json https://basicsanel87-cmd.github.io/BasicMadeSimple-PriceData/feed/manifest.json || { echo "fresh=false" >> "$GITHUB_OUTPUT"; exit 0; }
+          python3 -I - <<'EOF' >> "$GITHUB_OUTPUT"
+          import datetime, json
+          today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          try:
+              m = json.load(open('manifest.json'))
+              c = m['countries']
+              fresh = m['generated'] == today and len(c) >= 45 and all(e['generated'] == today for e in c.values())
+          except Exception:
+              fresh = False
+          print('fresh=' + ('true' if fresh else 'false'))
+          EOF
+          cat "$GITHUB_OUTPUT"
+
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Keep the schedule switched on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily-feed.yml/enable" || echo "::warning::could not re-enable the workflow"
+
   build:
+    needs: check
+    if: needs.check.outputs.fresh != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -29,6 +83,8 @@ jobs:
       - name: Fetch the currently published feed (fallback for a failing national source)
         run: python3 -I tools/fetch_previous.py --out work/prev || echo "::warning::previous feed not available"
       - name: Download the Open Prices dumps and the category taxonomy
+        id: dumps
+        continue-on-error: true
         run: |
           mkdir -p work/dump work/tax
           # Open Prices rewrites its dumps around 23:00 UTC; a file fetched
@@ -52,8 +108,16 @@ jobs:
           restore-keys: kr-
       - name: Join, build and check
         run: |
-          python3 -I tools/join_dump.py --dump work/dump --out work/joined
-          python3 -I tools/build_reference.py --data work/joined --taxonomy work/tax/categories.json --out work/ref
+          if [ "${{ steps.dumps.outcome }}" = "success" ]; then
+            python3 -I tools/join_dump.py --dump work/dump --out work/joined
+            python3 -I tools/build_reference.py --data work/joined --taxonomy work/tax/categories.json --out work/ref
+          else
+            # Open Prices is unreachable today: start from the published files.
+            # The official lists below replace their own chains in them.
+            echo "::warning::Open Prices dumps not available today: yesterday's shop prices are kept"
+            mkdir -p work/ref
+            cp work/prev/ref_*.json work/ref/
+          fi
           mkdir -p work/parts
           # official retailer lists: a failing national portal must not stop the daily feed
           python3 -I tools/build_rs.py --cache work/rs_cache --out work/parts || echo "::warning::Serbian price lists could not be built today"
