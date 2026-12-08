@@ -133,7 +133,7 @@ jobs:
           # large sources (Argentina: one 330 MB ZIP, Uruguay: the newest 30 days of a 1.5 GB file by HTTP range) are read as a stream and never stored
           python3 -I tools/build_ar.py --out work/parts --cache work/ar_cache || echo "::warning::Argentine prices could not be built today"
           python3 -I tools/build_uy.py --out work/parts --cache work/uy_cache || echo "::warning::Uruguayan prices could not be built today"
-          # WFP/HDX food prices (CC BY-IGO): Egypt, Ecuador, Indonesia, T√ºrkiye, India, Cambodia; one country failing must not block the others
+          # WFP/HDX food prices (CC BY-IGO): Egypt, Ecuador, Indonesia, Turkiye, India, Cambodia; one country failing must not block the others
           for c in EG EC ID TR IN KH; do python3 -I tools/build_wfp.py --out work/parts --cache work/wfp_cache --only $c || echo "::warning::WFP prices for $c could not be built today"; done
           # national statistical offices (open licences): average prices of Austria, Switzerland, Luxembourg, Slovakia, Hungary
           for c in at ch lu sk hu; do python3 -I tools/build_$c.py --out work/parts --cache work/${c}_cache || echo "::warning::Average prices for $c could not be built today"; done
