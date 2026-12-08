@@ -290,6 +290,24 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    retail prices of the markets in the newest month was taken (price per kg).
    Not an official WFP or MAFF product; no endorsement is implied.
 
+27. Czech Republic (ref_CZ.json, national average prices)
+   Source: Czech Statistical Office (CZSO), DataStat selection CEN0101NT01
+   (average consumer prices of selected goods), https://data.csu.gov.cz ,
+   CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/; CZSO terms of use,
+   https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu).
+   Adapted by Basic Made Simple: the monthly average price of an item was
+   converted to a price per kg, per litre or per piece. Not an official CZSO
+   product; no endorsement implied.
+
+28. Latvia (ref_LV.json, national average prices)
+   Source: Official Statistics Portal of Latvia (Central Statistical Bureau),
+   table PCC010m (average retail prices of selected commodities),
+   https://data.stat.gov.lv , CC0 1.0
+   (https://creativecommons.org/publicdomain/zero/1.0/).
+   Adapted by Basic Made Simple: the monthly average price of an item was
+   converted to a price per kg, per litre or per piece. Not an official CSB
+   product; no endorsement implied.
+
 National average prices are statistics over many shops. They are never the price
 of a particular shop and the app shows them separately from retailer prices.
 
