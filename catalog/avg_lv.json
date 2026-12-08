@@ -1,0 +1,411 @@
+{
+ "_comment": "Official Statistics Portal of Latvia (CSP), table PCC010m 'Average retail prices of selected commodity' (monthly, EUR). Each entry: catalogue product -> list of [exact English item label incl. the pack, quantity of that pack in the catalogue unit (kg, l or piece)]; labels are compared after trimming spaces; several items of one product are combined with the median. The builder refuses an item whose label changed. Left out on purpose (approximate or unit mismatch): milk, curd and cheese (fat content or variety not stated), kefir and mayonnaise (kg versus litre), semolina and barley groats (catalogue has durum semolina and pearl barley), breads other than rye and toast, cabbage, Chinese cabbage, pumpkin, spring onions and dill (per kg versus per piece), canned peas and corn (drained versus gross weight), juice (catalogue is apple juice), sausages, cakes, sweets, ice cream, spirits other than vodka, non-food items.",
+ "items": {
+  "g_rice": [
+   [
+    "Rice, 1 kg",
+    1
+   ]
+  ],
+  "g_buckwheat": [
+   [
+    "Buckwheat, 1 kg",
+    1
+   ]
+  ],
+  "g_flour": [
+   [
+    "Wheat flour, 1 kg",
+    1
+   ]
+  ],
+  "g_toast": [
+   [
+    "Toaster bread, 1 kg",
+    1
+   ]
+  ],
+  "g_ryebread": [
+   [
+    "Rye bread, 1 kg",
+    1
+   ]
+  ],
+  "g_oats": [
+   [
+    "Flaked oats, 1 kg",
+    1
+   ]
+  ],
+  "g_cornflakes": [
+   [
+    "Cornflakes, 250 g",
+    0.25
+   ]
+  ],
+  "g_pasta": [
+   [
+    "Pasta, 500 g",
+    0.5
+   ]
+  ],
+  "g_beef": [
+   [
+    "Ground beef, 1 kg",
+    1
+   ]
+  ],
+  "g_porkmince": [
+   [
+    "Minced pork, 1 kg",
+    1
+   ]
+  ],
+  "g_wholechicken": [
+   [
+    "Chicken, 1 kg",
+    1
+   ]
+  ],
+  "g_chickenleg": [
+   [
+    "Chicken legs, 1 kg",
+    1
+   ]
+  ],
+  "g_chicken": [
+   [
+    "Chicken fillet, 1 kg",
+    1
+   ]
+  ],
+  "g_carp": [
+   [
+    "Carp, fresh or chilled, 1 kg",
+    1
+   ]
+  ],
+  "g_salmon": [
+   [
+    "Salmon fillet, 1 kg",
+    1
+   ]
+  ],
+  "g_smokedmackerel": [
+   [
+    "Mackerel, smoked, 1 kg",
+    1
+   ]
+  ],
+  "g_frozenprawn": [
+   [
+    "Shrimp, frozen, 500 g",
+    0.5
+   ]
+  ],
+  "g_frozenfishfillet": [
+   [
+    "Frozen fish fillet, 1 kg",
+    1
+   ],
+   [
+    "Gadiformes fillet, frozen, kg",
+    1
+   ]
+  ],
+  "g_processedcheese": [
+   [
+    "Processed cheese, 200 g",
+    0.2
+   ]
+  ],
+  "g_creamcheese": [
+   [
+    "Cream cheese, 200 g",
+    0.2
+   ]
+  ],
+  "g_camembert": [
+   [
+    "Camembert cheese, 1 kg",
+    1
+   ]
+  ],
+  "g_yogurt": [
+   [
+    "Plain yoghurt, 1 kg",
+    1
+   ]
+  ],
+  "g_sourcream": [
+   [
+    "Sour cream, 1 kg",
+    1
+   ]
+  ],
+  "g_eggs": [
+   [
+    "Eggs, 10 pcs",
+    10
+   ]
+  ],
+  "g_oil": [
+   [
+    "Rapeseed oil, 1 l",
+    1
+   ]
+  ],
+  "g_sunfloweroil": [
+   [
+    "Sunflower oil, 1 l",
+    1
+   ]
+  ],
+  "g_oliveoil": [
+   [
+    "Olive oil, 1 l",
+    1
+   ]
+  ],
+  "g_butter": [
+   [
+    "Butter, 1 kg",
+    1
+   ]
+  ],
+  "g_margarine": [
+   [
+    "Margarine, 1 kg",
+    1
+   ]
+  ],
+  "g_avocado": [
+   [
+    "Avocados, 1 piece",
+    1
+   ]
+  ],
+  "g_banana": [
+   [
+    "Bananas, 1 kg",
+    1
+   ]
+  ],
+  "g_lemon": [
+   [
+    "Lemons, 1 kg",
+    1
+   ]
+  ],
+  "g_orange": [
+   [
+    "Oranges, 1 kg",
+    1
+   ]
+  ],
+  "g_apple": [
+   [
+    "Apples, 1 kg",
+    1
+   ]
+  ],
+  "g_pear": [
+   [
+    "Pears, 1 kg",
+    1
+   ]
+  ],
+  "g_strawberry": [
+   [
+    "Strawberries, 1 kg",
+    1
+   ]
+  ],
+  "g_blueberry": [
+   [
+    "Blueberries, 1 kg",
+    1
+   ]
+  ],
+  "g_grape": [
+   [
+    "Grapes, 1 kg",
+    1
+   ]
+  ],
+  "g_kiwi": [
+   [
+    "Kiwi fruit, 1 kg",
+    1
+   ]
+  ],
+  "g_raisins": [
+   [
+    "Raisins, 1 kg",
+    1
+   ]
+  ],
+  "g_pepper": [
+   [
+    "Sweet pepper, 1 kg",
+    1
+   ]
+  ],
+  "g_tomato": [
+   [
+    "Tomatoes, 1 kg",
+    1
+   ]
+  ],
+  "g_zucchini": [
+   [
+    "Squash/zucchini, 1 kg",
+    1
+   ]
+  ],
+  "g_carrot": [
+   [
+    "Carrots, 1 kg",
+    1
+   ]
+  ],
+  "g_garlic": [
+   [
+    "Garlic, 1 kg",
+    1
+   ]
+  ],
+  "g_onion": [
+   [
+    "Onions, 1 kg",
+    1
+   ]
+  ],
+  "g_potato": [
+   [
+    "Potatoes, 1 kg",
+    1
+   ]
+  ],
+  "g_pickles": [
+   [
+    "Canned pickled cucumbers, 1 kg",
+    1
+   ]
+  ],
+  "g_pickledbeet": [
+   [
+    "Pickled beetroots, 1 kg",
+    1
+   ]
+  ],
+  "g_frozenveg": [
+   [
+    "Frozen vegetables , 1 kg",
+    1
+   ]
+  ],
+  "g_fries": [
+   [
+    "Frozen fries, 1 kg",
+    1
+   ]
+  ],
+  "g_chips": [
+   [
+    "Crisps, 75 g",
+    0.075
+   ]
+  ],
+  "g_sugar": [
+   [
+    "Sugar, 1 kg",
+    1
+   ]
+  ],
+  "g_honey": [
+   [
+    "Honey, 1 kg",
+    1
+   ]
+  ],
+  "g_jam": [
+   [
+    "Jam, 1 kg",
+    1
+   ]
+  ],
+  "g_salt": [
+   [
+    "Coarse salt, 1 kg",
+    1
+   ]
+  ],
+  "g_mustard": [
+   [
+    "Mustard, 1 kg",
+    1
+   ]
+  ],
+  "g_peanut": [
+   [
+    "Peanuts, 1 kg",
+    1
+   ]
+  ],
+  "g_coffee": [
+   [
+    "Ground coffee, 1 kg",
+    1
+   ]
+  ],
+  "g_instantcoffee": [
+   [
+    "Instant coffee, 100 g",
+    0.1
+   ]
+  ],
+  "g_tea": [
+   [
+    "Black tea, 1 kg",
+    1
+   ]
+  ],
+  "g_water": [
+   [
+    "Mineral water, 1.5 l",
+    1.5
+   ]
+  ],
+  "g_stillwater": [
+   [
+    "Still mineral water, 1.5 l",
+    1.5
+   ]
+  ],
+  "g_soda": [
+   [
+    "Carbonated soft drinks, 1 l",
+    1
+   ]
+  ],
+  "g_vodka": [
+   [
+    "Vodka, 1 l",
+    1
+   ]
+  ],
+  "g_wine": [
+   [
+    "Wine, 1 l",
+    1
+   ]
+  ],
+  "g_beer": [
+   [
+    "Beer, 4.0-5.5%, 1 l",
+    1
+   ]
+  ]
+ }
+}

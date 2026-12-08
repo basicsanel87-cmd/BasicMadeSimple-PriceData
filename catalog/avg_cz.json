@@ -1,0 +1,351 @@
+{
+ "_comment": "Czech Statistical Office, DataStat CEN0101NT01 'Prumerne spotrebitelske ceny vybranych druhu zbozi' (monthly, CZK, scanner data since 2026). Each entry: catalogue product -> list of [exact Czech item label incl. the pack in brackets, quantity of that pack in the catalogue unit (kg, l or piece)]; several items of one product are combined with the median. The builder refuses an item whose label changed. Left out on purpose (approximate or unit mismatch): caraway bread (catalogue bread is wholemeal), white rolls per kg (catalogue rolls per piece), beef cuts, Hermelin, quark, Gouda, sausages and salami types without a catalogue equivalent, fish fillet 'Filé', trout (catalogue per piece), cabbage, cucumber and celeriac (per kg versus per piece), broccoli (per piece versus per kg), icing sugar, baby food, infant milk, soft drinks, tuzemak (not rum), cream spread, sour milk products, cakes.",
+ "items": {
+  "g_rice": [
+   [
+    "Rýže loupaná dlouhozrnná [1 kg]",
+    1
+   ]
+  ],
+  "g_flour": [
+   [
+    "Pšeničná mouka hladká [1 kg]",
+    1
+   ]
+  ],
+  "g_eggpasta": [
+   [
+    "Těstoviny vaječné [1 kg]",
+    1
+   ]
+  ],
+  "g_biscuits": [
+   [
+    "Sušenky slepované nemáčené [1 kg]",
+    1
+   ]
+  ],
+  "g_porkneck": [
+   [
+    "Vepřová krkovice [1 kg]",
+    1
+   ]
+  ],
+  "g_porkshoulder": [
+   [
+    "Vepřová plec [1 kg]",
+    1
+   ]
+  ],
+  "g_porkbelly": [
+   [
+    "Vepřový bůček [1 kg]",
+    1
+   ]
+  ],
+  "g_porkloin": [
+   [
+    "Vepřová pečeně [1 kg]",
+    1
+   ]
+  ],
+  "g_wholechicken": [
+   [
+    "Kuřata kuchaná celá [1 kg]",
+    1
+   ]
+  ],
+  "g_chicken": [
+   [
+    "Kuřecí prsní řízky [1 kg]",
+    1
+   ]
+  ],
+  "g_chickenleg": [
+   [
+    "Kuřecí stehna [1 kg]",
+    1
+   ]
+  ],
+  "g_turkeyschnitzel": [
+   [
+    "Krůtí prsní řízky [1 kg]",
+    1
+   ]
+  ],
+  "g_duck": [
+   [
+    "Kachny kuchané [1 kg]",
+    1
+   ]
+  ],
+  "g_rabbit": [
+   [
+    "Králík domácí [1 kg]",
+    1
+   ]
+  ],
+  "g_cookedham": [
+   [
+    "Šunka vepřová [1 kg]",
+    1
+   ]
+  ],
+  "g_wiener": [
+   [
+    "Párky [1 kg]",
+    1
+   ]
+  ],
+  "g_salmon": [
+   [
+    "Losos filet [1 kg]",
+    1
+   ]
+  ],
+  "g_carp": [
+   [
+    "Kapr chlazený [1 kg]",
+    1
+   ]
+  ],
+  "g_milk": [
+   [
+    "Mléko plnotučné trvanlivé [1 l]",
+    1
+   ]
+  ],
+  "g_lowfatmilk": [
+   [
+    "Mléko polotučné pasterované [1 l]",
+    1
+   ],
+   [
+    "Mléko polotučné trvanlivé [1 l]",
+    1
+   ]
+  ],
+  "g_condensedmilk": [
+   [
+    "Kondenzované mléko neslazené [500 g]",
+    0.5
+   ]
+  ],
+  "g_cream": [
+   [
+    "Smetana sladká trvanlivá [1 l]",
+    1
+   ]
+  ],
+  "g_edam": [
+   [
+    "Eidamská cihla [1 kg]",
+    1
+   ]
+  ],
+  "g_processedcheese": [
+   [
+    "Tavený sýr neochucený [1 kg]",
+    1
+   ]
+  ],
+  "g_bluecheese": [
+   [
+    "Niva [1 kg]",
+    1
+   ]
+  ],
+  "g_yogurt": [
+   [
+    "Jogurt bílý netučný [150 g]",
+    0.15
+   ]
+  ],
+  "g_fruityogurt": [
+   [
+    "Smetanový jogurt ovocný [150 g]",
+    0.15
+   ]
+  ],
+  "g_eggs": [
+   [
+    "Vejce slepičí čerstvá [10 ks]",
+    10
+   ]
+  ],
+  "g_oil": [
+   [
+    "Olej rostlinný [1 l]",
+    1
+   ]
+  ],
+  "g_butter": [
+   [
+    "Máslo [1 kg]",
+    1
+   ]
+  ],
+  "g_margarine": [
+   [
+    "Rostlinný roztíratelný tuk [1 kg]",
+    1
+   ]
+  ],
+  "g_lard": [
+   [
+    "Vepřové sádlo škvařené [1 kg]",
+    1
+   ]
+  ],
+  "g_banana": [
+   [
+    "Banány žluté [1 kg]",
+    1
+   ]
+  ],
+  "g_orange": [
+   [
+    "Pomeranče [1 kg]",
+    1
+   ]
+  ],
+  "g_lemon": [
+   [
+    "Citrony [1 kg]",
+    1
+   ]
+  ],
+  "g_apple": [
+   [
+    "Jablka konzumní [1 kg]",
+    1
+   ]
+  ],
+  "g_grape": [
+   [
+    "Hrozny stolní [1 kg]",
+    1
+   ]
+  ],
+  "g_cauliflower": [
+   [
+    "Květák bílý celý [1 ks]",
+    1
+   ]
+  ],
+  "g_iceberg": [
+   [
+    "Salát ledový [1 ks]",
+    1
+   ]
+  ],
+  "g_tomato": [
+   [
+    "Rajská jablka červená kulatá [1 kg]",
+    1
+   ]
+  ],
+  "g_pepper": [
+   [
+    "Papriky [1 kg]",
+    1
+   ]
+  ],
+  "g_carrot": [
+   [
+    "Mrkev [1 kg]",
+    1
+   ]
+  ],
+  "g_onion": [
+   [
+    "Cibule suchá [1 kg]",
+    1
+   ]
+  ],
+  "g_garlic": [
+   [
+    "Česnek suchý [1 kg]",
+    1
+   ]
+  ],
+  "g_potato": [
+   [
+    "Konzumní brambory [1 kg]",
+    1
+   ]
+  ],
+  "g_sauerkraut": [
+   [
+    "Nakládané zelí [1 kg]",
+    1
+   ]
+  ],
+  "g_sugar": [
+   [
+    "Cukr krystalový [1 kg]",
+    1
+   ]
+  ],
+  "g_honey": [
+   [
+    "Pravý včelí med [1 kg]",
+    1
+   ]
+  ],
+  "g_chocolate": [
+   [
+    "Čokoláda mléčná tabulková [100 g]",
+    0.1
+   ]
+  ],
+  "g_cocoa": [
+   [
+    "Kakaový prášek [100 g]",
+    0.1
+   ]
+  ],
+  "g_coffee": [
+   [
+    "Káva zrnková pražená [100 g]",
+    0.1
+   ]
+  ],
+  "g_instantcoffee": [
+   [
+    "Káva rozpustná [100 g]",
+    0.1
+   ]
+  ],
+  "g_tea": [
+   [
+    "Čaj černý porcovaný [100 g]",
+    0.1
+   ]
+  ],
+  "g_water": [
+   [
+    "Přírodní minerální voda uhličitá [1 l]",
+    1
+   ]
+  ],
+  "g_wine": [
+   [
+    "Jakostní víno červené [0,75 l]",
+    0.75
+   ]
+  ],
+  "g_beer": [
+   [
+    "Pivo výčepní, světlé, lahvové [0,5 l]",
+    0.5
+   ]
+  ],
+  "g_vodka": [
+   [
+    "Vodka jemná [1 l]",
+    1
+   ]
+  ]
+ }
+}
