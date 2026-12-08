@@ -259,6 +259,37 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    averages and not current shop prices. Not an official KSH product; no
    endorsement implied.
 
+24. Türkiye (ref_TR.json, national average prices)
+   Source: WFP, Food Prices for Türkiye,
+   https://data.humdata.org/dataset/wfp-food-prices-for-turkiye (original
+   data: Turkish Statistical Institute, TurkStat), CC BY-IGO 3.0,
+   https://creativecommons.org/licenses/by/3.0/igo/.
+   Adapted by Basic Made Simple: the monthly retail average price of a
+   commodity (Ankara, national average) was converted to a price per kg, per
+   litre or per piece. Not an official WFP or TurkStat product; no endorsement
+   is implied.
+
+25. India (ref_IN.json, national average prices)
+   Source: WFP, Food Prices for India,
+   https://data.humdata.org/dataset/wfp-food-prices-for-india (original data:
+   Department of Consumer Affairs, Price Monitoring Division, Government of
+   India, via FAO GIEWS), CC BY-IGO 3.0,
+   https://creativecommons.org/licenses/by/3.0/igo/.
+   Adapted by Basic Made Simple: for each commodity the median of the five
+   zone retail averages of the newest month was taken (price per kg or litre).
+   Not an official WFP, FAO or Government of India product; no endorsement is
+   implied.
+
+26. Cambodia (ref_KH.json, market average prices)
+   Source: WFP, Food Prices for Cambodia,
+   https://data.humdata.org/dataset/wfp-food-prices-for-cambodia (original
+   data: Agricultural Marketing Office of the Ministry of Agriculture, Forestry
+   and Fisheries, and WFP Cambodia), CC BY-IGO 3.0,
+   https://creativecommons.org/licenses/by/3.0/igo/.
+   Adapted by Basic Made Simple: for each commodity the median of the monthly
+   retail prices of the markets in the newest month was taken (price per kg).
+   Not an official WFP or MAFF product; no endorsement is implied.
+
 National average prices are statistics over many shops. They are never the price
 of a particular shop and the app shows them separately from retailer prices.
 
