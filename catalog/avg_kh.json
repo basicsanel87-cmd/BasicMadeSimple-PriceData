@@ -1,0 +1,92 @@
+{
+ "_comment": "WFP food prices for Cambodia (HDX, CC BY-IGO; original source Agricultural Marketing Office AMO-MAFF / Cambodia Agricultural Market Information System and WFP market monitoring; retail, monthly averages of weekly market prices (price flag 'aggregate'), 20-40 markets). The value is the median over the markets. Left out on purpose: items without an exact catalogue product (local leafy vegetables, gourds, duck eggs, fish species, fermented fish products), vegetable oil in 5 l bottles of unknown oil type, pork and beef cuts that do not match a catalogue cut, rice of low quality (the catalogue rice is a standard quality), cauliflower (catalogue per piece).",
+ "country": "KH",
+ "currency": "KHR",
+ "dataset": "wfp-food-prices-for-cambodia",
+ "pricetype": "Retail",
+ "priceflags": [
+  "actual",
+  "aggregate"
+ ],
+ "min_markets": 5,
+ "chain": {
+  "id": "avg_kh",
+  "name": "Cambodia, market average (AMO-MAFF via WFP)",
+  "type": "national_average",
+  "kind": 5
+ },
+ "source": {
+  "id": "kh_wfp_amo",
+  "name": "WFP Food Prices for Cambodia (sources: Agricultural Marketing Office, Ministry of Agriculture, Forestry and Fisheries; WFP Cambodia), HDX",
+  "url": "https://data.humdata.org/dataset/wfp-food-prices-for-cambodia",
+  "publisher": "World Food Programme (data of AMO-MAFF)"
+ },
+ "items": {
+  "g_banana": [
+   "Bananas (ripe)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_carrot": [
+   "Carrots",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_garlic": [
+   "Garlic",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_peanut": [
+   "Groundnuts",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_wholechicken": [
+   "Meat (chicken)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_salt": [
+   "Salt (iodised)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_tomato": [
+   "Tomatoes (red, ripe)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_sweetpotato": [
+   "Sweet potatoes (orange)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_mungbean": [
+   "Bean (mung, dry)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_soybean": [
+   "Soybeans (dry)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_bokchoy": [
+   "Cabbage (bok choy)",
+   "KG",
+   1,
+   "kg"
+  ]
+ }
+}

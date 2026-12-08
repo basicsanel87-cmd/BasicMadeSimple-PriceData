@@ -1,0 +1,202 @@
+{
+ "_comment": "WFP food prices for Türkiye (HDX, CC BY-IGO; original source Turkish Statistical Institute TurkStat, retail, market 'Ankara (national average)', monthly). Each entry: catalogue product -> [commodity, unit, quantity of that unit in the catalogue unit, catalogue unit]. Left out on purpose: items sold per kg where the catalogue unit is a piece (cabbage, cauliflower, cucumbers, eggplants), 'Cheese' and 'Fish (fresh)' (kind of cheese / whole fish vs fillet not stated), mutton (the catalogue has lamb only), instant coffee and herbal tea (per unit/package of unknown size), non-food items (electricity, fuel, water).",
+ "country": "TR",
+ "currency": "TRY",
+ "dataset": "wfp-food-prices-for-turkiye",
+ "pricetype": "Retail",
+ "min_markets": 1,
+ "chain": {
+  "id": "avg_tr",
+  "name": "Türkiye, national average (TurkStat via WFP)",
+  "type": "national_average",
+  "kind": 5
+ },
+ "source": {
+  "id": "tr_wfp_turkstat",
+  "name": "WFP Food Prices for Türkiye (source: Turkish Statistical Institute, TurkStat), HDX",
+  "url": "https://data.humdata.org/dataset/wfp-food-prices-for-turkiye",
+  "publisher": "World Food Programme (data of the Turkish Statistical Institute)"
+ },
+ "items": {
+  "g_apple": [
+   "Apples",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_banana": [
+   "Bananas",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_driedwhitebean": [
+   "Beans (white)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_whitebread": [
+   "Bread (common)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_bulgur": [
+   "Bulgur",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_driedchickpea": [
+   "Chickpeas",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_cocoa": [
+   "Cocoa (powder)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_coffee": [
+   "Coffee",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_eggs": [
+   "Eggs",
+   "Unit",
+   1,
+   "piece"
+  ],
+  "g_garlic": [
+   "Garlic",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_peanut": [
+   "Groundnuts (shelled)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_lentils": [
+   "Lentils",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_wholechicken": [
+   "Meat (chicken)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_milk": [
+   "Milk (pasteurized)",
+   "L",
+   1,
+   "l"
+  ],
+  "g_oliveoil": [
+   "Oil (olive)",
+   "L",
+   1,
+   "l"
+  ],
+  "g_sunfloweroil": [
+   "Oil (sunflower)",
+   "L",
+   1,
+   "l"
+  ],
+  "g_onion": [
+   "Onions",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_orange": [
+   "Oranges",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_pasta": [
+   "Pasta",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_potato": [
+   "Potatoes",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_rice": [
+   "Rice",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_salt": [
+   "Salt",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_spinach": [
+   "Spinach",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_sugar": [
+   "Sugar",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_tea": [
+   "Tea",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_tomato": [
+   "Tomatoes",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_tomatopaste": [
+   "Tomatoes (paste)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_flour": [
+   "Wheat flour",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_yogurt": [
+   "Yogurt",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_zucchini": [
+   "Zucchini",
+   "KG",
+   1,
+   "kg"
+  ]
+ }
+}

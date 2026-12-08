@@ -1,0 +1,106 @@
+{
+ "_comment": "WFP food prices for India (HDX, CC BY-IGO; original source Department of Consumer Affairs, Price Monitoring Division, Government of India, via FAO GIEWS FPMA; retail, five zone averages North/South/East/West/North-East, monthly). The value is the median of the zones. 'Wheat flour' is atta (whole wheat), 'Wheat flour (refined)' is maida. Left out on purpose: eggs (sold per kg here, catalogue per piece), eggplants (catalogue per piece), edible oils (per kg, catalogue per litre: no density guess), jaggery, semolina and moong lentils (no exact catalogue match), millet and sorghum (no catalogue product). Also left out after a plausibility check of the published values: butter, whole spices (coriander, cumin, black pepper), turmeric, ginger and garlic carry values of roughly a 100 g pack although the unit says KG, and bananas are reported per dozen by the original source; using them would show wrong prices per kg.",
+ "country": "IN",
+ "currency": "INR",
+ "dataset": "wfp-food-prices-for-india",
+ "pricetype": "Retail",
+ "min_markets": 3,
+ "chain": {
+  "id": "avg_in",
+  "name": "India, national average (Department of Consumer Affairs via WFP)",
+  "type": "national_average",
+  "kind": 5
+ },
+ "source": {
+  "id": "in_wfp_doca",
+  "name": "WFP Food Prices for India (source: Department of Consumer Affairs, Price Monitoring Division, Government of India; via FAO GIEWS), HDX",
+  "url": "https://data.humdata.org/dataset/wfp-food-prices-for-india",
+  "publisher": "World Food Programme (data of the Department of Consumer Affairs, India)"
+ },
+ "items": {
+  "g_chickpeaflour": [
+   "Chickpea (flour)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_clarifiedbutter": [
+   "Ghee (desi)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_lentils": [
+   "Lentils",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_redlentils": [
+   "Lentils (masur)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_milk": [
+   "Milk (pasteurized)",
+   "L",
+   1,
+   "l"
+  ],
+  "g_onion": [
+   "Onions",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_potato": [
+   "Potatoes",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_rice": [
+   "Rice",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_salt": [
+   "Salt (iodised)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_sugar": [
+   "Sugar",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_tea": [
+   "Tea (black)",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_tomato": [
+   "Tomatoes",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_wholewheatflour": [
+   "Wheat flour",
+   "KG",
+   1,
+   "kg"
+  ],
+  "g_flour": [
+   "Wheat flour (refined)",
+   "KG",
+   1,
+   "kg"
+  ]
+ }
+}
