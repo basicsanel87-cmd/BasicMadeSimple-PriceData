@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Egypt, Ecuador, Indonesia: retail prices of staple foods from the WFP food price database (HDX).
+"""Egypt, Ecuador, Indonesia, Türkiye, India, Cambodia: retail prices of staple foods from the WFP food price database (HDX).
 
 Source : World Food Programme (WFP) "Food Prices" data sets on the Humanitarian Data Exchange,
          one per country, read through the public CKAN API without a key:
@@ -34,7 +34,7 @@ ap.add_argument('--catalog', default=os.path.join(HERE, '..', 'catalog'))
 ap.add_argument('--out', required=True)
 ap.add_argument('--cache', default=None, help='folder where the downloaded CSV files are kept')
 ap.add_argument('--today', default=None)
-ap.add_argument('--only', default='EG,EC,ID')
+ap.add_argument('--only', default='EG,EC,ID,TR,IN,KH')
 ap.add_argument('--max-age-months', type=int, default=6)
 ap.add_argument('--min-rows', type=int, default=5)
 args = ap.parse_args()
@@ -93,9 +93,12 @@ def build(cc):
         if not pr or pr['unit'] != cunit or amount <= 0:
             die(f'{cc}: {pid} does not match the catalogue unit')
         wanted[(com, unit)].append(pid)
+    # 'actual' = observed price; 'aggregate' = monthly average of observed weekly prices (Cambodia).
+    # Imputed or forecast values are never used.
+    flags = set(m.get('priceflags', ['actual']))
     series = collections.defaultdict(lambda: collections.defaultdict(list))   # (commodity, unit) -> date -> prices
     for r in reader:
-        if r['date'].startswith('#') or r['pricetype'] != m['pricetype'] or r['priceflag'] != 'actual':
+        if r['date'].startswith('#') or r['pricetype'] != m['pricetype'] or r['priceflag'] not in flags:
             continue
         key = (r['commodity'], r['unit'])
         if key not in wanted:
