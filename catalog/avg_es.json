@@ -132,6 +132,106 @@
   "g_chocolate": [
    "CHOCOLATE TABLETAS",
    1
+  ],
+  "g_grape": [
+   "UVAS",
+   1
+  ],
+  "g_strawberry": [
+   "FRESAS/FRESON",
+   1
+  ],
+  "g_kiwi": [
+   "KIWI",
+   1
+  ],
+  "g_zucchini": [
+   "CALABACINES",
+   1
+  ],
+  "g_mushroom": [
+   "CHAMPIÑONES+O.SETAS",
+   1
+  ],
+  "g_garlic": [
+   "AJOS",
+   1
+  ],
+  "g_beef": [
+   "CARNE VACUNO",
+   1
+  ],
+  "g_pork": [
+   "CARNE CERDO",
+   1
+  ],
+  "g_turkey": [
+   "PAVO",
+   1
+  ],
+  "g_chickpeas": [
+   "GARBANZOS",
+   1
+  ],
+  "g_beans": [
+   "ALUBIAS",
+   1
+  ],
+  "g_juice": [
+   "TOTAL ZUMO Y NECTAR",
+   1
+  ],
+  "g_wine": [
+   "TOTAL VINOS",
+   1
+  ],
+  "g_biscuits": [
+   "GALLETAS",
+   1
+  ],
+  "g_mandarin": [
+   "MANDARINAS",
+   1
+  ],
+  "g_peach": [
+   "MELOCOTONES",
+   1
+  ],
+  "g_greenbean": [
+   "JUDIAS VERDES",
+   1
+  ],
+  "g_salmon": [
+   "SALMON FRESCO",
+   1
+  ],
+  "g_cream": [
+   "NATA",
+   1
+  ],
+  "g_chorizo": [
+   "CHORIZO DE CERDO",
+   1
+  ],
+  "g_cornflakes": [
+   "CEREALES",
+   1
+  ],
+  "g_sausage": [
+   "SALCHICHAS FRESCAS",
+   1
+  ],
+  "g_hake": [
+   "MERLUZA/PESCAD.FRE",
+   1
+  ],
+  "g_tomatosauce": [
+   "TOMATE FRITO",
+   1
+  ],
+  "g_passata": [
+   "TOMATE N.TRITUR.",
+   1
   ]
  }
 }
