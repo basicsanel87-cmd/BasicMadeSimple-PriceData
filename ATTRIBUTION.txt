@@ -308,6 +308,34 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    converted to a price per kg, per litre or per piece. Not an official CSB
    product; no endorsement implied.
 
+29. Bulgaria (ref_BG.json, retailer shelf and promotion prices)
+   Source: Commission for Consumer Protection (KZP), "Колко струва" open data,
+   https://kolkostruva.bg/opendata - prices reported by the retail chains under
+   the euro introduction act. The content of the KZP website may be used freely
+   unless stated otherwise (https://kzp.bg/bg/terms).
+   Adapted by Basic Made Simple: articles of selected KZP categories were
+   converted to a price per kg, litre or piece; per chain the lower quartile of
+   the articles' typical store price is shown. Chains with fewer than 15
+   stores are left out. Not an official KZP product; no endorsement implied.
+
+30. Hungary (ref_HU.json, retailer shelf prices)
+   Source: Gazdasági Versenyhivatal (Hungarian Competition Authority),
+   Árfigyelő daily product data, https://arfigyelo.gvh.hu - the registered,
+   non-archived data are public (GVH visitor terms, XII.4).
+   Adapted by Basic Made Simple: per chain and product the lower quartile of
+   the lowest unit prices of articles sold in at least a fifth of the chain's
+   stores. No logos or pictures are used. Not an official GVH product; no
+   endorsement implied.
+
+31. Croatia (ref_HR.json, retailer shelf and special-sale prices)
+   Source: the daily price lists that Konzum, Spar, Kaufland, Plodine and
+   Studenac publish on their own websites under the Croatian rules on price
+   list publication (Pravilnik o načinu objave cjenika proizvoda, NN 132/2026).
+   Adapted by Basic Made Simple: a sample of store lists per chain is read;
+   matching articles are converted to a price per kg, litre or piece and the
+   lower quartile per chain is shown. Not a product of these chains; no
+   endorsement implied.
+
 National average prices are statistics over many shops. They are never the price
 of a particular shop and the app shows them separately from retailer prices.
 
