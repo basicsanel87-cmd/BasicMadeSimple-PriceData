@@ -328,9 +328,11 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    endorsement implied.
 
 31. Croatia (ref_HR.json, retailer shelf and special-sale prices)
-   Source: the daily price lists that Konzum, Spar, Kaufland, Plodine and
-   Studenac publish on their own websites under the Croatian rules on price
-   list publication (Pravilnik o načinu objave cjenika proizvoda, NN 132/2026).
+   Source: the daily price lists that Kaufland, Plodine and Studenac publish
+   on their own websites under the Croatian rules on price list publication
+   (Pravilnik o načinu objave cjenika proizvoda, NN 132/2026; art. 5 obliges
+   the trader to allow automated collection). Konzum and Spar lists are not
+   used until their terms of use are cleared.
    Adapted by Basic Made Simple: a sample of store lists per chain is read;
    matching articles are converted to a price per kg, litre or piece and the
    lower quartile per chain is shown. Not a product of these chains; no
