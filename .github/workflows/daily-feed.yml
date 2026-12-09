@@ -137,6 +137,8 @@ jobs:
           for c in EG EC ID TR IN KH; do python3 -I tools/build_wfp.py --out work/parts --cache work/wfp_cache --only $c || echo "::warning::WFP prices for $c could not be built today"; done
           # national statistical offices (open licences): average prices of Austria, Switzerland, Luxembourg, Slovakia, Hungary, Czech Republic, Latvia
           for c in at ch lu sk hu cz lv; do python3 -I tools/build_$c.py --out work/parts --cache work/${c}_cache || echo "::warning::Average prices for $c could not be built today"; done
+          # Cyprus: monthly observatory of the Consumer Protection Service (PDF, CC BY 4.0); pypdf only for reading it
+          { python3 -m pip install --quiet --target work/pylib 'pypdf>=5,<7' && python3 -I tools/build_cy.py --out work/parts --cache work/cy_cache --pylib work/pylib; } || echo "::warning::Cyprus averages could not be built today"
           # official retailer price lists and price monitors: Bulgaria (KZP), Hungary (GVH), Croatia (chains' statutory lists)
           for c in bg hu_retail hr; do python3 -I tools/build_$c.py --out work/parts --cache work/${c}_cache || echo "::warning::Retailer prices for $c could not be built today"; done
           python3 -I tools/build_feed.py --src work/ref --extra work/parts --previous work/prev --out site/feed
