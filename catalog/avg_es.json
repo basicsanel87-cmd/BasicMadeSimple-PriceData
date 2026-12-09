@@ -1,0 +1,137 @@
+{
+ "_comment": "Spain, Ministerio de Agricultura, Pesca y Alimentacion (MAPA), Panel de consumo alimentario en hogares, monthly workbook by region, column 'T.ESPANA / PRECIO MEDIO kg o litros' (average price households paid, EUR per kg, litre or unit). Each entry: catalogue product -> [exact row name (first occurrence in the sheet = fresh product), quantity of that unit in the catalogue unit]. Category averages, not the price of one article.",
+ "items": {
+  "g_eggs": [
+   "T.HUEVOS UNDS.",
+   1
+  ],
+  "g_wholechicken": [
+   "POLLO ENTERO",
+   1
+  ],
+  "g_chicken": [
+   "POLLO FILETES",
+   1
+  ],
+  "g_milk": [
+   "LECHE ENTERA",
+   1
+  ],
+  "g_yogurt": [
+   "YOGUR NATURAL",
+   1
+  ],
+  "g_butter": [
+   "MANTEQUILLA",
+   1
+  ],
+  "g_cheese": [
+   "QUESO",
+   1
+  ],
+  "g_whitebread": [
+   "PAN FRESCO NORMAL",
+   1
+  ],
+  "g_bread": [
+   "PAN FRESCO INTEGRAL",
+   1
+  ],
+  "g_rice": [
+   "ARROZ",
+   1
+  ],
+  "g_pasta": [
+   "PASTAS ALIMENTICIAS",
+   1
+  ],
+  "g_sugar": [
+   "AZUCAR",
+   1
+  ],
+  "g_flour": [
+   "HARINAS Y SEMOLAS",
+   1
+  ],
+  "g_lentils": [
+   "LENTEJAS SECAS",
+   1
+  ],
+  "g_oliveoil": [
+   "TOTAL ACEITES OLIVA",
+   1
+  ],
+  "g_sunfloweroil": [
+   "ACEITE DE GIRASOL",
+   1
+  ],
+  "g_margarine": [
+   "MARGARINA",
+   1
+  ],
+  "g_potato": [
+   "PATATAS FRESCAS",
+   1
+  ],
+  "g_tomato": [
+   "TOMATES",
+   1
+  ],
+  "g_onion": [
+   "CEBOLLAS",
+   1
+  ],
+  "g_carrot": [
+   "ZANAHORIAS",
+   1
+  ],
+  "g_pepper": [
+   "PIMIENTOS",
+   1
+  ],
+  "g_orange": [
+   "NARANJAS",
+   1
+  ],
+  "g_lemon": [
+   "LIMONES",
+   1
+  ],
+  "g_banana": [
+   "PLATANOS",
+   1
+  ],
+  "g_apple": [
+   "MANZANAS",
+   1
+  ],
+  "g_pear": [
+   "PERAS",
+   1
+  ],
+  "g_honey": [
+   "MIEL",
+   1
+  ],
+  "g_coffee": [
+   "CAFE G. O M.NATURAL",
+   1
+  ],
+  "g_cookedham": [
+   "JAMON COCIDO",
+   1
+  ],
+  "g_beer": [
+   "CERVEZA CON ALCOHOL",
+   1
+  ],
+  "g_water": [
+   "AGUA DE BEB.SIN GAS",
+   1
+  ],
+  "g_chocolate": [
+   "CHOCOLATE TABLETAS",
+   1
+  ]
+ }
+}
