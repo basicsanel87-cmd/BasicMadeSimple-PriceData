@@ -1,0 +1,65 @@
+# Second, independent timetable for the daily price feed. GitHub starts the
+# scheduled runs of daily-feed.yml hours late and on some days not at all.
+# This small workflow looks at the published feed a few times a day and, if
+# today's feed is missing, starts daily-feed.yml itself. It downloads only the
+# manifest and costs a few seconds.
+name: feed-watchdog
+
+on:
+  schedule:
+    - cron: '9 1 * * *'
+    - cron: '39 4 * * *'
+    - cron: '51 9 * * *'
+    - cron: '27 12 * * *'
+    - cron: '3 18 * * *'
+    - cron: '33 21 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  actions: write
+
+concurrency:
+  group: feed-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - id: fresh
+        name: Is today's feed published?
+        run: |
+          curl -fsSL --retry 3 -o manifest.json https://basicsanel87-cmd.github.io/BasicMadeSimple-PriceData/feed/manifest.json || { echo "fresh=false" >> "$GITHUB_OUTPUT"; exit 0; }
+          python3 -I - <<'EOF2' >> "$GITHUB_OUTPUT"
+          import datetime, json
+          today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          try:
+              m = json.load(open('manifest.json'))
+              c = m['countries']
+              dated = sum(1 for e in c.values() if e['generated'] == today)
+              fresh = m['generated'] == today and len(c) >= 45 and dated >= 0.9 * len(c)
+          except Exception:
+              fresh = False
+          print('fresh=' + ('true' if fresh else 'false'))
+          EOF2
+          cat "$GITHUB_OUTPUT"
+      - name: Is a feed run already under way?
+        id: busy
+        if: steps.fresh.outputs.fresh != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/daily-feed.yml/runs?per_page=5" --jq '[.workflow_runs[] | select(.status != "completed")] | length' || echo 0)
+          echo "running=$n" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+      - name: Start the daily feed
+        if: steps.fresh.outputs.fresh != 'true' && steps.busy.outputs.running == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily-feed.yml --repo "${{ github.repository }}" --ref main
+      - name: Keep this timetable switched on
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/feed-watchdog.yml/enable" || echo "::warning::could not re-enable the watchdog"
