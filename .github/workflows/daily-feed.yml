@@ -3,7 +3,7 @@
 # files are not committed, so the repository does not grow.
 #
 # Reliability:
-# - Three scheduled times. GitHub starts scheduled runs late on busy days (often
+# - Seven scheduled times. GitHub starts scheduled runs late on busy days (often
 #   by hours) and sometimes drops one; the later times are fallbacks. A run
 #   whose feed of today is already complete (every country dated today) stops
 #   after a quick check, so the sources are not asked twice a day.
@@ -20,9 +20,16 @@ name: daily-price-feed
 
 on:
   schedule:
-    - cron: '30 6 * * *'     # main time; Open Prices regenerates its dumps around 23:00 UTC
-    - cron: '41 16 * * *'    # fallback time (an odd minute: fewer delays than full or half hours)
-    - cron: '13 11 * * *'    # second fallback: GitHub sometimes delays or drops a scheduled run
+    # Odd minutes on purpose: GitHub delays scheduled runs by hours and drops
+    # those at full and half hours first (the 06:30 run never started). Several
+    # slots a day; a slot whose feed of today is already complete stops at once.
+    - cron: '17 3 * * *'
+    - cron: '47 5 * * *'
+    - cron: '23 8 * * *'
+    - cron: '13 11 * * *'
+    - cron: '7 14 * * *'
+    - cron: '41 16 * * *'
+    - cron: '53 19 * * *'
   workflow_dispatch: {}
 
 permissions:
@@ -52,7 +59,9 @@ jobs:
           try:
               m = json.load(open('manifest.json'))
               c = m['countries']
-              fresh = m['generated'] == today and len(c) >= 45 and all(e['generated'] == today for e in c.values())
+              dated = sum(1 for e in c.values() if e['generated'] == today)
+              # a country whose source is down keeps its old date; it must not force a rebuild in every slot
+              fresh = m['generated'] == today and len(c) >= 45 and dated >= 0.9 * len(c)
           except Exception:
               fresh = False
           print('fresh=' + ('true' if fresh else 'false'))
