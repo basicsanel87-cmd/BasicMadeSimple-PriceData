@@ -5,8 +5,8 @@ key-less API (variable 303, section 740; licence CC BY 4.0, dane.gov.pl
 dataset 2663).
 
 Output : <out>/PL.part.json with one chain of type "national_average" and kind
-         5 rows (PLN per kg, per litre or per piece), dated the first day of
-         the newest published month.
+         5 rows (PLN per kg, per litre or per piece), dated the last day of
+         the newest published month (the average covers the whole month).
 
 These are statistical averages over many shops, never the price of a shop.
 """
@@ -62,7 +62,8 @@ try:
     for _ in range(args.max_age + 1):
         cur = month(y, m)
         if cur and newest is None:
-            newest, when = cur, datetime.date(y, m, 1)
+            # the average covers the whole month: dated its last day
+            newest, when = cur, datetime.date(y + m // 12, m % 12 + 1, 1) - datetime.timedelta(days=1)
         elif cur:
             prev = cur
             break
