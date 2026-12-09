@@ -13,6 +13,8 @@ ap.add_argument('--out', required=True)
 ap.add_argument('--extra', default=None, help='folder with <CC>.part.json files (retailer lists, averages) merged into the countries')
 ap.add_argument('--previous', default=None, help='folder with the previously published feed (fetch_previous.py): a country whose source failed today keeps its last valid file')
 ap.add_argument('--max-carry-days', type=int, default=60)
+ap.add_argument('--max-chain-carry-days', type=int, default=7,
+                help='an official chain list missing today is kept from the previous feed for at most this many days')
 ap.add_argument('--today', default=None)
 args = ap.parse_args()
 
@@ -79,6 +81,50 @@ if args.previous and os.path.isdir(args.previous):
         if old.get('country') == cc and old.get('prices') and 0 <= age <= args.max_carry_days:
             docs[cc] = old
             print(f'{cc}: no new data today, last valid file from {old["generated"]} kept')
+
+
+def carry_missing_chains(doc, old):
+    """An official list of a single chain can fail on a given day while the rest
+    of the country is fine. Such a chain (one with a source entry) keeps its
+    rows from the previous feed with their ORIGINAL dates, for a few days only;
+    offers that have expired are dropped."""
+    have = {c['id'] for c in doc['chains']}
+    limit = (datetime.date.fromisoformat(today) - datetime.timedelta(days=args.max_chain_carry_days)).isoformat()
+    carried = []
+    for i, c in enumerate(old.get('chains', [])):
+        if c['id'] in have or 'source' not in c or not isinstance(c['source'], int):
+            continue
+        rows = [r for r in old['prices'] if r[1] == i and str(r[4]) >= limit
+                and not (len(r) > 6 and r[5] == 4 and r[6] and str(r[6]) < today)]
+        if not rows:
+            continue
+        sources = doc.setdefault('sources', [])
+        src = old.get('sources', [])[c['source']] if c['source'] < len(old.get('sources', [])) else None
+        if src is None:
+            continue
+        idx = next((k for k, x in enumerate(sources) if x.get('id') == src.get('id')), None)
+        if idx is None:
+            sources.append(src)
+            idx = len(sources) - 1
+        nc = dict(c, source=idx)
+        doc['chains'].append(nc)
+        ci = len(doc['chains']) - 1
+        doc['prices'] += [[r[0], ci] + r[2:] for r in rows]
+        carried.append(f'{c["name"]} ({len(rows)})')
+    return carried
+
+
+if args.previous and os.path.isdir(args.previous):
+    for cc, doc in docs.items():
+        try:
+            old = json.load(open(os.path.join(args.previous, f'ref_{cc}.json'), encoding='utf-8'))
+        except Exception:
+            continue
+        if old.get('country') != cc or old.get('currency') != doc.get('currency'):
+            continue
+        got = carry_missing_chains(doc, old)
+        if got:
+            print(f'::warning::{cc}: official list missing today, last valid rows kept for ' + ', '.join(got))
 
 
 def screen_single_sightings(doc):

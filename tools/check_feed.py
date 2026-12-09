@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Refuses to publish a feed that is broken or much smaller than expected."""
-import hashlib, json, os, sys
+import datetime, hashlib, json, os, sys
 
 feed = sys.argv[1]
 m = json.load(open(os.path.join(feed, 'manifest.json')))
@@ -27,6 +27,14 @@ for cc, e in c.items():
             errors.append(f'{cc}: malformed row {row}'); break
         if not (isinstance(row[2], (int, float)) and 0 < row[2] < 10_000_000):
             errors.append(f'{cc}: implausible price {row}'); break
+# Countries that are well supplied today: their loss must be noticed at once.
+PROTECTED = ('BE', 'NL', 'BG', 'AR', 'RS', 'HR', 'FR', 'HU')
+for cc in PROTECTED:
+    if cc not in c:
+        print(f'::warning::well-supplied country {cc} is missing from the feed')
+    elif (datetime.date.fromisoformat(m['generated'])
+          - datetime.date.fromisoformat(c[cc]['generated'])).days > 3:
+        print(f'::warning::well-supplied country {cc} has had no new data since {c[cc]["generated"]}')
 if len(c) < 20:
     errors.append(f'only {len(c)} countries')
 if errors:
