@@ -5,7 +5,10 @@ feed/manifest.json   small index the app downloads first
 feed/ref_<CC>.json   one price file per country (the app fetches only its own)
 feed/ATTRIBUTION.txt, feed/LICENSE-ODbL.txt
 """
-import argparse, datetime, hashlib, json, os, shutil
+import argparse, datetime, hashlib, json, os, shutil, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import coverage
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--src', required=True, help='folder with ref_<CC>.json from build_reference.py')
@@ -168,6 +171,8 @@ for cc, doc in sorted(docs.items()):
         'currency': doc['currency'],
         'chains': len(doc['chains']),
         'rows': len(doc['prices']),
+        # how well the country is supplied today; the app shows it in the country selection
+        'coverage': coverage.level(doc, today, cc),
     }
 manifest = {'schema': 1, 'generated': today, 'source': 'Open Prices (Open Food Facts), ODbL 1.0; official retailer price lists where stated per source', 'countries': countries}
 with open(os.path.join(args.out, 'manifest.json'), 'w') as f:

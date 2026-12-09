@@ -16,6 +16,8 @@ for cc, e in c.items():
     doc = json.loads(raw)
     if doc['country'] != cc or not doc['prices'] or not doc['chains']:
         errors.append(f'{cc}: empty or wrong country')
+    if e.get('coverage') not in ('compare', 'offers', 'partial', 'averages', 'thin', 'none'):
+        errors.append(f'{cc}: coverage level missing or unknown')
     if e['bytes'] > 3_000_000:
         errors.append(f'{cc}: file unexpectedly large ({e["bytes"]})')
     for ch in doc['chains']:
