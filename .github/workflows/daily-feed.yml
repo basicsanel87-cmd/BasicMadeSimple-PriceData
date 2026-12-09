@@ -3,8 +3,8 @@
 # files are not committed, so the repository does not grow.
 #
 # Reliability:
-# - Two scheduled times. GitHub starts scheduled runs late on busy days (often
-#   by hours) and sometimes drops one; the second time is the fallback. A run
+# - Three scheduled times. GitHub starts scheduled runs late on busy days (often
+#   by hours) and sometimes drops one; the later times are fallbacks. A run
 #   whose feed of today is already complete (every country dated today) stops
 #   after a quick check, so the sources are not asked twice a day.
 # - If the Open Prices dumps cannot be fetched, yesterday's shop prices are
@@ -22,6 +22,7 @@ on:
   schedule:
     - cron: '30 6 * * *'     # main time; Open Prices regenerates its dumps around 23:00 UTC
     - cron: '41 16 * * *'    # fallback time (an odd minute: fewer delays than full or half hours)
+    - cron: '13 11 * * *'    # second fallback: GitHub sometimes delays or drops a scheduled run
   workflow_dispatch: {}
 
 permissions:
