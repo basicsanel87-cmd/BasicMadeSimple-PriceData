@@ -349,6 +349,23 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    converted to a price per kg, litre or piece and combined per product with
    the median. No endorsement by the Consumer Protection Service implied.
 
+33. Poland (ref_PL.json, national average prices)
+   Source: Statistics Poland (GUS), Knowledge Databases (DBW), "Average retail
+   prices of selected consumer goods" (monthly), https://dbw.stat.gov.pl/
+   Licence: Creative Commons Attribution 4.0 International
+   (https://creativecommons.org/licenses/by/4.0/; dane.gov.pl dataset 2663).
+   Adapted by Basic Made Simple: prices of selected items are converted to a
+   price per kg, litre or piece. No endorsement by Statistics Poland implied.
+
+34. Slovenia (ref_SI.json, national annual average prices)
+   Source: SURS (Statistical Office of the Republic of Slovenia), SiStat table
+   0411005S "Average retail prices of goods and services, annually",
+   https://pxweb.stat.si/SiStatData/pxweb/en/Data/-/0411005S.px
+   Terms: use for any purpose, including commercial, with the source stated
+   (https://www.stat.si/StatWeb/en/StaticPages/Index/Copyright). Source: SURS.
+   Adapted by Basic Made Simple: prices of selected items are converted to a
+   price per kg, litre or piece. No endorsement by SURS implied.
+
 National average prices are statistics over many shops. They are never the price
 of a particular shop and the app shows them separately from retailer prices.
 
