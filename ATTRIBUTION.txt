@@ -366,6 +366,17 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    Adapted by Basic Made Simple: prices of selected items are converted to a
    price per kg, litre or piece. No endorsement by SURS implied.
 
+35. Spain (ref_ES.json, national average prices)
+   Source: Ministerio de Agricultura, Pesca y Alimentación (MAPA), Panel de
+   consumo alimentario en hogares (monthly data by region, national columns),
+   https://www.mapa.gob.es/es/alimentacion/temas/consumo-tendencias/panel-de-consumo-alimentario/series-anuales
+   Terms: MAPA legal notice, the information may be used without express
+   authorisation provided the source is cited (reuse under Ley 37/2007),
+   https://www.mapa.gob.es/es/atencion-al-ciudadano/aviso-legal
+   Fuente: Ministerio de Agricultura, Pesca y Alimentación.
+   Adapted by Basic Made Simple: the average price households paid for a
+   product group is shown per kg, litre or piece. No endorsement by MAPA implied.
+
 National average prices are statistics over many shops. They are never the price
 of a particular shop and the app shows them separately from retailer prices.
 
