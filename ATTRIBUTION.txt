@@ -338,6 +338,17 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    lower quartile per chain is shown. Not a product of these chains; no
    endorsement implied.
 
+32. Cyprus (ref_CY.json, national average prices)
+   Source: Υπηρεσία Προστασίας Καταναλωτή, Υπουργείο Ενέργειας, Εμπορίου και
+   Βιομηχανίας (Consumer Protection Service, Ministry of Energy, Commerce and
+   Industry, Cyprus): Παρατηρητήριο Βασικών Καταναλωτικών Αγαθών (monthly
+   observatory of basic consumer goods), https://consumer.gov.cy/ - dataset
+   "Παρατηρητήρια Τιμών" on data.gov.cy, licensed under Creative Commons
+   Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
+   Adapted by Basic Made Simple: the weighted average price of selected items is
+   converted to a price per kg, litre or piece and combined per product with
+   the median. No endorsement by the Consumer Protection Service implied.
+
 National average prices are statistics over many shops. They are never the price
 of a particular shop and the app shows them separately from retailer prices.
 
