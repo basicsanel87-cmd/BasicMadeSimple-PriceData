@@ -14,6 +14,9 @@ Source : Every retail chain in Croatia must publish a machine-readable price
            Plodine   https://www.plodine.hr/info-o-cijenama
            Studenac  https://www.studenac.hr/popis-maloprodajnih-cijena
          A sample of stores per chain is read (prices are set nationally).
+         Art. 5 of the rulebook obliges the trader to allow software and
+         automated programs to collect the data. Konzum and Spar are held
+         back (see HELD_BACK) until their terms of use are cleared.
 Output : <out>/HR.part.json - chains of type "retailer", kind 3 (regular shelf
          price) and kind 4 (special-sale price on the day of the lists).
 
@@ -34,6 +37,8 @@ ap.add_argument('--today', default=None)
 ap.add_argument('--max-stores', type=int, default=25, help='store lists read per chain')
 ap.add_argument('--max-age', type=int, default=3)
 ap.add_argument('--min-products', type=int, default=10)
+ap.add_argument('--include-held-back', action='store_true',
+                help='also read the chains in HELD_BACK (only after their terms are cleared)')
 ap.add_argument('--only', default=None, help='comma separated chain keys (testing)')
 ap.add_argument('--local', default=None, help='folder with <chain>/ sample files instead of downloading (testing)')
 args = ap.parse_args()
@@ -337,6 +342,14 @@ SOURCE_URL = {'konzum': 'https://www.konzum.hr/cjenici', 'spar': 'https://www.sp
               'kaufland': 'https://www.kaufland.hr/akcije-novosti/popis-mpc.html',
               'plodine': 'https://www.plodine.hr/info-o-cijenama',
               'studenac': 'https://www.studenac.hr/popis-maloprodajnih-cijena'}
+# Chains whose lists are not used for now (the readers stay):
+HELD_BACK = {
+    # General terms of konzum.hr, section 8: any commercial use of the site's
+    # content needs Konzum's prior consent; not resolved for the statutory lists.
+    'konzum': 'terms of use restrict commercial use',
+    # Terms of spar.hr could not be read (the site refuses automated requests).
+    'spar': 'terms of use not verified',
+}
 LOCAL_READERS = {'konzum': read_konzum, 'spar': read_spar, 'kaufland': read_kaufland, 'plodine': read_plodine,
                  'studenac': read_studenac}
 
@@ -352,6 +365,9 @@ data = {}      # key -> pid -> sku -> {'reg': [], 'sale': [], 'stores': set()}
 days = {}
 for key, (label, discover) in CHAINS.items():
     if args.only and key not in args.only.split(','):
+        continue
+    if key in HELD_BACK and not args.include_held_back:
+        print(f'{label}: held back ({HELD_BACK[key]})')
         continue
     per = collections.defaultdict(dict)
     n_files = 0
