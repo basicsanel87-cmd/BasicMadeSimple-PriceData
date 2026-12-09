@@ -1,0 +1,135 @@
+{
+ "_comment": "Statistical Office of the Republic of Slovenia (SURS), SiStat table 0411005S 'Average retail prices of goods and services, annually' (EUR). Each entry: catalogue product -> [SURS item code, exact English label without leading dots (the builder refuses a changed label), quantity of that unit in the catalogue unit]. Not mapped: meat cuts without a catalogue equivalent, edible oil (kind of oil not stated), non-food rows.",
+ "items": {
+  "g_rice": [
+   "0111101000",
+   "Rice, white (kg)",
+   1
+  ],
+  "g_flour": [
+   "0111201000",
+   "Flour, white, wholemeal excluded (kg)",
+   1
+  ],
+  "g_whitebread": [
+   "0111301000",
+   "Bread (white,…) (kg)",
+   1
+  ],
+  "g_pasta": [
+   "0111601000",
+   "Pasta (kg)",
+   1
+  ],
+  "g_milk": [
+   "0114102000",
+   "Milk, UHT whole milk (l)",
+   1
+  ],
+  "g_yogurt": [
+   "0114401000",
+   "Yoghurt (kg)",
+   1
+  ],
+  "g_cheese": [
+   "0114501000",
+   "Cheese (kg)",
+   1
+  ],
+  "g_eggs": [
+   "0114701000",
+   "Eggs (10 pieces)",
+   10
+  ],
+  "g_butter": [
+   "0115101000",
+   "Butter (kg)",
+   1
+  ],
+  "g_oliveoil": [
+   "0115301000",
+   "Oil, olive (l)",
+   1
+  ],
+  "g_lemon": [
+   "0116101000",
+   "Lemons (kg)",
+   1
+  ],
+  "g_orange": [
+   "0116102000",
+   "Oranges (kg)",
+   1
+  ],
+  "g_apple": [
+   "0116103000",
+   "Apples (kg)",
+   1
+  ],
+  "g_banana": [
+   "0116105000",
+   "Bananas (kg)",
+   1
+  ],
+  "g_tomato": [
+   "0117110000",
+   "Tomato, fresh (kg)",
+   1
+  ],
+  "g_onion": [
+   "0117111000",
+   "Onion (kg)",
+   1
+  ],
+  "g_carrot": [
+   "0117113000",
+   "Carrot (kg)",
+   1
+  ],
+  "g_potato": [
+   "0117401000",
+   "Potato (kg)",
+   1
+  ],
+  "g_sugar": [
+   "0118101000",
+   "Sugar, white (kg)",
+   1
+  ],
+  "g_honey": [
+   "0118201000",
+   "Flower honey (kg)",
+   1
+  ],
+  "g_chocolate": [
+   "0118302000",
+   "Chocolate (kg)",
+   1
+  ],
+  "g_salt": [
+   "0119201000",
+   "Kitchen salt (kg)",
+   1
+  ],
+  "g_coffee": [
+   "0121101000",
+   "Coffee, classic (kg)",
+   1
+  ],
+  "g_water": [
+   "0122102000",
+   "Mineral water, still (l)",
+   1
+  ],
+  "g_wine": [
+   "0212101000",
+   "Table wine (l)",
+   1
+  ],
+  "g_beer": [
+   "0213101000",
+   "Lager beer (l)",
+   1
+  ]
+ }
+}

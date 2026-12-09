@@ -1,0 +1,100 @@
+{
+ "_comment": "Statistics Poland (GUS), DBW variable 303 section 740 'Average retail prices of selected consumer goods' (monthly, PLN, Poland). Each entry: catalogue product -> [DBW position id, exact English position name incl. unit (the builder refuses a changed name), quantity of that unit in the catalogue unit (kg, l or piece)].",
+ "items": {
+  "g_mixedbread": [
+   5967449,
+   "wheat-rye bread per 0.5 kg",
+   0.5
+  ],
+  "g_flour": [
+   5967450,
+   "wheat flour per kg",
+   1
+  ],
+  "g_barley": [
+   5967451,
+   "pearl-barley per 0.5 kg",
+   0.5
+  ],
+  "g_beefroast": [
+   5967453,
+   "beef meat, boneless (gammon) per kg",
+   1
+  ],
+  "g_porkchop": [
+   5967455,
+   "pork meat, bone-in (centre loin) per kg",
+   1
+  ],
+  "g_wholechicken": [
+   5967456,
+   "disembowelled chicken per kg",
+   1
+  ],
+  "g_cookedham": [
+   5967458,
+   "pork ham, boiled per kg",
+   1
+  ],
+  "g_hake": [
+   5967462,
+   "filets of hake, frozen per kg",
+   1
+  ],
+  "g_milk": [
+   5967463,
+   "cows' milk, fat content 3-3.5%, sterilized per l",
+   1
+  ],
+  "g_eggs": [
+   5967465,
+   "hen eggs, fresh per piece",
+   1
+  ],
+  "g_butter": [
+   5967467,
+   "fresh butter, fat content about 82.5% per 200 g",
+   0.2
+  ],
+  "g_oil": [
+   5967468,
+   "rape-oil, domestic production per l",
+   1
+  ],
+  "g_orange": [
+   5967469,
+   "oranges per kg",
+   1
+  ],
+  "g_apple": [
+   5967470,
+   "apples per kg",
+   1
+  ],
+  "g_beetroot": [
+   5967472,
+   "beetroots per kg",
+   1
+  ],
+  "g_carrot": [
+   5967473,
+   "carrots per kg",
+   1
+  ],
+  "g_onion": [
+   5967474,
+   "onions per kg",
+   1
+  ],
+  "g_potato": [
+   5967475,
+   "potatoes per kg",
+   1
+  ],
+  "g_sugar": [
+   5967476,
+   "white sugar, crystallized per kg",
+   1
+  ]
+ }
+}
