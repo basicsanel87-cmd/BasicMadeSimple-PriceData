@@ -78,7 +78,10 @@ jobs:
       - name: Keep the schedule switched on
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily-feed.yml/enable" || echo "::warning::could not re-enable the workflow"
+        run: |
+          for w in daily-feed.yml feed-watchdog.yml; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$w/enable" || echo "::warning::could not re-enable $w"
+          done
 
   build:
     needs: check
