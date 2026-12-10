@@ -373,6 +373,12 @@ PRICE DATA IN THIS FEED AND ITS SOURCES
    Terms: MAPA legal notice, the information may be used without express
    authorisation provided the source is cited (reuse under Ley 37/2007),
    https://www.mapa.gob.es/es/atencion-al-ciudadano/aviso-legal
+   Reuse of documents of the Spanish state administration is defined as use
+   "con fines comerciales o no comerciales" (Ley 37/2007, art. 3); the general
+   conditions of Real Decreto 1495/2011 (art. 7 and annex) allow reuse "para
+   fines comerciales y no comerciales": do not distort the information, cite
+   the source, state the date of the last update, do not suggest endorsement,
+   keep the metadata. Data: monthly panel, month stated with every price.
    Fuente: Ministerio de Agricultura, Pesca y Alimentación.
    Adapted by Basic Made Simple: the average price households paid for a
    product group is shown per kg, litre or piece. No endorsement by MAPA implied.
